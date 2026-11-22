@@ -21,11 +21,14 @@ EquipmentSelectHud::EquipmentSelectHud()
 	for (int i = 0; i < equips.size(); i++)
 	{
 		EquipmentSelectSlotUi* slot = new EquipmentSelectSlotUi(equips[i]);
+
 		slot->GetTransform()->SetPosition({ 400.f, 200.f + (i * 65),0 });
 		slot->GetIcon()->GetTransform()->SetPosition({ slot->GetTransform()->GetPosition().x - 160,
 			slot->GetTransform()->GetPosition().y + 5 ,0 });
+
 		slot->SetKey(format(L"slot{0}", i));
 		_slot.push_back(slot);	
+
 		AddPanel(slot);	
 
 		slot->SetOnClick(
@@ -42,6 +45,7 @@ EquipmentSelectHud::EquipmentSelectHud()
 			});
 	}
 
+	AddCurrentScenePanselList();
 }
 
 EquipmentSelectHud::~EquipmentSelectHud()

@@ -1,11 +1,12 @@
 #include "pch.h"
 #include "Text.h"
 #include "97.Engin/Component/Transform/Transform.h"
+#include "01.Manager/ResourceManager.h"
+#include "97.Engin/Resource/Sprite.h"
 
 Text::Text()
 {
 	SetLayer(LAYER_UI);
-	GetOrAddTransform()->GetScale() = {100.f,50.f};
 }
 
 Text::~Text()
@@ -15,6 +16,7 @@ Text::~Text()
 void Text::Init()
 {
 	Super::Init();
+
 }
 
 void Text::Update()
@@ -23,6 +25,11 @@ void Text::Update()
 	
 	
 
+}
+
+void Text::SetText(const wstring& text)
+{
+	_text = text;
 }
 
 //void Text::Render(HDC hdc)
@@ -49,7 +56,7 @@ void Text::Update()
 void Text::SetFontSize(const float& fontSize)
 {
 	_fontSize = fontSize;
-	GetOrAddTransform()->SetScale(Vec3(fontSize * _text.size() * 1.2f, fontSize * 1.2f, 1)); // 글자 수에 따라 가로 크기 조정 (글자당 0.6배)
+	//GetOrAddTransform()->SetScale(Vec3(fontSize * _text.size() * 1.2f, fontSize * 1.2f, 1)); // 글자 수에 따라 가로 크기 조정 (글자당 0.6배)
 
 }
 

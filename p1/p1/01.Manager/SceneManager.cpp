@@ -112,9 +112,7 @@ Vec3 SceneManager::ScreenToWorld(Vec2 screenPos)
 
 	Vec3 ndcPos = { ndcX, ndcY, 0.0f };
 
-	Vec3::Transform(ndcPos, invViewProjection);
-
-	return ndcPos;
+	return Vec3::Transform(ndcPos, invViewProjection);
 }
 
 void SceneManager::GoToTitle()

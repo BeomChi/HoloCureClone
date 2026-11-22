@@ -2,6 +2,7 @@
 #include "RenderManager.h"
 #include "97.Engin/Pipeline/Pipeline.h"
 #include "97.Engin/Component/Renderer/MeshRenderer.h"
+#include "97.Engin/Component/Renderer/SpriteTextRenderer.h"
 #include "97.Engin/Component/Camera/Camera.h"
 #include "01.Manager/SceneManager.h"
 #include "02.Scene/Scene.h"
@@ -172,14 +173,19 @@ void RenderManager::RenderObjects(vector<GameObject*> renderObject)
 		if (meshRenderer == nullptr)
 			continue;
 
+
 		Transform* transform = gameObject->GetTransform();
 		if (transform == nullptr)
 			continue;
 
 		Matrix matSize;
 
+		SpriteTextRenderer* spriteTextRenderer = gameObject->GetSpriteTextRenderer();
+
 		Animator* animator = gameObject->GetAnimator();
+
 		SpriteRenderer* spriteRenderer = gameObject->GetSpriteRenderer();
+
 		if (animator)
 		{
 			const Keyframe& keyframe = animator->GetCurrentKeyframe();
@@ -207,6 +213,37 @@ void RenderManager::RenderObjects(vector<GameObject*> renderObject)
 			_pipeline->SetTexture(0, SS_PixelShader, spriteRenderer->GetSprite()->GetTexture());
 			matSize = SetRenderScale(sprite.size);
 		}
+		else if (spriteTextRenderer)
+		{
+			vector<SpriteRenderData> renderData = spriteTextRenderer->GetSpriteRenderData();
+
+			for (const auto& render : renderData)
+			{
+				const SpriteInfo& sprite = render.sprite->GetInfo();
+				_animationData.spriteOffset = sprite.offset;
+				_animationData.spriteSize = sprite.size;
+				_animationData.textureSize = render.sprite->GetTexture()->GetSize();
+				_animationData.useAnimation = 1.f;
+
+				
+				matSize = SetRenderScale(sprite.size);
+				//matSize = SetRenderScale({ 5,5 });
+
+				PushAnimationData();
+				_pipeline->SetConstantBuffer(2, SS_VertexShader, _animationBuffer);
+				_pipeline->SetTexture(0, SS_PixelShader, render.sprite->GetTexture());
+
+				Matrix textWorld = transform->GetWorldMatrix();
+				Matrix charOffset = Matrix::CreateTranslation(render.offset);
+
+				_transformData.matWorld = matSize * charOffset * textWorld;
+
+				PushTransformData();
+				RenderPipelineStart(meshRenderer);
+			}
+
+			continue;
+		}
 		else
 		{
 			_animationData.spriteOffset = Vec2(0.f, 0.f);
@@ -219,48 +256,35 @@ void RenderManager::RenderObjects(vector<GameObject*> renderObject)
 			_pipeline->SetTexture(0, SS_PixelShader, meshRenderer->GetTexture());
 
 			matSize = SetRenderScale(meshRenderer->GetTexture()->GetSize());
-
-			auto texture = meshRenderer->GetTexture();
-
-			/*cout
-				<< "Texture Size: "
-				<< texture->GetSize().x
-				<< ", "
-				<< texture->GetSize().y
-				<< endl;*/
-
-			Vec3 pos = transform->GetPosition();
-
-			/*cout
-				<< "Position: "
-				<< pos.x << ", "
-				<< pos.y << ", "
-				<< pos.z
-				<< endl;*/
 		}
 
+		// srt 
 		_transformData.matWorld = matSize * transform->GetWorldMatrix();
 		PushTransformData();
 
-		PipelineInfo info;
-		info.inputLayout = meshRenderer->GetInputLayout();
-		info.vertexShader = meshRenderer->GetVertexShader();
-		info.pixelShader = meshRenderer->GetPixelShader();
-		info.rasterizerState = _rasterizerState;
-		info.blendState = _blendState;
-
-		_pipeline->UpdatePipeline(info);
-
-		_pipeline->SetVertexBuffer(meshRenderer->GetMesh()->GetVertexBuffer());
-		_pipeline->SetIndexBuffer(meshRenderer->GetMesh()->GetIndexBuffer());
-		_pipeline->SetConstantBuffer(0, SS_VertexShader, _transformBuffer);
-		_pipeline->SetConstantBuffer(1, SS_VertexShader, _cameraBuffer);
-		//_pipeline->SetTexture(0, SS_PixelShader, meshRenderer->GetTexture());
-		_pipeline->SetSamplerState(0, SS_PixelShader, _samplerState);
-
-		_pipeline->DrawIndexed(meshRenderer->GetMesh()->GetIndexBuffer()->GetCount(), 0, 0);
-
+		RenderPipelineStart(meshRenderer);
 	}
+}
+
+void RenderManager::RenderPipelineStart(MeshRenderer* meshRenderer)
+{
+	PipelineInfo info;
+	info.inputLayout = meshRenderer->GetInputLayout();
+	info.vertexShader = meshRenderer->GetVertexShader();
+	info.pixelShader = meshRenderer->GetPixelShader();
+	info.rasterizerState = _rasterizerState;
+	info.blendState = _blendState;
+
+	_pipeline->UpdatePipeline(info);
+
+	_pipeline->SetVertexBuffer(meshRenderer->GetMesh()->GetVertexBuffer());
+	_pipeline->SetIndexBuffer(meshRenderer->GetMesh()->GetIndexBuffer());
+	_pipeline->SetConstantBuffer(0, SS_VertexShader, _transformBuffer);
+	_pipeline->SetConstantBuffer(1, SS_VertexShader, _cameraBuffer);
+	//_pipeline->SetTexture(0, SS_PixelShader, meshRenderer->GetTexture());
+	_pipeline->SetSamplerState(0, SS_PixelShader, _samplerState);
+
+	_pipeline->DrawIndexed(meshRenderer->GetMesh()->GetIndexBuffer()->GetCount(), 0, 0);
 }
 
 Matrix RenderManager::SetRenderScale(Vec2 size)

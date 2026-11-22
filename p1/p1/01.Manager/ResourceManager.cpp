@@ -137,10 +137,10 @@ void ResourceManager::CreateDefaultTexture()
 {
 	{
 		//fs::path fullPath = _resourcePath / L"Sprite/Ui/Title.png";
-		fs::path fullPath = _resourcePath / L"¿¤µû²ô.png";
+		fs::path fullPath = _resourcePath / L"None.png";
 		//LoadTexture(L"¿¤·¼·¹", fullPath);
 		auto texture = new Texture(_device);
-		texture->SetName(L"¿¤·¼·¹");
+		texture->SetName(L"None");
 		texture->Create(fullPath.wstring());
 
 		Add(texture->GetName(), texture);
@@ -203,7 +203,7 @@ void ResourceManager::CreateDefaultMaterial()
 	Material* material = new Material();
 	material->SetName(L"Default");
 	material->SetShader(Get<Shader>(L"Default"));
-	material->SetTexture(Get<Texture>(L"¿¤·¼·¹"));
+	material->SetTexture(Get<Texture>(L"None"));
 	Add(material->GetName(), material);
 }
 
@@ -274,7 +274,7 @@ void ResourceManager::LoadGameResouresTexture()
 	LoadTexture(L"PlayerHpBar", L"Sprite\\Ui\\PlayerHpBar.png");
 	LoadTexture(L"PlayerHUD1", L"Sprite\\Ui\\PlayerHUD1.png");
 	LoadTexture(L"ExpBarFrame", L"Sprite\\Ui\\ExpBarFrame.png");
-	LoadTexture(L"ExpBar", L"Sprite\\Ui\\ExpBar.bmp");
+	LoadTexture(L"ExpBar", L"Sprite\\Ui\\ExpBar.png");
 	LoadTexture(L"DefaultEquipmentIcon", L"Sprite\\Ui\\DefaultEquipmentIcon.png");
 	LoadTexture(L"WeaponIcon_1", L"Sprite\\Ui\\WeaponIcon_1.png");
 	LoadTexture(L"WeaponIcon_2", L"Sprite\\Ui\\WeaponIcon_2.png");
@@ -394,7 +394,6 @@ void ResourceManager::CreateameResouresSprite()
 
 void ResourceManager::CreateameResouresAnimation()
 {
-
 #pragma region Entity
 	{
 		{
@@ -685,4 +684,6 @@ void ResourceManager::CreateameResouresAnimation()
 #pragma endregion
 #pragma endregion
 
+
+	}
 }

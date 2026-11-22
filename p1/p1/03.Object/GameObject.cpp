@@ -6,6 +6,7 @@
 #include "97.Engin/Component/Camera/Camera.h"
 #include "97.Engin/Component/Transform/Transform.h"
 #include "97.Engin/Component/Renderer/MeshRenderer.h"
+#include "97.Engin/Component/Renderer/SpriteTextRenderer.h"
 #include "../01.Manager/CollisionManager.h"
 #include "../04.Component/Collision/Collider.h"
 #include "../04.Component/Collision/BoxCollider.h"
@@ -180,6 +181,12 @@ SpriteRenderer* GameObject::GetSpriteRenderer()
 {
 	Component* component = GetFixedComponent(ComponentType::SpriteRenderer);
 	return static_cast<SpriteRenderer*>(component);
+}
+
+SpriteTextRenderer* GameObject::GetSpriteTextRenderer()
+{
+	Component* component = GetFixedComponent(ComponentType::SpriteTextRenderer);
+	return static_cast<SpriteTextRenderer*>(component);
 }
 
 

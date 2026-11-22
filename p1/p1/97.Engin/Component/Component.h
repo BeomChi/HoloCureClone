@@ -13,6 +13,7 @@ enum class ComponentType : uint8
 	Collider,
 	Sprite,
 	SpriteRenderer,
+	SpriteTextRenderer,
 
 	Script,
 	End

@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Image.h"
-#include "../97.Engin/Resource/Sprite.h"
+#include "97.Engin/Resource/Sprite.h"
+#include "04.Component/2D/SpriteRenderer.h"
 //#include "../05.Resource/2D/Sprite.h"
 
 Image::Image()
@@ -51,5 +52,18 @@ void Image::Render(HDC hdc)
 	{
 		Utils::DrawRect(hdc, _pos, _size.x, _size.y);
 	}*/
+}
+
+void Image::SetSprite(Sprite* sprite)
+{
+	_sprite = sprite;
+	
+	if (renderer == nullptr)
+	{
+		cout << "[DEBUG] Renderer Empty! " << endl;
+		return;
+	}
+
+	renderer->SetSprite(sprite);
 }
 

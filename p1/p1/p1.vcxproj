@@ -236,6 +236,7 @@
     <ClInclude Include="97.Engin\Component\Component.h" />
     <ClInclude Include="97.Engin\Component\MonoBehaviour\MonoBehaviour.h" />
     <ClInclude Include="97.Engin\Component\Renderer\MeshRenderer.h" />
+    <ClInclude Include="97.Engin\Component\Renderer\SpriteTextRenderer.h" />
     <ClInclude Include="97.Engin\Component\Transform\Transform.h" />
     <ClInclude Include="97.Engin\Pipeline\00.Geometry\Geometry.h" />
     <ClInclude Include="97.Engin\Pipeline\00.Geometry\GeometryHelper.h" />
@@ -359,6 +360,7 @@
     <ClCompile Include="97.Engin\Component\Component.cpp" />
     <ClCompile Include="97.Engin\Component\MonoBehaviour\MonoBehaviour.cpp" />
     <ClCompile Include="97.Engin\Component\Renderer\MeshRenderer.cpp" />
+    <ClCompile Include="97.Engin\Component\Renderer\SpriteTextRenderer.cpp" />
     <ClCompile Include="97.Engin\Component\Transform\Transform.cpp" />
     <ClCompile Include="97.Engin\Pipeline\00.Geometry\Geometry.cpp" />
     <ClCompile Include="97.Engin\Pipeline\00.Geometry\GeometryHelper.cpp" />

@@ -8,6 +8,7 @@
 #include "../../06.Ui/Game/HpBar.h"
 #include "../../06.Ui/Game/EquipmentSlotUi.h"
 #include "97.Engin/Resource/Sprite.h"
+#include "04.Component/2D/SpriteRenderer.h"
 
 // 무조건 플레이어 생성된 이후 만들기
 EquipmentHud::EquipmentHud()
@@ -40,11 +41,17 @@ void EquipmentHud::Init()
 			auto* slot = new EquipmentSlotUi();
 			slot->GetTransform()->SetPosition({ 68.f + (23.f * i), 47.f + (28.f * j),0 });
 			slot->SetKey(format(L"slot{0}{1}", j, i));
+
+			SpriteRenderer* renderer = new SpriteRenderer();
+			slot->AddComponent(renderer);
+
 			AddPanel(slot);
 			_slot[j].push_back(slot);
 		}
 	}
 	RefreshSlots();
+
+	AddCurrentScenePanselList();
 }
 
 void EquipmentHud::Update()

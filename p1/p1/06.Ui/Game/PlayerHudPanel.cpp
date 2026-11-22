@@ -4,10 +4,12 @@
 #include "../../01.Manager/GameManager.h"
 #include "../../01.Manager/StageManager.h"
 #include "../../03.Object/Entity/Player/Player.h"
+#include "../../04.Component/2D/SpriteRenderer.h"
 #include "../../06.Ui/Image.h"
 #include "../../06.Ui/Game/HpBar.h"
 #include "../../06.Ui/Text.h"
 #include "97.Engin/Resource/Sprite.h"
+#include "97.Engin/Component/Renderer/SpriteTextRenderer.h"
 
 
 
@@ -23,13 +25,15 @@ PlayerHudPanel::PlayerHudPanel()
 		// 밑 이미지
 		HpBar* hpBar = new HpBar();
 
-		hpBar->SetSprite(RESOURCE->Get<Sprite>(L"PlayerHpBarRed"));
+		SpriteRenderer* renderer = new SpriteRenderer();
+		hpBar->AddComponent(renderer);
+		hpBar->GetSpriteRenderer()->SetSprite(RESOURCE->Get<Sprite>(L"PlayerHpBarRed"));
+		hpBar->SetRenderSize(renderer->GetSprite()->GetSize());
 
-		//hpBar->SetSize({ (float)hpBar->GetSprite()->GetSize().x, (float)hpBar->GetSprite()->GetSize().y });
-		hpBar->GetOrAddTransform()->SetPosition({ 70, 24,0 });
-		hpBar->SetBarLength((float)hpBar->GetSprite()->GetSize().x);
+		//hpBar->SetBarLength((float)renderer->GetSprite()->GetSize().x);
 		hpBar->SetKey(L"hpBarBG");
 		hpBar->SetLayer(LAYER_UI);
+
 
 		AddPanel(hpBar);
 	}
@@ -37,68 +41,67 @@ PlayerHudPanel::PlayerHudPanel()
 		// 실제 체력바
 		_hpBar = new HpBar();
 
-		_hpBar->SetSprite(RESOURCE->Get<Sprite>(L"PlayerHpBarGreen"));
+		SpriteRenderer* renderer = new SpriteRenderer();
+		_hpBar->AddComponent(renderer);
+		_hpBar->GetSpriteRenderer()->SetSprite(RESOURCE->Get<Sprite>(L"PlayerHpBarGreen"));
+		_hpBar->SetRenderSize(renderer->GetSprite()->GetSize());
 
-		//_hpBar->SetSize({ (float)_hpBar->GetSprite()->GetSize().x, (float)_hpBar->GetSprite()->GetSize().y });
-		_hpBar->GetTransform()->SetPosition({70, 24 ,0});
-		_hpBar->SetBarLength((float)_hpBar->GetSprite()->GetSize().x);
+		//_hpBar->SetBarLength((float)renderer->GetSprite()->GetSize().x);
 		_hpBar->SetKey(L"hpBar");
-		_hpBar->SetValue((float)_info._currentHp, (float)_info._maxHp);
+		//_hpBar->SetValue((float)_info._currentHp, (float)_info._maxHp);
 		_hpBar->SetLayer(LAYER_UI);
 
-		//auto* player = GAMEMANAGER->GetPlayer();
-		/*cout << "[DEBUG] PlayerHudPanel - Player 주소: " << player << endl;
-		cout << "[DEBUG] PlayerHudPanel - OnHpChanged 주소: " << &(player->OnHpChanged) << endl;
-		_hpConn = GAMEMANAGER->GetPlayer()->OnHpChanged +=
-			[this](float current, float max)
-			{
-				cout << "[DEBUG] OnHpChanged 호출됨: " << current << "/" << max << endl;
-				if (_hpBar)
-					_hpBar->SetValue(current, max);
-				_hpText = format(L"{0}/{1}", current, max);
 
-			};*/
-		Player* player = GAMEMANAGER->GetPlayer();
-
-		if (player == nullptr)
-			cout << "플레이어 없음" << endl;
-
+		AddPanel(_hpBar);
+	}
+	{
 		_hpText = new Text();
-		_hpText->GetTransform()->SetPosition({ 210.f,18.f,0 });
+		_hpText->GetTransform()->SetPosition({ 0.f,-100.f,0.f });
 		_hpText->SetFontSize(16);
 		_hpText->SetText(format(L"{0}/{1}", _info._currentHp, _info._maxHp));
 		_hpText->SetKey(L"hpText");
+		_hpText->GetTransform()->SetScale({ 1.f,1.f,1.f });
+		_hpText->SetRenderSize({ 10,10 });
 
-		AddPanel(_hpText);
+		SpriteTextRenderer* renderer = new SpriteTextRenderer();
+		renderer->Init();
+		_hpText->AddComponent(renderer);
+
+		renderer->SetText(_hpText);
 
 		_hpConn = (GAMEMANAGER->GetPlayer()->OnHpChanged += [this](float current, float max)
 			{
 				_hpBar->SetValue(current, max);
 				_hpText->SetText(format(L"{0}/{1}", current, max));
+				_hpText->GetSpriteTextRenderer()->SetText(_hpText);
 			});
 
-		AddPanel(_hpBar);
-        
+		AddPanel(_hpText);
 	}
 	{
 		Image* hud = new Image();
 
-		hud->SetSprite(RESOURCE->Get<Sprite>(L"PlayerHUD1"));
+		SpriteRenderer* renderer = new SpriteRenderer();
+		hud->AddComponent(renderer);
+		hud->GetSpriteRenderer()->SetSprite(RESOURCE->Get<Sprite>(L"PlayerHUD1"));
+		hud->SetRenderSize(renderer->GetSprite()->GetSize());
 
-		//hud->SetSize({ (float)hud->GetSprite()->GetSize().x, (float)hud->GetSprite()->GetSize().y });
-		hud->GetOrAddTransform()->SetPosition({(float)hud->GetSprite()->GetSize().x * 0.5f,50 ,0});
+		//hud->GetOrAddTransform()->SetPosition({(float)renderer->GetSprite()->GetSize().x * 0.5f,50 ,0});
 		hud->SetKey(L"PlayerHudBG");
 		hud->SetLayer(LAYER_UI);
+
 
 		AddPanel(hud);
 	}
 	{
 		Image* Icon = new Image();
 
-		Icon->SetSprite(RESOURCE->Get<Sprite>(L"GuraIcon"));
+		SpriteRenderer* renderer = new SpriteRenderer();
+		Icon->AddComponent(renderer);
 
-		//Icon->SetSize({ (float)Icon->GetSprite()->GetSize().x, (float)Icon->GetSprite()->GetSize().y });
-		Icon->GetOrAddTransform()->SetPosition({ (float)Icon->GetSprite()->GetSize().x * 0.5f,39,0 });
+		Icon->GetSpriteRenderer()->SetSprite(RESOURCE->Get<Sprite>(L"GuraIcon"));
+		Icon->SetRenderSize(renderer->GetSprite()->GetSize());
+
 		Icon->SetKey(L"PlayerIcon");
 		Icon->SetLayer(LAYER_UI);
 
@@ -108,11 +111,14 @@ PlayerHudPanel::PlayerHudPanel()
 		// 경험치 바 배경
 		Image* ExpBarBg = new Image();
 
-		ExpBarBg->SetSprite(RESOURCE->Get<Sprite>(L"ExpBarBG"));
+		SpriteRenderer* renderer = new SpriteRenderer();
+		ExpBarBg->AddComponent(renderer);
 
-		//ExpBarBg->SetSize({ (float)ExpBarBg->GetSprite()->GetSize().x, (float)ExpBarBg->GetSprite()->GetSize().y });
-		ExpBarBg->GetTransform()->SetScale({ 1.248f,1,1 });
-		ExpBarBg->GetTransform()->SetPosition({ (float)ExpBarBg->GetSprite()->GetSize().x * 0.5f,(float)ExpBarBg->GetSprite()->GetSize().y * 0.5f,0.f });
+		ExpBarBg->GetSpriteRenderer()->SetSprite(RESOURCE->Get<Sprite>(L"ExpBarBG"));
+		ExpBarBg->SetRenderSize(renderer->GetSprite()->GetSize());
+
+		ExpBarBg->GetTransform()->SetScale({ 1.248f,1.f,1.f });
+
 		ExpBarBg->SetKey(L"expBarBG");
 		ExpBarBg->SetLayer(LAYER_UI);
 		AddPanel(ExpBarBg);
@@ -121,13 +127,15 @@ PlayerHudPanel::PlayerHudPanel()
 		//경험치 바 이미지
 		_expBar = new HpBar();
 
-		_expBar->SetSprite(RESOURCE->Get<Sprite>(L"ExpBarFull"));
+		SpriteRenderer* renderer = new SpriteRenderer();
+		_expBar->AddComponent(renderer);
 
-		//_expBar->GetTransform()->SetSize({ (float)_expBar->GetSprite()->GetSize().x, (float)_expBar->GetSprite()->GetSize().y });
-		_expBar->GetTransform()->SetScale({ 1.248f,1,1 });
-		_expBar->GetTransform()->SetPosition({ 0, 13,0 });
-		_expBar->SetBarLength((float)_expBar->GetSprite()->GetSize().x * 1.248f);
-		_expBar->SetValue((float)_info._exp, (float)_info._maxExp);
+		_expBar->GetSpriteRenderer()->SetSprite(RESOURCE->Get<Sprite>(L"ExpBarFull"));
+		_expBar->SetRenderSize(renderer->GetSprite()->GetSize());
+
+		_expBar->GetTransform()->SetScale({ 1.248f,1.f,1.f });
+		//_expBar->SetBarLength((float)renderer->GetSprite()->GetSize().x * 1.248f);
+		//_expBar->SetValue((float)_info._exp, (float)_info._maxExp);
 
 		_expConn = 
 			move(GAMEMANAGER->GetPlayer()->OnExpChanged += 
@@ -145,11 +153,14 @@ PlayerHudPanel::PlayerHudPanel()
 		// 경험치 바 프레임
 		Image* ExpBarFrame = new Image();
 
-		ExpBarFrame->SetSprite(RESOURCE->Get<Sprite>(L"ExpBarFrame"));
+		SpriteRenderer* renderer = new SpriteRenderer();
+		ExpBarFrame->AddComponent(renderer);
 
-		//ExpBarFrame->SetSize({ (float)ExpBarFrame->GetSprite()->GetSize().x, (float)ExpBarFrame->GetSprite()->GetSize().y });
+		ExpBarFrame->GetSpriteRenderer()->SetSprite(RESOURCE->Get<Sprite>(L"ExpBarFrame"));
+		ExpBarFrame->SetRenderSize(renderer->GetSprite()->GetSize());
+
 		ExpBarFrame->GetTransform()->SetScale({ 1.248f,1,1 });
-		ExpBarFrame->GetTransform()->SetPosition({ (float)ExpBarFrame->GetSprite()->GetSize().x * 0.5f,(float)ExpBarFrame->GetSprite()->GetSize().y * 0.5f,0.f });
+		//ExpBarFrame->GetTransform()->SetPosition({ (float)renderer->GetSprite()->GetSize().x * 0.5f,(float)renderer->GetSprite()->GetSize().y * 0.5f,0.f });
 		ExpBarFrame->SetKey(L"expBarFrame");
 		ExpBarFrame->SetLayer(LAYER_UI);
 		AddPanel(ExpBarFrame);
@@ -157,22 +168,37 @@ PlayerHudPanel::PlayerHudPanel()
 	{
 		_levelText = new Text();
 		_levelText->SetText(format(L"Lv.{0}", 1));
-		_levelText->GetTransform()->SetPosition({745.f,-5.f,0});
+		_levelText->GetTransform()->SetPosition({345.f,295.f,0});
 		_levelText->SetFontSize(30);
+		_levelText->SetRenderSize({ 10,10 });
+		_levelText->GetTransform()->SetScale({ 2.f,2.f,1.f });
+
+		SpriteTextRenderer* renderer = new SpriteTextRenderer();
+		renderer->Init();
+		_levelText->AddComponent(renderer);
+
+		renderer->SetText(_levelText);
+
 		_levelConn = move(GAMEMANAGER->GetPlayer()->OnLevelChanged += [this](int32 arg)
 			{
 				_levelText->SetText(format(L"Lv.{0}", arg));
+				_levelText->GetSpriteTextRenderer()->SetText(_levelText);
 			});
+
 		_levelText->SetKey(L"levelText");
 		_levelText->SetLayer(LAYER_UI);
+
+
 		AddPanel(_levelText);
 	}
 	{
 		Image* Coin = new Image();
 
-		Coin->SetSprite(RESOURCE->Get<Sprite>(L"Coin"));
+		SpriteRenderer* renderer = new SpriteRenderer();
+		Coin->AddComponent(renderer);
+		Coin->GetSpriteRenderer()->SetSprite(RESOURCE->Get<Sprite>(L"Coin"));
+		Coin->SetRenderSize(renderer->GetSprite()->GetSize());
 
-		//Coin->SetSize({ (float)Coin->GetSprite()->GetSize().x, (float)Coin->GetSprite()->GetSize().y });
 		Coin->GetTransform()->SetScale({ 1.5f,1.5f,1 });
 		Coin->GetTransform()->SetPosition({ 675.f, 50.f,0 });
 		Coin->SetKey(L"coin");
@@ -182,9 +208,11 @@ PlayerHudPanel::PlayerHudPanel()
 	{
 		Image* KillCountUi = new Image();
 
-		KillCountUi->SetSprite(RESOURCE->Get<Sprite>(L"KillCount"));
+		SpriteRenderer* renderer = new SpriteRenderer();
+		KillCountUi->AddComponent(renderer);
+		KillCountUi->GetSpriteRenderer()->SetSprite(RESOURCE->Get<Sprite>(L"KillCount"));
+		KillCountUi->SetRenderSize(renderer->GetSprite()->GetSize());
 
-		//KillCountUi->SetSize({ (float)KillCountUi->GetSprite()->GetSize().x, (float)KillCountUi->GetSprite()->GetSize().y });
 		KillCountUi->GetTransform()->SetScale({ 1.5f,1.5f ,1});
 		KillCountUi->GetTransform()->SetPosition({ 675.f, 90.f,0 });
 		KillCountUi->SetKey(L"killCount");
@@ -193,53 +221,111 @@ PlayerHudPanel::PlayerHudPanel()
 	}
 	{
 		_killText = new Text();
+
 		_killText->SetText(format(L"{0}", 0));
-		_killText->GetTransform()->SetPosition({ 700.f,35.f,0 });
+		_killText->GetTransform()->SetPosition({ 300.f,265.f,0 });
 		_killText->SetFontSize(32);
+		_killText->SetRenderSize({ 10,10 });
+
+		_killText->GetTransform()->SetScale({ 2.f,2.f,2.f });
+
+		_killText->SetKey(L"killCountText");
+		_killText->SetLayer(LAYER_UI);
+
+		SpriteTextRenderer* renderer = new SpriteTextRenderer();
+		renderer->Init();
+		_killText->AddComponent(renderer);
+
+		renderer->SetText(_killText);
+
 		_killConn = GET_SINGLE(StageManager)->OnKillCountChanged += [this](int32 arg)
 			{
 				_killText->SetText(format(L"Lv.{0}", arg));
+				_killText->GetSpriteTextRenderer()->SetText(_killText);
 			};
-		_killText->SetKey(L"killCountText");
-		_killText->SetLayer(LAYER_UI);
+
 		AddPanel(_killText);
 
 	}
 	{
 		_coinText = new Text();
+
 		_coinText->SetText(format(L"{0}", 0));
-		_coinText->GetTransform()->SetPosition({ 700.f,75.f,0 });
+		_coinText->GetTransform()->SetPosition({ 300.f,225.f,0 });
 		_coinText->SetFontSize(32);
+		_coinText->SetRenderSize({ 10,10 });
+
+		_coinText->GetTransform()->SetScale({ 2.f,2.f,2.f });
+
+		_coinText->SetKey(L"coinCountText");
+		_coinText->SetLayer(LAYER_UI);
+
+		SpriteTextRenderer* renderer = new SpriteTextRenderer();
+		renderer->Init();
+		_coinText->AddComponent(renderer);
+
+		renderer->SetText(_coinText);
+
 		_coinConn = (GET_SINGLE(StageManager)->OnCoinCountChanged += [this](int32 arg)
 			{
 				_coinText->SetText(format(L"{0}", arg));
+				_coinText->GetSpriteTextRenderer()->SetText(_coinText);
 			});
-		_coinText->SetKey(L"coinCountText");
-		_coinText->SetLayer(LAYER_UI);
+
 		AddPanel(_coinText);
 	}
 	{
 		_stageText = new Text();
 		_stageText->SetText(L"Stage 1");
-		_stageText->GetTransform()->SetPosition({ 400.f,20.f,0 });
+		_stageText->GetTransform()->SetPosition({ 0.f,280.f,0 });
 		_stageText->SetFontSize(18);
 		_stageText->SetKey(L"stageText");
 		_stageText->SetLayer(LAYER_UI);
+		_stageText->SetRenderSize({ 10,10 });
+
+		_stageText->GetTransform()->SetScale({ 2.f,2.f,1.f });
+
+		SpriteTextRenderer* renderer = new SpriteTextRenderer();
+		renderer->Init();
+		_stageText->AddComponent(renderer);
+
+		renderer->SetText(_stageText);
+
 		AddPanel(_stageText);
 	}
 	{
 		_timeText = new Text();
+
 		_timeText->SetText(format(L"{0}:{1}", 0, 0));
-		_timeText->GetTransform()->SetPosition({ 400.f,32.f,0 });
+		_timeText->GetTransform()->SetPosition({ 0.f,268.f,0 });
 		_timeText->SetFontSize(32);
+		_timeText->SetRenderSize({ 10,10 });
+
+		_timeText->GetTransform()->SetScale({ 2.f,2.f,1.f });
+
+		_timeText->SetKey(L"timeText");
+		_timeText->SetLayer(LAYER_UI);
+
+		SpriteTextRenderer* renderer = new SpriteTextRenderer();
+		renderer->Init();
+		_timeText->AddComponent(renderer);
+
+		renderer->SetText(_timeText);
+
+		// 지금은 임시 방편으로 이렇게 해놓고 나중에 자동으로 바뀌게끔 고민을 해보자
 		_timeConn = (GET_SINGLE(StageManager)->OnTimeChanged += [this](int32 arg)
 			{
 				_timeText->SetText(FormatTimeMMSS(arg));
+				_timeText->GetSpriteTextRenderer()->SetText(_timeText);
 			});
-		_timeText->SetKey(L"timeText");
-		_timeText->SetLayer(LAYER_UI);
+
 		AddPanel(_timeText);
 	}
+
+
+	
+
+	AddCurrentScenePanselList();
 }
 
 PlayerHudPanel::~PlayerHudPanel()

@@ -74,7 +74,7 @@ void StartScene::Init()
 
 	_ui->SetLayer(LAYER_UI);
 	_ui->SetKey(L"StartButton");
-	_ui->AddOnClickDelegate(this, &StartScene::GameStart);
+	_ui->AddOnClickDelegate(this, &StartScene::StartEditMode);
 	_ui->Init();
 	_uis.push_back(_ui);
 	AddObject(_ui);
@@ -120,7 +120,6 @@ void StartScene::Init()
 		_uis.push_back(background);
 
 	}
-
 
 	/*{
 		// bitmap으로 텍스트 만들어보는 실험

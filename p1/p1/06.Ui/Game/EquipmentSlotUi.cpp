@@ -60,6 +60,7 @@ void EquipmentSlotUi::SetEquipmentSprite(Equipment* eq)
 {
 	if (eq == nullptr)
 		return;
+
 	_eq = eq;
 
 	SetSprite(RESOURCE->Get<Sprite>(_eq->GetName()));

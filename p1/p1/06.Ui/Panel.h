@@ -1,5 +1,5 @@
 #pragma once
-#include "Ui.h"
+#include "06.Ui/Ui.h"
 
 
 class Panel : public Ui
@@ -18,7 +18,10 @@ public:
 	
 	void Clear();
 
-	vector<Ui*>& GetPanels()  { return _panels; } 
+	virtual void SetIsActivity(bool isActivity);
+	void AddCurrentScenePanselList();
+
+	vector<Ui*>& GetPanels()  { return _panels; }
 
 private:
 	vector<Ui*> _panels; // 패널 리스트

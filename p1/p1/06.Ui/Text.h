@@ -14,7 +14,7 @@ public:
 	virtual void Update() override;
 	//virtual void Render(HDC hdc) override;
 
-	void SetText(const wstring& text) { _text = text; }
+	void SetText(const wstring& text);
 	wstring GetText() const { return _text; }
 
 	void SetFontSize(const float& fontSize);
@@ -23,6 +23,8 @@ public:
 	void SetColor(const COLORREF color) { _color = color; }
 protected:
 	wstring _text;
+
+
 	int32 _fontSize = 16;
 	COLORREF _color = RGB(255, 255, 255);
 };

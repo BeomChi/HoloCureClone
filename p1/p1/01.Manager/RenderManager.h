@@ -1,6 +1,7 @@
 #pragma once
 #include "RenderHelper.h"
 
+class MeshRenderer;
 
 class RenderManager
 {
@@ -19,6 +20,8 @@ private:
 
 	void GettherRenderableObjects();
 	void RenderObjects(vector<GameObject*> renderObject);
+
+	void RenderPipelineStart(MeshRenderer* meshRenderer);
 
 	Matrix SetRenderScale(Vec2 size);
 

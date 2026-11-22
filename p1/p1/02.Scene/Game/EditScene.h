@@ -5,6 +5,7 @@
 class GameObject;
 class Panel;
 class UiLayoutManager;
+class Ui;
 
 class EditScene : public Scene
 {
@@ -18,6 +19,7 @@ public:
 	virtual void Render(HDC hdc) override;
 
 	bool InSideObject(GameObject* obj);
+	bool InSideObject(Ui* ui);
 	void SelectObject();
 	void MoveSelectedObject();
 

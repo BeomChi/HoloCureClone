@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Panel.h"
-
+#include "../01.Manager/SceneManager.h"
+#include "../02.Scene/Scene.h"
 
 Panel::Panel()
 {
@@ -16,7 +17,7 @@ void Panel::Init()
 {
 	Super::Init();
 
-	for (Ui* panel : _panels)
+	for (GameObject* panel : _panels)
 	{
 		if (panel != nullptr)
 		{
@@ -29,7 +30,7 @@ void Panel::Update()
 {
 	Super::Update();
 	
-	for (Ui* panel : _panels)
+	for (GameObject* panel : _panels)
 	{
 		if (panel != nullptr)
 		{
@@ -44,7 +45,7 @@ void Panel::Update()
 void Panel::Render(HDC hdc)
 {
 	Super::Render(hdc);
-	for (Ui* panel : _panels)
+	for (GameObject* panel : _panels)
 	{
 		if (panel != nullptr)
 		{
@@ -79,14 +80,38 @@ void Panel::RemovePanel(Ui* panel)
 
 void Panel::Clear()
 {
-	for (Ui* panel : _panels)
+	/*for (Ui* panel : _panels)
 	{
 		if (panel != nullptr)
 		{
 			SAFE_DELETE(panel);
 		}
-	}
+	}*/
 
 	_panels.clear();
+}
+
+void Panel::SetIsActivity(bool isActivity)
+{
+	_isActivity = isActivity;
+
+	for (GameObject* panel : _panels)
+	{
+		if (panel != nullptr)
+		{
+			panel->SetIsActivity(true);
+		}
+	}
+}
+
+void Panel::AddCurrentScenePanselList()
+{
+	for (GameObject* panel : _panels)
+	{
+		if (panel != nullptr)
+		{
+			SCENE->GetCurrentScene()->AddObject(panel);
+		}
+	}
 }
 

@@ -70,16 +70,23 @@ void EditScene::Init()
 		Sprite* sprite = RESOURCE->Get<Sprite>(L"Stage01");
 
 		GameObject* background = new GameObject();
-		MeshRenderer* meshRenderer = new MeshRenderer(SCENE->GetGraphics()->GetDevice(), SCENE->GetGraphics()->GetDeviceContext());
 		SpriteRenderer* renderer = new SpriteRenderer();
 		renderer->SetSprite(sprite);
 		background->SetLayer(LAYER_BACKGROUND);
-		background->GetOrAddTransform()->SetScale(Vec3(3, 3, 1));
 
 		const Vec2 size = sprite->GetSize();
 
-		//background->SetScale(Vector( 3,3 ));
-		background->GetTransform()->SetPosition(Vec3(size.x / 2, size.y / 2, 0));
+		auto meshRenderer = new MeshRenderer(SCENE->GetGraphics()->GetDevice(),
+			SCENE->GetGraphics()->GetDeviceContext());
+
+		background->AddComponent(meshRenderer);
+
+		auto material = RESOURCE->Get<Material>(L"Default");
+		meshRenderer->SetMaterial(material);
+		auto mesh = RESOURCE->Get<Mesh>(L"Rectangle");
+		meshRenderer->SetMesh(mesh);
+
+		background->GetOrAddTransform()->SetScale({ 3,3,1 });
 
 		background->AddComponent(renderer);
 		AddObject(background);
@@ -98,25 +105,25 @@ void EditScene::Init()
 	}
 
 	
-	{
+	/*{ // 여기도 일단 완료 나중에 영어 텍스트 아틀라스 만들면 다시 보기
 		GameOverHud* hudPanel = new GameOverHud();
 		hudPanel->SetLayer(LAYER_UI);
 		_panel = hudPanel;
 		AddObject(hudPanel);
-	}
-	/*{
+	}*/
+	/*{ // 여기 일단 완료
 		PlayerHudPanel* hudPanel = new PlayerHudPanel();
 		hudPanel->SetLayer(LAYER_UI);
 		_panel = hudPanel;
 		AddObject(hudPanel);
 	}*/
-	/*{
+	{
 		EquipmentHud* equipmentHud = new EquipmentHud();
 		equipmentHud->Init();
 		equipmentHud->SetLayer(LAYER_UI);
 		_panel = equipmentHud;
 		AddObject(equipmentHud);
-	}*/
+	}
 	 /*{
 		EquipmentSelectHud* equipmentSelectHud = new EquipmentSelectHud();
 		equipmentSelectHud->SetLayer(LAYER_UI);
@@ -143,7 +150,7 @@ void EditScene::Update()
 		if (_panel)
 		{
 			vector<Ui*> objects = _panel->GetPanels();
-			_uiLayoutManager->Save("a.json", objects);
+			_uiLayoutManager->Save("ui_Equipmentlay.json", objects);
 		}
 		else
 		{
@@ -157,7 +164,7 @@ void EditScene::Update()
 		if (_panel)
 		{
 			vector<Ui*> objects = _panel->GetPanels();
-			_uiLayoutManager->Load("a.json", objects);
+			_uiLayoutManager->Load("ui_Equipmentlay.json", objects);
 		}
 		else
 		{
@@ -175,8 +182,11 @@ void EditScene::Render(HDC hdc)
 bool EditScene::InSideObject(GameObject* obj)
 {
 	POINT mousePos = INPUT->GetMousePos();
+
 	Vec3 objPos = obj->GetOrAddTransform()->GetPosition();
 	Vec3 objSize = obj->GetTransform()->GetScale();
+
+	objPos = SCENE->WorldToScreen({ objPos.x,objPos.y });
 
 	return (mousePos.x <= objPos.x + objSize.x &&
 		mousePos.x >= objPos.x - objSize.x &&
@@ -185,11 +195,21 @@ bool EditScene::InSideObject(GameObject* obj)
 
 }
 
-void EditScene::SelectObject()
+bool EditScene::InSideObject(Ui* ui)
 {
-	
 	POINT mousePos = INPUT->GetMousePos();
 
+	RECT rect = ui->GetRect();
+
+	return mousePos.x >= rect.left &&
+		mousePos.x <= rect.right &&
+		mousePos.y >= rect.top &&
+		mousePos.y <= rect.bottom;
+}
+
+void EditScene::SelectObject()
+{
+	POINT mousePos = INPUT->GetMousePos();
 
 	if (INPUT->GetButtonDown(KeyType::LeftMouse))
 	{
@@ -197,11 +217,14 @@ void EditScene::SelectObject()
 		{
 			_selectedObject = nullptr;
 
+			Vec3 mouseWorld = SCENE->ScreenToWorld({ (float)mousePos.x, (float)mousePos.y });
+
 			if (_panel == nullptr)
 			{
 				for (int i = LAYER_MAXCOUNT - 1; i >= 0; i--)
 				{
 					vector<GameObject*> objects = GetGameObjects(i);
+
 					for (int j = objects.size() - 1; j >= 0; j--)
 					{
 						if (InSideObject(objects[j]))
@@ -209,8 +232,7 @@ void EditScene::SelectObject()
 							_selectedObject = objects[j];
 							_isDragging = true;
 
-							_dragOffset = Vec3(mousePos.x, mousePos.y,0) - objects[j]->GetOrAddTransform()->GetPosition();
-							wstring s = _selectedObject->GetKey();
+							_dragOffset = mouseWorld - objects[j]->GetOrAddTransform()->GetPosition();
 							return;
 						}
 					}
@@ -218,7 +240,6 @@ void EditScene::SelectObject()
 			}
 			else
 			{
-				// 패널이 있을 때는 패널 내에서만 선택 가능하도록 구현
 				vector<Ui*> panelObjects = _panel->GetPanels();
 				for (int i = panelObjects.size() - 1; i >= 0; i--)
 				{
@@ -227,7 +248,7 @@ void EditScene::SelectObject()
 						_selectedObject = panelObjects[i];
 						_isDragging = true;
 
-						_dragOffset = Vec3(mousePos.x, mousePos.y,0) - panelObjects[i]->GetOrAddTransform()->GetPosition();
+						_dragOffset = mouseWorld - panelObjects[i]->GetOrAddTransform()->GetPosition();
 
 						return;
 					}
@@ -239,8 +260,6 @@ void EditScene::SelectObject()
 			_isDragging = false;
 		}
 	}
-
-	return;
 }
 
 void EditScene::MoveSelectedObject()
@@ -249,6 +268,9 @@ void EditScene::MoveSelectedObject()
 		return;
 
 	POINT mousePos = INPUT->GetMousePos();
-	_selectedObject->GetOrAddTransform()->SetPosition(Vec3(mousePos.x, mousePos.y, 0) - _dragOffset);
+
+	Vec3 mouseWorld = SCENE->ScreenToWorld({ (float)mousePos.x, (float)mousePos.y });
+
+	_selectedObject->GetOrAddTransform()->SetPosition(mouseWorld - _dragOffset);
 }
 

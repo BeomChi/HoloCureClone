@@ -7,6 +7,7 @@
 #include "../../02.Scene/Scene.h"
 #include "../../03.Object/Item/Equipment/Equipment.h"
 #include "../../03.Object/Entity/Player/Player.h"
+#include "../../04.Component/2D/SpriteRenderer.h"
 #include "../../06.Ui/Image.h"
 #include "../../06.Ui/Text.h"
 #include "97.Engin/Resource/Sprite.h"
@@ -23,17 +24,21 @@ EquipmentSelectSlotUi::EquipmentSelectSlotUi(Equipment* eq)
 
 	_eq = eq;
 
-	_icon = new Image();
+	{
+		_icon = new Image();
 
-	Button::SetOnClick([this]()
-		{
-			OnClicked();
-		});
+		Button::SetOnClick([this]()
+			{
+				OnClicked();
+			});
 
-	//_icon->SetPos({ _pos.x - 200.f,_pos.y - 5 });
-	//_icon->SetLayer(LAYER_UI);
-	//GET_SINGLE(SceneManager)->GetCurrentScene()->AddObject(_icon);
-	
+		Vec3 pos = GetTransform()->GetPosition();
+
+		_icon->GetTransform()->SetPosition({ pos.x - 200.f,pos.y - 5,0 });
+		_icon->SetLayer(LAYER_UI);
+		
+		//SCENE->GetCurrentScene()->AddObject(_icon);
+	}
 
 	//_iconFrame = new Image();
 	//_iconFrame->SetLayer(LAYER_UI);
@@ -142,7 +147,8 @@ void EquipmentSelectSlotUi::SetSlot()
 		return;
 
 	Sprite* sprite = RESOURCE->Get<Sprite>(_eq->GetName());
-	_icon->SetSprite(sprite);
+	_icon->GetSpriteRenderer()->SetSprite(sprite);
+	//_icon->SetSprite(sprite);
 	//_icon->SetSize({ (float)sprite->GetSize().x, (float)sprite->GetSize().y });
 	//_icon->SetPos({ _pos.x,_pos.y});
 }

@@ -2,6 +2,7 @@
 #include "Ui.h"
 
 class Sprite;
+class SpriteRenderer;
 
 class Image : public Ui
 {
@@ -15,14 +16,14 @@ public:
 	virtual void Render(HDC hdc) override;
 
 	
-	Sprite* GetSprite() { return _sprites; }
+	Sprite* GetSprite() { return _sprite; }
 
-	void SetSprite(Sprite* sprite) { _sprites = sprite; }
+	void SetSprite(Sprite* sprite);
 
 
 protected:
-	Sprite* _sprites = nullptr;
-
+	Sprite* _sprite = nullptr;
+	SpriteRenderer* renderer = nullptr;
 
 	float _sumTime = 0;
 };

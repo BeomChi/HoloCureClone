@@ -10,6 +10,7 @@ class Camera;
 class MeshRenderer;
 class Animator;
 class SpriteRenderer;
+class SpriteTextRenderer;
 
 
 class GameObject
@@ -46,7 +47,7 @@ public:
 
 	// IsActivity
 	bool GetIsActivity() { return _isActivity; }
-	void SetIsActivity(bool isActivity) { _isActivity = isActivity; }
+	virtual void SetIsActivity(bool isActivity) { _isActivity = isActivity; }
 
 	virtual void OnEnable();
 
@@ -88,6 +89,7 @@ public:
 	MeshRenderer* GetMeshRenderer();
 	Animator* GetAnimator();
 	SpriteRenderer* GetSpriteRenderer();
+	SpriteTextRenderer* GetSpriteTextRenderer();
 
 	Transform* GetOrAddTransform();
 

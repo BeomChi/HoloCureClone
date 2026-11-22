@@ -288,9 +288,6 @@
     <ClInclude Include="04.Component\Camera\CameraComponent.h">
       <Filter>소스 파일\04.Component\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="04.Component\2D\SpriteRenderer.h">
-      <Filter>소스 파일\04.Component\2D</Filter>
-    </ClInclude>
     <ClInclude Include="04.Component\2D\AnimationComponent.h">
       <Filter>소스 파일\04.Component\2D</Filter>
     </ClInclude>
@@ -582,6 +579,12 @@
     <ClInclude Include="SimpleMath.h">
       <Filter>소스 파일\99.Header\Banana</Filter>
     </ClInclude>
+    <ClInclude Include="04.Component\2D\SpriteRenderer.h">
+      <Filter>소스 파일\97.Engin\Component\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="97.Engin\Component\Renderer\SpriteTextRenderer.h">
+      <Filter>소스 파일\97.Engin\Component\Renderer</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Utils.cpp">
@@ -631,9 +634,6 @@
     </ClCompile>
     <ClCompile Include="04.Component\Camera\CameraComponent.cpp">
       <Filter>소스 파일\04.Component\Camera</Filter>
-    </ClCompile>
-    <ClCompile Include="04.Component\2D\SpriteRenderer.cpp">
-      <Filter>소스 파일\04.Component\2D</Filter>
     </ClCompile>
     <ClCompile Include="04.Component\2D\AnimationComponent.cpp">
       <Filter>소스 파일\04.Component\2D</Filter>
@@ -925,6 +925,12 @@
     </ClCompile>
     <ClCompile Include="SimpleMath.cpp">
       <Filter>소스 파일\99.Header\Banana</Filter>
+    </ClCompile>
+    <ClCompile Include="04.Component\2D\SpriteRenderer.cpp">
+      <Filter>소스 파일\97.Engin\Component\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="97.Engin\Component\Renderer\SpriteTextRenderer.cpp">
+      <Filter>소스 파일\97.Engin\Component\Renderer</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
