@@ -22,9 +22,7 @@ EquipmentSelectHud::EquipmentSelectHud()
 	{
 		EquipmentSelectSlotUi* slot = new EquipmentSelectSlotUi(equips[i]);
 
-		slot->GetTransform()->SetPosition({ 400.f, 200.f + (i * 65),0 });
-		slot->GetIcon()->GetTransform()->SetPosition({ slot->GetTransform()->GetPosition().x - 160,
-			slot->GetTransform()->GetPosition().y + 5 ,0 });
+		slot->GetTransform()->SetPosition({ 0.f, 200.f + (i * 65),0 });
 
 		slot->SetKey(format(L"slot{0}", i));
 		_slot.push_back(slot);	

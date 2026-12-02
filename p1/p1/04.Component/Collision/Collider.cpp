@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "Collider.h"
-#include "../../01.Manager/GameManager.h"
-#include "../../03.Object/GameObject.h"
+#include "01.Manager/GameManager.h"
+#include "03.Object/GameObject.h"
 #include "BoxCollider.h"
 #include "SphereCollider.h"
 #include "97.Engin/Component/Transform/Transform.h"
@@ -18,8 +18,7 @@ Collider::~Collider()
 
 void Collider::Init()
 {
-    _debugShow =
-        GAMEMANAGER->OnDebugShow += [this](bool isActivity)
+    _debugShow = GAMEMANAGER->OnDebugShow += [this](bool isActivity)
         {
             _showDebug = isActivity;
         };
@@ -75,9 +74,8 @@ bool Collider::MyIntersectRect(LPRECT lrRect, GameObject* r1, GameObject* r2)
 {
 #pragma region 중략 : 크기랑 좌표 구하는 부분
 
-
-    Vec3 size1 = r1->GetTransform()->GetScale();
-    Vec3 size2 = r2->GetTransform()->GetScale();
+    Vec3 size1 = r1->GetCollider()->GetSize() * r1->GetTransform()->GetScale();
+    Vec3 size2 = r2->GetCollider()->GetSize() * r2->GetTransform()->GetScale();
 
     Vec3 pos1 = r1->GetTransform()->GetPosition();
     Vec3 pos2 = r2->GetTransform()->GetPosition();
@@ -118,4 +116,17 @@ void Collider::ClearCollisionMap()
 Vec3 Collider::GetWorldPos() const
 {
     return _gameObject->GetTransform()->GetPosition() + _offset;
+}
+
+Vec3 Collider::GetDebugSize()
+{
+    Vec3 scale = GetGameObject()->GetTransform()->GetScale();
+    Vec3 size = GetSize();
+
+    return { size.x * scale.x, size.y * scale.y, 1.f };
+}
+
+Vec3 Collider::GetDebugPosition()
+{
+    return GetGameObject()->GetTransform()->GetPosition();
 }

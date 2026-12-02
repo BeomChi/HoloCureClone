@@ -1,9 +1,15 @@
 #include "pch.h"
 #include "Bar.h"
+#include "01.Manager/SceneManager.h"
+#include "01.Manager/ResourceManager.h"
 #include "97.Engin/Resource/Sprite.h"
+#include "97.Engin/Component/Renderer/MeshRenderer.h"
 
 Bar::Bar()
 {
+	auto meshRenderer = GetMeshRenderer();
+	auto mesh = RESOURCE->Get<Mesh>(L"BarRectangle");
+	meshRenderer->SetMesh(mesh);
 }
 
 Bar::~Bar()
@@ -18,19 +24,7 @@ void Bar::Init()
 void Bar::Update()
 {
 	Super::Update();
-	
-	if (_maxValue <= 0.f) 
-		return;
 
-	//float ratio = _currentValue / _maxValue;
-	//ratio = clamp(ratio, 0.f, 1.f);
-
-
-	// X축 길이만 비율 조정 (Y는 고정)
-	//SetSize({ _barLength * ratio, _size.y });
-
-	// 좌측 고정 위치 기준
-	//SetPos(_originPos);
 }
 
 void Bar::Render(HDC hdc)
@@ -65,12 +59,32 @@ void Bar::SetValue(float current, float max)
 	cout << "[Bar::SetValue] 호출됨: " << current << " / " << max << endl;
 	_currentValue = current;
 	_maxValue = max;
+
+	UpdateBar();
 }
 
 void Bar::SetBarLength(float length)
 {
 	_barLength = length;
-	GetOrAddTransform()->SetScale(Vec3(length, 1, 1));
+
+	Vec3 scale = GetTransform()->GetScale();
+	scale.x = length;
+	GetTransform()->SetScale(scale);
+
+	UpdateBar();
+}
+
+void Bar::UpdateBar()
+{
+	if (_maxValue <= 0.f)
+		return;
+
+	float ratio = _currentValue / _maxValue;
+	ratio = clamp(ratio, 0.f, 1.f);
+
+
+	// X축 길이만 비율 조정 (Y는 고정)
+	GetTransform()->SetScale({ _barLength * ratio,1.f,1.f });
 }
 
 //void Bar::SetOriginPos(Vec2 pos)

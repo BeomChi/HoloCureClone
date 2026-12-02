@@ -33,6 +33,8 @@ public:
 private:
 	vector<SpriteRenderData> _spriteRenderData;
 	Sprite* _numberSprite[10];
+	vector<Sprite*> _capitalLetterSprite;
+	vector<Sprite*> _smallLetterSprite;
 	Text* _text;
 };
 

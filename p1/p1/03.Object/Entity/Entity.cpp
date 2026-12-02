@@ -1,11 +1,11 @@
 #include "pch.h"
 #include "Entity.h"
-#include "../../01.Manager/ResourceManager.h"
-#include "../../01.Manager/GameManager.h"
-#include "../../01.Manager/SceneManager.h"
-#include "../../02.Scene/Scene.h"
-#include "../../03.Object/ObjectPool/ObjectPool.h"
-#include "../../06.Ui/Game/DamageText.h"
+#include "01.Manager/ResourceManager.h"
+#include "01.Manager/GameManager.h"
+#include "01.Manager/SceneManager.h"
+#include "02.Scene/Scene.h"
+#include "03.Object/ObjectPool/ObjectPool.h"
+#include "06.Ui/Game/DamageText.h"
 #include "97.Engin/Component/Animation/Animator.h"
 #include "97.Engin/Component/Renderer/MeshRenderer.h"
 
@@ -54,15 +54,18 @@ void Entity::TakeDamage(const DamageInfo& dmg)
 
 
 	// 디버깅용 로그
-	/*if (dmg._isCritical)
+	if (dmg._isCritical)
 		cout << "★ 크리티컬 데미지! (" << dmg._finalDamage << ")" << endl;
 	else
-		cout << "일반 데미지 (" << dmg._finalDamage << ")" << endl;*/
+		cout << "일반 데미지 (" << dmg._finalDamage << ")" << endl;
 
 	_info._currentHp -= dmg._finalDamage;
 
+	Vec3 pos = GetTransform()->GetPosition();
+	pos.x += 10.f;
+
 	auto damageText = GET_SINGLE(ObjectPool)->Get<DamageText>(L"DamageText");
-	damageText->ShowDamage(dmg._finalDamage, this->GetTransform()->GetPosition(), dmg._isCritical);
+	damageText->ShowDamage(dmg._finalDamage, pos, dmg._isCritical);
 	damageText->SetFontSize(24);
 
 	SCENE->GetCurrentScene()->AddObject(damageText);

@@ -37,9 +37,10 @@ void Shubangelion::Init()
 	AddComponent(_ani);
 	_attack = START;
 
-	_score = 500;
-	Super::Init();
 
+	_score = 500;
+
+	Super::Init();
 }
 
 void Shubangelion::Update()

@@ -28,6 +28,13 @@ void SpriteTextRenderer::Init()
 	_numberSprite[7] = RESOURCE->Get<Sprite>(L"NumberTypeNormal7");
 	_numberSprite[8] = RESOURCE->Get<Sprite>(L"NumberTypeNormal8");
 	_numberSprite[9] = RESOURCE->Get<Sprite>(L"NumberTypeNormal9");
+
+    for (int32 i = 0; i < 26; i++)
+    {
+        _capitalLetterSprite.push_back( RESOURCE->Get<Sprite>(format(L"AtlasTypeWhiteCapitalLetter{}", i)));
+
+        _smallLetterSprite.push_back(RESOURCE->Get<Sprite>(format(L"AtlasTypeWhiteSmallLetter{}", i)));
+    }
 }
 
 void SpriteTextRenderer::Update()
@@ -42,6 +49,7 @@ void SpriteTextRenderer::TransToSprite()
     _spriteRenderData.clear();
     _spriteRenderData.resize(length);
 
+    // 현재는 숫자와 알파벳 모두 5x7 고정 폭
     float width = _numberSprite[0]->GetSize().x;
     float startX = -(length * width) * 0.5f;
 
@@ -51,22 +59,35 @@ void SpriteTextRenderer::TransToSprite()
 
     for (wchar_t c : text)
     {
-        if (c == L'/' || c < L'0' || c > L'9')
+        Sprite* sprite = nullptr;
+
+        // 대문자 A ~ Z
+        if (c >= L'A' && c <= L'Z')
         {
-            _spriteRenderData[i].sprite = _numberSprite[1];
-            offset.x = startX + (i * width);
-            _spriteRenderData[i].offset = offset;
-
-            i++;
-            continue;
+            int32 index = c - L'A';
+            sprite = _capitalLetterSprite[index];
         }
-
-        int digit = c - L'0';
-        Sprite* digitSprite = _numberSprite[digit];
+        // 소문자 a ~ z
+        else if (c >= L'a' && c <= L'z')
+        {
+            int32 index = c - L'a';
+            sprite = _smallLetterSprite[index];
+        }
+        // 숫자 0 ~ 9
+        else if (c >= L'0' && c <= L'9')
+        {
+            int32 index = c - L'0';
+            sprite = _numberSprite[index];
+        }
+        // 그 외 문자
+        else
+        {
+            sprite = _numberSprite[1];
+        }
 
         offset.x = startX + (i * width);
 
-        _spriteRenderData[i].sprite = digitSprite;
+        _spriteRenderData[i].sprite = sprite;
         _spriteRenderData[i].offset = offset;
 
         i++;

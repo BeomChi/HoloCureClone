@@ -21,6 +21,7 @@ public:
 	virtual void SetIsActivity(bool isActivity);
 	void AddCurrentScenePanselList();
 
+
 	vector<Ui*>& GetPanels()  { return _panels; }
 
 private:

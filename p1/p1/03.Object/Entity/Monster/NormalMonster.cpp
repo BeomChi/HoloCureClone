@@ -47,6 +47,7 @@ void NormalMonster::Init()
 
 	AddComponent(_ani);
 
+
 	_score = 100;
 	_attackRange = 50;
 
@@ -132,6 +133,8 @@ void NormalMonster::Reset()
 	SetState(State::Move);
 	InitStat();
 	_target = SerachPlayer();
+
+	
 }
 
 void NormalMonster::Move(float deltaTime)

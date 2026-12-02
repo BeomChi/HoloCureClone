@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "CollisionManager.h"
+#include "GameManager.h"
 #include "../04.Component/Collision/Collider.h"
 #include "../03.Object/GameObject.h"
 

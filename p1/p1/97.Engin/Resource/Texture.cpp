@@ -33,13 +33,13 @@ void Texture::Create(const wstring& path)
 
 	HRESULT hr = LoadFromWICFile(path.c_str(), DirectX::WIC_FLAGS_DEFAULT_SRGB, &md, img);
 	CHECK(hr);
-	cout << "miscFlags : " << md.miscFlags << endl;
-	cout << "miscFlags2 : " << md.miscFlags2 << endl;
+	/*cout << "miscFlags : " << md.miscFlags << endl;
+	cout << "miscFlags2 : " << md.miscFlags2 << endl;*/
 	//std::cout << "WIC: " << std::hex << hr << std::endl;
-	cout << "format : " << md.format << endl;
+	/*cout << "format : " << md.format << endl;
 	cout << "width  : " << md.width << endl;
 	cout << "height : " << md.height << endl;
-	cout << "image format : " << img.GetImage(0, 0, 0)->format << endl;
+	cout << "image format : " << img.GetImage(0, 0, 0)->format << endl;*/
 
 	hr = CreateShaderResourceView(_device.Get(), img.GetImages(), img.GetImageCount(), md, _shaderResourceView.GetAddressOf());
 	CHECK(hr);
@@ -49,7 +49,7 @@ void Texture::Create(const wstring& path)
 
 	_shaderResourceView->GetDesc(&srvDesc);
 
-	cout << "SRV Format : " << srvDesc.Format << endl;
+	//cout << "SRV Format : " << srvDesc.Format << endl;
 
 	_size.x = md.width;
 	_size.y = md.height;
@@ -58,10 +58,10 @@ void Texture::Create(const wstring& path)
 
 	const uint8* pixels = image->pixels;
 
-	cout << "B : " << (int)pixels[0] << endl;
+	/*cout << "B : " << (int)pixels[0] << endl;
 	cout << "G : " << (int)pixels[1] << endl;
 	cout << "R : " << (int)pixels[2] << endl;
-	cout << "A : " << (int)pixels[3] << endl;
+	cout << "A : " << (int)pixels[3] << endl;*/
 
 	uint32 x = image->width / 2;
 	uint32 y = image->height / 2;
@@ -69,10 +69,10 @@ void Texture::Create(const wstring& path)
 	const uint8* pixel =
 		pixels + y * image->rowPitch + x * 4;
 
-	cout << "Center B : " << (int)pixel[0] << endl;
+	/*cout << "Center B : " << (int)pixel[0] << endl;
 	cout << "Center G : " << (int)pixel[1] << endl;
 	cout << "Center R : " << (int)pixel[2] << endl;
-	cout << "Center A : " << (int)pixel[3] << endl;
+	cout << "Center A : " << (int)pixel[3] << endl;*/
 }
 
 void Texture::Create(HBITMAP bitmap)
@@ -112,7 +112,14 @@ void Texture::Create(HBITMAP bitmap)
 
 	for (size_t i = 0; i < pixels.size(); i += 4)
 	{
-		pixels[i + 3] = 255;
+		uint8 b = pixels[i + 0];
+		uint8 g = pixels[i + 1];
+		uint8 r = pixels[i + 2];
+
+		if (r == 0 && g == 0 && b == 0)
+			pixels[i + 3] = 0;      // 배경 -> 투명
+		else
+			pixels[i + 3] = 255;    // 글자 -> 불투명
 	}
 
 	DeleteDC(memDC);
@@ -151,9 +158,7 @@ void Texture::Create(HBITMAP bitmap)
 	//	<< (_shaderResourceView.Get() != nullptr)
 	//	<< endl;
 
-	//cout << "_texture2D: "
-	//	<< (_texture2D.Get() != nullptr)
-	//	<< endl;
+	//cout << "_texture2D: "<< (_texture2D.Get() != nullptr)<< endl;
 
 	_size.x = bm.bmWidth;
 	_size.y = bm.bmHeight;

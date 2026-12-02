@@ -54,16 +54,23 @@ public:
 	//Sound* GetSound(const wstring& key) { return _sound[key]; }
 	Sound* LoadSound(const wstring& key, const wstring& path);
 
+	void CreateTextBitMapToTexture(const wstring& key,const wstring& str,int32 width,int32 height);
+
 private:
 	void CreateDefaultTexture();
 	void CreateDefaultAnimation();
 	void CreateDefaultShader();
 	void CreateDefaultMaterial();
 	void CreateDefaultMesh();
+	void CreateBarMesh();
+	void CreateDebugMesh();
+	void CreateDebugShader();
 
 	void LoadGameResouresTexture();
 	void CreateameResouresSprite();
 	void CreateameResouresAnimation();
+
+	void CreateSpritesByCount(const wstring& key, Texture* texture, int32 x = 0, int32 y = 0, int32 cx = 0, int32 cy = 0, int32 count = 0);
 
 private:
 	HWND _hwnd = {};

@@ -20,17 +20,17 @@ public:
 	Vec3 GetLoaclRotation() { return _localRotation; }
 	void SetLocalRotation(const Vec3& rotation) { _localRotation = rotation; UpdateTransform(); }
 
-	Vec3 GetLocalPosition() { return _localScale; }
+	Vec3 GetLocalPosition() { return _localPosition; }
 	void SetLocalPosition(const Vec3& position) { _localPosition = position; UpdateTransform(); }
 
 	// World
-	Vec3 GetScale() { return _localScale; }
+	Vec3 GetScale() { return _scale; }
 	void SetScale(const Vec3& worldScale);
 
-	Vec3 GetRotation() { return _localRotation; }
+	Vec3 GetRotation() { return _rotation; }
 	void SetRotation(const Vec3& worldRotation);
 
-	Vec3 GetPosition() { return _localPosition; }
+	Vec3 GetPosition() { return _position; }
 	void SetPosition(const Vec3& worldPosition);
 
 	Vec3 GetRighjt() { return _matWorld.Right(); }

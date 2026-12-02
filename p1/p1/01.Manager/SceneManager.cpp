@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "SceneManager.h"
 #include "GameManager.h"
+#include "CollisionManager.h"
 #include "../02.Scene/Game/DevScene.h"
 #include "../02.Scene/Game/StartScene.h"
 #include "../02.Scene/Game/EditScene.h"
@@ -118,5 +119,6 @@ Vec3 SceneManager::ScreenToWorld(Vec2 screenPos)
 void SceneManager::GoToTitle()
 {
 	GAMEMANAGER->SetState(GameState::Title);
+	GetCurrentScene()->Clear();
 	SetNextSceneType(SceneType::StartScene);
 }

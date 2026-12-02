@@ -51,8 +51,7 @@ void Transform::UpdateTransform()
 	matRotation *= Matrix::CreateRotationZ(_localRotation.z);
 	Matrix matTranslation = Matrix::CreateTranslation(_localPosition);
 
-	Matrix matLocal = matScale * matRotation * matTranslation;
-	_matLocal = matLocal;
+	_matLocal = matScale * matRotation * matTranslation;
 
 	if (HasParent())
 	{
@@ -60,7 +59,7 @@ void Transform::UpdateTransform()
 	}
 	else
 	{
-		_matWorld = matLocal;
+		_matWorld = _matLocal;
 	}
 
 	Quaternion quat;

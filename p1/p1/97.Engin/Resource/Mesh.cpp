@@ -27,3 +27,34 @@ void Mesh::CreateDefautRectangle()
 	_indexBuffer = new IndexBuffer(_device);
 	_indexBuffer->Create(_geometry->GetIndices());
 }
+
+void Mesh::CreateBarRectangle()
+{
+	// VertexData
+	_geometry = new Geometry<VertexTextureData>();
+	GeometryHelper::CreateBarRectangle(_geometry);
+
+	// VertexBuffer
+	_vertexBuffer = new VertexBuffer(_device);
+	_vertexBuffer->Create(_geometry->GetVertices());
+
+	// IndexBuffer
+	_indexBuffer = new IndexBuffer(_device);
+	_indexBuffer->Create(_geometry->GetIndices());
+
+}
+
+void Mesh::CreateDebugRectangle()
+{
+	// VertexData
+	_geometry = new Geometry<VertexTextureData>();
+	GeometryHelper::CreateDebugRectangle(_geometry);
+
+	// VertexBuffer
+	_vertexBuffer = new VertexBuffer(_device);
+	_vertexBuffer->Create(_geometry->GetVertices());
+
+	// IndexBuffer
+	_indexBuffer = new IndexBuffer(_device);
+	_indexBuffer->Create(_geometry->GetIndices());
+}

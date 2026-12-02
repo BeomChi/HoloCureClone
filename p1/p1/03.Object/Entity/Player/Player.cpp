@@ -41,7 +41,7 @@ void Player::Init()
 	// 플레이어 초기화
 	_info._currentHp = 65.f;
 	_info._maxHp = _info._currentHp;
-	_info._atk = 10.f;
+	_info._atk = 100.f;
 	_info._speed = 200.f;
 	_info._exp = 0;
 	_info._maxExp = 10;
@@ -67,12 +67,17 @@ void Player::Init()
 	}
 	{
 		BoxCollider* boxCollider = new BoxCollider();
-		boxCollider->SetSize(_ani->GetCurrentAnimation()->GetKeyframe(0).size);
+
+		Vec2 aniSize = _ani->GetCurrentKeyframe().size;
+		Vec3 size = { aniSize.x,aniSize.y,1 };
+
+		boxCollider->SetSize(size);
+
 		boxCollider->SetShowDebug(false);
 		AddComponent(boxCollider);
 		//SetCollider(boxCollider);
 
-		GET_SINGLE(CollisionManager)->AddCollider(boxCollider);
+		SCENE->GetCurrentScene()->GetCollisionManager()->AddCollider(boxCollider);
 	}
 	/*{
 		CameraComponent* camera = new CameraComponent();

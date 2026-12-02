@@ -1,12 +1,30 @@
 #include "pch.h"
 #include "Button.h"
-#include "../01.Manager/InputManager.h"
-#include "../01.Manager/TimeManager.h"
-#include "../04.Component/2D/SpriteRenderer.h"
+#include "01.Manager/InputManager.h"
+#include "01.Manager/SceneManager.h"
+#include "01.Manager/TimeManager.h"
+#include "01.Manager/ResourceManager.h"
+#include "04.Component/2D/SpriteRenderer.h"
 #include "97.Engin/Resource/Sprite.h"
+#include "97.Engin/Component/Renderer/MeshRenderer.h"
 
 Button::Button()
 {
+	auto meshRenderer = new MeshRenderer(SCENE->GetGraphics()->GetDevice(),
+		SCENE->GetGraphics()->GetDeviceContext());
+	AddComponent(meshRenderer);
+
+	auto material = RESOURCE->Get<Material>(L"Default");
+	meshRenderer->SetMaterial(material);
+	auto mesh = RESOURCE->Get<Mesh>(L"Rectangle");
+	meshRenderer->SetMesh(mesh);
+
+	auto spriteRenderer = new SpriteRenderer();
+	AddComponent(spriteRenderer);
+
+	_spriteRenderer = spriteRenderer;
+
+	SetLayer(LAYER_UI);
 }
 
 Button::~Button()
@@ -91,5 +109,7 @@ void Button::SetButtonState(ButtonState state)
 	{
 		SetCurrentSprite(_sprites[state]);
 		_spriteRenderer->SetSprite(_currentSprite);
+		SetRenderSize(_spriteRenderer->GetSprite()->GetSize());
+
 	}
 }

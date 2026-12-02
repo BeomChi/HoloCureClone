@@ -31,10 +31,6 @@ GameOverHud::GameOverHud()
 		hud->SetKey(L"SettingMenuBG");
 		hud->SetLayer(LAYER_UI);
 
-		auto spriteRenderer = new SpriteRenderer();
-		hud->AddComponent(spriteRenderer);
-		spriteRenderer->SetSprite(hud->GetSprite());
-
 		AddPanel(hud);
 	}
 	{
@@ -45,10 +41,6 @@ GameOverHud::GameOverHud()
 		Icon->GetTransform()->SetPosition({ 400,  250,0 });
 		Icon->SetKey(L"GuraIcon");
 		Icon->SetLayer(LAYER_UI);
-
-		auto spriteRenderer = new SpriteRenderer();
-		Icon->AddComponent(spriteRenderer);
-		spriteRenderer->SetSprite(Icon->GetSprite());
 
 		AddPanel(Icon);
 	}
@@ -62,9 +54,6 @@ GameOverHud::GameOverHud()
 		Coin->SetKey(L"Coin");
 		Coin->SetLayer(LAYER_UI);
 
-		auto spriteRenderer = new SpriteRenderer();
-		Coin->AddComponent(spriteRenderer);
-		spriteRenderer->SetSprite(Coin->GetSprite());
 
 		AddPanel(Coin);
 	}
@@ -78,9 +67,6 @@ GameOverHud::GameOverHud()
 		KillCountUi->SetKey(L"KillCount");
 		KillCountUi->SetLayer(LAYER_UI);
 
-		auto spriteRenderer = new SpriteRenderer();
-		KillCountUi->AddComponent(spriteRenderer);
-		spriteRenderer->SetSprite(KillCountUi->GetSprite());
 
 		AddPanel(KillCountUi);
 	}
@@ -93,11 +79,7 @@ GameOverHud::GameOverHud()
 		_levelText->SetKey(L"LevelText");
 		_levelText->SetLayer(LAYER_UI);
 
-		SpriteTextRenderer* renderer = new SpriteTextRenderer();
-		renderer->Init();
-		_levelText->AddComponent(renderer);
 
-		renderer->SetText(_levelText);
 		_levelText->SetRenderSize({ 10,10 });
 
 		_levelConn = move(GAMEMANAGER->GetPlayer()->OnLevelChanged += [this](int32 arg)
@@ -116,11 +98,6 @@ GameOverHud::GameOverHud()
 		_killText->SetKey(L"KillCountText");
 		_killText->SetLayer(LAYER_UI);
 
-		SpriteTextRenderer* renderer = new SpriteTextRenderer();
-		renderer->Init();
-		_killText->AddComponent(renderer);
-
-		renderer->SetText(_killText);
 		_killText->SetRenderSize({ 10,10 });
 
 		_killConn = (GET_SINGLE(StageManager)->OnKillCountChanged += [this](int32 arg)
@@ -139,11 +116,6 @@ GameOverHud::GameOverHud()
 		_coinText->SetKey(L"CoinText");
 		_coinText->SetLayer(LAYER_UI);
 
-		SpriteTextRenderer* renderer = new SpriteTextRenderer();
-		renderer->Init();
-		_coinText->AddComponent(renderer);
-
-		renderer->SetText(_coinText);
 		_coinText->SetRenderSize({ 10,10 });
 
 		_coinConn = (GET_SINGLE(StageManager)->OnCoinCountChanged += [this](int32 arg)
@@ -162,11 +134,6 @@ GameOverHud::GameOverHud()
 		_timeText->SetKey(L"TimeText");
 		_timeText->SetLayer(LAYER_UI);
 
-		SpriteTextRenderer* renderer = new SpriteTextRenderer();
-		renderer->Init();
-		_timeText->AddComponent(renderer);
-
-		renderer->SetText(_timeText);
 		_timeText->SetRenderSize({ 10,10 });
 
 		_timeConn = (GET_SINGLE(StageManager)->OnTimeChanged += [this](int32 arg)
@@ -180,8 +147,8 @@ GameOverHud::GameOverHud()
 		// 버튼 추가
 		_titleButton = new Button();
 		// 버튼 이미지랑 크기 좌표 설정 구역
-		_titleButton->SetSprite(RESOURCE->Get<Sprite>(L"DefaultButton"), BS_Default);
-		_titleButton->SetSprite(RESOURCE->Get<Sprite>(L"DefaultButtonPress"), BS_Pressed);
+		_titleButton->SetSprite(RESOURCE->Get<Sprite>(L"DefaultButton"), BS_Pressed);
+		_titleButton->SetSprite(RESOURCE->Get<Sprite>(L"DefaultButtonPress"), BS_Default);
 
 		_titleButton->GetTransform()->SetPosition({ 400,400,0 });
 
@@ -189,12 +156,7 @@ GameOverHud::GameOverHud()
 		_titleButton->SetLayer(LAYER_UI);
 		_titleButton->AddOnClickDelegate(SCENE, &SceneManager::GoToTitle);
 
-		auto spriteRenderer = new SpriteRenderer();
-		_titleButton->AddComponent(spriteRenderer);
-
-		spriteRenderer->SetSprite(_titleButton->GetSprite(BS_Default));
 		_titleButton->SetRenderSize(_titleButton->GetSprite(BS_Default)->GetSize());
-		_titleButton->Init();
 
 		AddPanel(_titleButton);
 	}
@@ -207,12 +169,6 @@ GameOverHud::GameOverHud()
 		_titleText->SetKey(L"TitleText");
 		_titleText->SetLayer(LAYER_UI);
 		_titleText->SetColor(RGB(40, 40, 40));
-
-		SpriteTextRenderer* renderer = new SpriteTextRenderer();
-		renderer->Init();
-		_titleText->AddComponent(renderer);
-
-		renderer->SetText(_titleText);
 
 		_titleText->SetRenderSize({ 10,10 });
 

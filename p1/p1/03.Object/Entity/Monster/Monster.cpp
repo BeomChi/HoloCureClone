@@ -49,16 +49,19 @@ void Monster::Update()
 		{
 			GET_SINGLE(SpawnManager)->SubCurrentSpawnCount();
 
+			auto player = GAMEMANAGER->GetPlayer();
+
 			// 경험치 및 아이템 드랍
 			ExperinenceObject* exp = GET_SINGLE(ObjectPool)->Get<ExperinenceObject>(L"Exp");
-			exp->SetPlayer(GAMEMANAGER->GetPlayer());
+			exp->SetPlayer(player);
 			exp->GetOrAddTransform()->SetPosition(GetTransform()->GetPosition());
 			SCENE->GetCurrentScene()->AddObject(exp);
 
 			Heal* heal = GET_SINGLE(ObjectPool)->Get<Heal>(L"Heal");
-			heal->SetPlayer(GAMEMANAGER->GetPlayer());
+			heal->SetPlayer(player);
 			heal->GetOrAddTransform()->SetPosition(GetTransform()->GetPosition());
 			SCENE->GetCurrentScene()->AddObject(heal);
+
 			GET_SINGLE(StageManager)->PlusMonsterDieCount();
 
 			cout << "드랍됨" << endl;
@@ -85,8 +88,8 @@ void Monster::InitCommon()
 	_entityType = EntityType::Monster;
 	_state = State::Move;
 
-	if(_ani != nullptr)
-		AddComponent(_ani);
+	//if(_ani != nullptr)
+	//	AddComponent(_ani);
 
 	BoxCollider* _boxCollider = new BoxCollider();
 	_boxCollider->SetShowDebug(false);
@@ -97,7 +100,12 @@ void Monster::InitCommon()
 
 	AddComponent(_boxCollider);
 
-	GET_SINGLE(CollisionManager)->AddCollider(_boxCollider);
+	Vec2 aniSize = _ani->GetCurrentKeyframe().size;
+	Vec3 size = { aniSize.x,aniSize.y,1 };
+
+	_boxCollider->SetSize(size);
+
+	SCENE->GetCurrentScene()->GetCollisionManager()->AddCollider(_boxCollider);
 	
 
 

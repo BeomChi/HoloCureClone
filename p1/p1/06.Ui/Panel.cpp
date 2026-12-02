@@ -1,7 +1,8 @@
 #include "pch.h"
 #include "Panel.h"
-#include "../01.Manager/SceneManager.h"
-#include "../02.Scene/Scene.h"
+#include "01.Manager/SceneManager.h"
+#include "02.Scene/Scene.h"
+
 
 Panel::Panel()
 {
@@ -99,7 +100,7 @@ void Panel::SetIsActivity(bool isActivity)
 	{
 		if (panel != nullptr)
 		{
-			panel->SetIsActivity(true);
+			panel->SetIsActivity(isActivity);
 		}
 	}
 }
@@ -111,6 +112,7 @@ void Panel::AddCurrentScenePanselList()
 		if (panel != nullptr)
 		{
 			SCENE->GetCurrentScene()->AddObject(panel);
+			panel->Init();
 		}
 	}
 }

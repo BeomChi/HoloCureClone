@@ -21,6 +21,8 @@ public:
 	Image* GetIcon() { return _icon; }
 	void Activity();
 
+	virtual void SetIsActivity(bool isActivity);
+
 	Equipment* GetEquipment() { return _eq; }
 	void SetOnClick(function<void(Equipment*)> func) { _onClick = func; }
 
@@ -32,6 +34,7 @@ private:
 	Equipment* _eq = nullptr;;
 	Image* _icon = nullptr;
 	Image* _iconFrame = nullptr;
+	Image* _desc = nullptr;
 
 	function<void(Equipment*)> _onClick;
 };

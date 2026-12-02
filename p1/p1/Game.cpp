@@ -12,6 +12,7 @@
 #include "01.Manager/SoundManager.h"
 #include "01.Manager/UiLayoutManager.h"
 #include "01.Manager/RenderManager.h"
+#include "02.Scene/Scene.h"
 #include "03.Object/ObjectPool/ObjectPool.h"
 
 
@@ -37,7 +38,7 @@ Game::~Game()
 	// scene에 남아있는 짜바리 선 정리
 	_equipmentManager->Clear();
 
-
+	_sceneManager->GetCurrentScene()->Clear();
 	_sceneManager->Clear();
 	GET_SINGLE(ObjectPool)->Clear();
 	_resourceManager->Clear();
@@ -58,7 +59,6 @@ Game::~Game()
 	ObjectPool::DestroyInstance();
 	SpawnManager::DestroyInstance();
 	StageManager::DestroyInstance();
-	CollisionManager::DestroyInstance();
 
 	_CrtDumpMemoryLeaks();
 }
@@ -118,6 +118,9 @@ void Game::Init(HWND hwnd)
 
 	_equipmentManager = new EquipmentManager();
 	//_equipmentManager->Init();
+
+	// 게임 매니저가 초기화 된 이후에 렌더 매니저의 디버그 이벤트를 설정
+	_renderManager->SetDebugEvent();
 
 	SCENE->ChangeScene(SceneType::StartScene);
 }

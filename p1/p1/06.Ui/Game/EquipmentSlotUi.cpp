@@ -1,10 +1,12 @@
 #include "pch.h"
 #include "EquipmentSlotUi.h"
-#include "../../01.Manager/ResourceManager.h"
-#include "../../01.Manager/EquipmentManager.h"
-#include "../../03.Object/Item/Equipment/Equipment.h"
-#include "../../06.Ui/Image.h"
-#include "../../97.Engin/Resource/Sprite.h"
+#include "01.Manager/ResourceManager.h"
+#include "01.Manager/EquipmentManager.h"
+#include "01.Manager/SceneManager.h"
+#include "02.Scene/Scene.h"
+#include "03.Object/Item/Equipment/Equipment.h"
+#include "06.Ui/Image.h"
+#include "97.Engin/Resource/Sprite.h"
 
 
 // 무조건 플레이어 생성된 이후 만들기
@@ -15,15 +17,10 @@ EquipmentSlotUi::EquipmentSlotUi()
 
 EquipmentSlotUi::~EquipmentSlotUi()
 {
-	if (_levelImage != nullptr)
-	{
-		SAFE_DELETE(_levelImage);
-	}
+	_levelImage = nullptr;
 
-	if (_numberImage != nullptr)
-	{
-		SAFE_DELETE(_numberImage);
-	}
+	_numberImage = nullptr;
+
 
 	if (_eq != nullptr)
 	{
@@ -63,23 +60,39 @@ void EquipmentSlotUi::SetEquipmentSprite(Equipment* eq)
 
 	_eq = eq;
 
-	SetSprite(RESOURCE->Get<Sprite>(_eq->GetName()));
-	//SetSize({ (float)GetSprite()->GetSize().x, (float)GetSprite()->GetSize().y });
+	Sprite* equipment = RESOURCE->Get<Sprite>(_eq->GetName());
+	SetSprite(equipment);
+
 	SetLayer(LAYER_UI);
 
-	if(_levelImage == nullptr)
+	float imageY = -1 * (equipment->GetSize().y);
+
+	if (_levelImage == nullptr)
+	{
 		_levelImage = new Image();
+		SCENE->GetCurrentScene()->AddObject(_levelImage);
+		_levelImage->SetRenderSize({ 10,10 });
+
+		GetTransform()->AddChild(_levelImage->GetTransform());
+		_levelImage->GetTransform()->SetParent(this->GetTransform());
+	}
 
 	_levelImage->SetSprite(RESOURCE->Get<Sprite>(L"LevelTypeNormal"));
-	_levelImage->GetTransform()->SetPosition({ GetTransform()->GetPosition().x - (float)GetSprite()->GetSize().x / 2,
-		GetTransform()->GetPosition().y + ((float)GetSprite()->GetSize().y / 2),0 });
+	_levelImage->GetTransform()->SetLocalPosition({ 0.f,imageY + 5.f,0.f });
 
-	if(_numberImage == nullptr)
+	if (_numberImage == nullptr)
+	{
 		_numberImage = new Image();
+		SCENE->GetCurrentScene()->AddObject(_numberImage);
+		_numberImage->SetRenderSize({ 10,10 });
 
-	cout << "[DEBUG] EquipmentSlotUi::SetEquipmentSprite - Level: " << _eq->GetLevel() << endl;
+		_numberImage->GetTransform()->SetParent(this->GetTransform());
+		GetTransform()->AddChild(_numberImage->GetTransform());
+	}
+
+	//cout << "[DEBUG] EquipmentSlotUi::SetEquipmentSprite - Level: " << _eq->GetLevel() << endl;
 	_numberImage->SetSprite(RESOURCE->Get<Sprite>(L"NumberTypeNormal" + to_wstring(_eq->GetLevel())));
-	_numberImage->GetTransform()->SetPosition({_levelImage->GetTransform()->GetPosition().x + 10.f,	_levelImage->GetTransform()->GetPosition().y + 2,0});
+	_numberImage->GetTransform()->SetLocalPosition({ 2.f,imageY + 5.f,0.f });
 }
 
 void EquipmentSlotUi::SetDefaultWeaponSprite()

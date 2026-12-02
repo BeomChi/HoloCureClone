@@ -19,6 +19,8 @@ public:
 	virtual void Reset() override;
 	GameObject* SerachPlayer();
 
+	void SetScore(int32 score) { _score = score; }
+
 protected:
 	GameObject* _target= nullptr;
 	int32 _score = 0;

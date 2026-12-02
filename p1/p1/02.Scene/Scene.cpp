@@ -13,11 +13,12 @@ Scene::Scene()
 Scene::~Scene()
 {
 	Clear();
+	SAFE_DELETE(_collisionManager);
 }
 
 void Scene::Init()
 {
-	
+	_collisionManager = new CollisionManager();
 }
 
 void Scene::Update()
@@ -79,8 +80,9 @@ void Scene::Update()
 
 		_pendingRemoveObjects[i].clear();
 	}
+
 	if (CheckGameStateInLayer(0))
-		GET_SINGLE(CollisionManager)->Update();
+		GetCollisionManager()->Update();
 
 }
 

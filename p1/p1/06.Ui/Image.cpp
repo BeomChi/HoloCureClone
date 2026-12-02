@@ -1,11 +1,28 @@
 #include "pch.h"
 #include "Image.h"
-#include "97.Engin/Resource/Sprite.h"
+#include "01.Manager/SceneManager.h"
+#include "01.Manager/ResourceManager.h"
 #include "04.Component/2D/SpriteRenderer.h"
-//#include "../05.Resource/2D/Sprite.h"
+#include "97.Engin/Resource/Sprite.h"
+#include "97.Engin/Component/Renderer/MeshRenderer.h"
+
 
 Image::Image()
 {
+	auto meshRenderer = new MeshRenderer(SCENE->GetGraphics()->GetDevice(),
+		SCENE->GetGraphics()->GetDeviceContext());
+	AddComponent(meshRenderer);
+
+	auto material = RESOURCE->Get<Material>(L"Default");
+	meshRenderer->SetMaterial(material);
+	auto mesh = RESOURCE->Get<Mesh>(L"Rectangle");
+	meshRenderer->SetMesh(mesh);
+
+	auto spriteRenderer = new SpriteRenderer();
+	AddComponent(spriteRenderer);
+
+	_renderer = spriteRenderer;
+
 	SetLayer(LAYER_UI);
 }
 
@@ -58,12 +75,13 @@ void Image::SetSprite(Sprite* sprite)
 {
 	_sprite = sprite;
 	
-	if (renderer == nullptr)
+	if (_renderer == nullptr)
 	{
 		cout << "[DEBUG] Renderer Empty! " << endl;
 		return;
 	}
 
-	renderer->SetSprite(sprite);
+	_renderer->SetSprite(sprite);
+	SetRenderSize(_renderer->GetSprite()->GetSize());
 }
 

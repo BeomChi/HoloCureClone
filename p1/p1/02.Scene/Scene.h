@@ -2,6 +2,7 @@
 #include "../03.Object/ObjectFactory.h"
 
 class GameObject;
+class CollisionManager;
 
 class Scene
 {
@@ -22,6 +23,8 @@ public:
 
 	const vector<GameObject*>& GetGameObjects(int layer) const { return _objects[layer]; }
 
+	CollisionManager* GetCollisionManager() { return _collisionManager; }
+
 private:
 	bool CheckGameStateInLayer(int layer);
 
@@ -30,6 +33,8 @@ private:
 	vector<GameObject*> _pendingObjects[LAYER_MAXCOUNT];
 	vector<GameObject*> _pendingRemoveObjects[LAYER_MAXCOUNT];
 	ObjectFactory _factory;
+
+	CollisionManager* _collisionManager;
 };
 
 template<typename T>

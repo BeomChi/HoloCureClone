@@ -27,12 +27,20 @@ public:
 	bool MyIntersectRect(LPRECT lrRect,  GameObject* r1,  GameObject* r2);
 
 	void SetShowDebug(bool value) { _showDebug = value; }
+	bool GetShowDebug() const { return _showDebug; }
+
 	void ClearCollisionMap();
 
 	unordered_set<Collider*>& GetCollisionMap() { return _collsionMap; }
 	void SetOffset(Vec3 offset) { _offset = offset; }
 
 	Vec3 GetWorldPos() const;
+
+	virtual Vec3 GetSize() abstract;
+	virtual void SetSize(Vec3 size) abstract;
+
+	Vec3 GetDebugSize();
+	Vec3 GetDebugPosition();
 
 protected:
 	bool _showDebug = false;

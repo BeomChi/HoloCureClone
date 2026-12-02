@@ -1,11 +1,29 @@
 #include "pch.h"
 #include "Text.h"
-#include "97.Engin/Component/Transform/Transform.h"
+#include "01.Manager/SceneManager.h"
 #include "01.Manager/ResourceManager.h"
+#include "97.Engin/Component/Transform/Transform.h"
+#include "97.Engin/Component/Renderer/MeshRenderer.h"
+#include "97.Engin/Component/Renderer/SpriteTextRenderer.h"
 #include "97.Engin/Resource/Sprite.h"
 
 Text::Text()
 {
+	auto meshRenderer = new MeshRenderer(SCENE->GetGraphics()->GetDevice(),
+		SCENE->GetGraphics()->GetDeviceContext());
+	AddComponent(meshRenderer);
+
+	auto material = RESOURCE->Get<Material>(L"Default");
+	meshRenderer->SetMaterial(material);
+	auto mesh = RESOURCE->Get<Mesh>(L"Rectangle");
+	meshRenderer->SetMesh(mesh);
+
+	SpriteTextRenderer* renderer = new SpriteTextRenderer();
+	renderer->Init();
+	_renderer = renderer;
+
+	AddComponent(renderer);
+
 	SetLayer(LAYER_UI);
 }
 
@@ -30,6 +48,12 @@ void Text::Update()
 void Text::SetText(const wstring& text)
 {
 	_text = text;
+
+	if (_renderer == nullptr)
+		return;
+
+	_renderer->SetText(this);
+
 }
 
 //void Text::Render(HDC hdc)

@@ -1,13 +1,17 @@
 #include "pch.h"
 #include "RenderManager.h"
+#include "GameManager.h"
+#include "ResourceManager.h"
 #include "97.Engin/Pipeline/Pipeline.h"
 #include "97.Engin/Component/Renderer/MeshRenderer.h"
 #include "97.Engin/Component/Renderer/SpriteTextRenderer.h"
 #include "97.Engin/Component/Camera/Camera.h"
 #include "01.Manager/SceneManager.h"
+#include "01.Manager/CollisionManager.h"
 #include "02.Scene/Scene.h"
 #include "03.Object/GameObject.h"
 #include "04.Component/2D/SpriteRenderer.h"
+#include "04.Component/Collision/Collider.h"
 #include "97.Engin/Resource/Mesh.h"
 #include "97.Engin/Resource/Texture.h"
 #include "97.Engin/Resource/Sprite.h"
@@ -30,10 +34,23 @@ RenderManager::~RenderManager()
 	SAFE_DELETE(_rasterizerState);
 	SAFE_DELETE(_samplerState);
 	SAFE_DELETE(_blendState);
+	SAFE_DELETE(_debugColliderRenderer);
+
+	_debugShow.Disconnect();
+
 }
 
 void RenderManager::Init()
 {
+	_debugColliderRenderer = new MeshRenderer(_device, _deviceContext);
+
+	auto mesh = RESOURCE->Get<Mesh>(L"DebugRectangle");
+	_debugColliderRenderer->SetMesh(mesh);
+
+	auto material = RESOURCE->Get<Material>(L"Default");
+	_debugColliderRenderer->SetMaterial(material);
+	material->SetShader(RESOURCE->Get<Shader>(L"DebugShader"));
+
 	_pipeline = new Pipeline(_deviceContext);
 
 	_cameraBuffer = new ConstantBuffer<CameraData>(_device, _deviceContext);
@@ -87,8 +104,21 @@ void RenderManager::Update(Graphics* graphics)
 	PushUiCameraData();
 	RenderObjects(_renderUiObjects);
 
+	PushCameraData();
+	RenderColliderDebug();
 
 	graphics->RenderEnd();
+}
+
+void RenderManager::SetDebugEvent()
+{
+	_debugShow = GAMEMANAGER->OnDebugShow += [this](bool isActivity)
+		{
+			_showColliderDebug = isActivity;
+		};
+
+	_showColliderDebug = GAMEMANAGER->GetDebugShow();
+
 }
 
 void RenderManager::PushCameraData()
@@ -133,12 +163,11 @@ void RenderManager::GettherRenderableObjects()
 {
 	_renderObjects.clear();
 	_renderUiObjects.clear();
+	_renderDebugColliders.clear();
 
 	for (int i = 0; i < LAYER_UI; i++)
 	{
 		auto& gameObjects = SCENE->GetCurrentScene()->GetGameObjects(i);
-
-		//cout << dec<<"Layer " << i << " : " << gameObjects.size() << endl;
 
 		for (const auto& gameObject : gameObjects)
 		{
@@ -158,7 +187,19 @@ void RenderManager::GettherRenderableObjects()
 		}
 
 	}
-	//cout << "UI " << " : " << gameObjects.size() << endl;
+
+	if (_showColliderDebug == false)
+		return;
+
+	auto& colliders = SCENE->GetCurrentScene()->GetCollisionManager()->GetColliders();
+	for (const auto& collider : colliders)
+	{
+		if (collider->GetShowDebug() != false && collider->GetGameObject()->GetIsActivity() != false)
+		{
+			_renderDebugColliders.push_back(collider);
+		}
+
+	}
 
 }
 
@@ -224,10 +265,8 @@ void RenderManager::RenderObjects(vector<GameObject*> renderObject)
 				_animationData.spriteSize = sprite.size;
 				_animationData.textureSize = render.sprite->GetTexture()->GetSize();
 				_animationData.useAnimation = 1.f;
-
 				
 				matSize = SetRenderScale(sprite.size);
-				//matSize = SetRenderScale({ 5,5 });
 
 				PushAnimationData();
 				_pipeline->SetConstantBuffer(2, SS_VertexShader, _animationBuffer);
@@ -281,10 +320,49 @@ void RenderManager::RenderPipelineStart(MeshRenderer* meshRenderer)
 	_pipeline->SetIndexBuffer(meshRenderer->GetMesh()->GetIndexBuffer());
 	_pipeline->SetConstantBuffer(0, SS_VertexShader, _transformBuffer);
 	_pipeline->SetConstantBuffer(1, SS_VertexShader, _cameraBuffer);
-	//_pipeline->SetTexture(0, SS_PixelShader, meshRenderer->GetTexture());
 	_pipeline->SetSamplerState(0, SS_PixelShader, _samplerState);
 
 	_pipeline->DrawIndexed(meshRenderer->GetMesh()->GetIndexBuffer()->GetCount(), 0, 0);
+}
+
+void RenderManager::RenderColliderDebug()
+{
+	if (_showColliderDebug == false)
+		return;
+
+	for (const auto& collider : _renderDebugColliders)
+	{
+		Vec3 position = collider->GetDebugPosition();
+		Vec3 size = collider->GetDebugSize();
+
+		Matrix matScale = Matrix::CreateScale(size.x, size.y, 1.f);
+
+		Matrix matTranslation = Matrix::CreateTranslation(position);
+
+		_transformData.matWorld = matScale * matTranslation;
+		PushTransformData();
+
+		PipelineInfo info;
+		info.inputLayout = _debugColliderRenderer->GetInputLayout();
+		info.vertexShader = _debugColliderRenderer->GetVertexShader();
+		info.pixelShader = _debugColliderRenderer->GetPixelShader();
+		info.rasterizerState = _rasterizerState;
+		info.blendState = _blendState;
+		info.topology = D3D11_PRIMITIVE_TOPOLOGY_LINELIST;
+
+		_pipeline->UpdatePipeline(info);
+
+		_pipeline->SetVertexBuffer(_debugColliderRenderer->GetMesh()->GetVertexBuffer());
+		_pipeline->SetIndexBuffer(_debugColliderRenderer->GetMesh()->GetIndexBuffer());
+
+		_debugColorBuffer->CopyData(debugColor);
+
+		_pipeline->SetConstantBuffer(0, SS_VertexShader, _transformBuffer);
+		_pipeline->SetConstantBuffer(1, SS_VertexShader, _cameraBuffer);
+		_pipeline->SetConstantBuffer(2, SS_PixelShader, _debugColorBuffer);
+
+		_pipeline->DrawIndexed(_debugColliderRenderer->GetMesh()->GetIndexBuffer()->GetCount(), 0, 0);
+	}
 }
 
 Matrix RenderManager::SetRenderScale(Vec2 size)

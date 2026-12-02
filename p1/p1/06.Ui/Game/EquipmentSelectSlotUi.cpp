@@ -18,7 +18,7 @@ EquipmentSelectSlotUi::EquipmentSelectSlotUi(Equipment* eq)
 {
 	SetSprite(RESOURCE->Get<Sprite>(L"ItemMune"), BS_Default);
 	SetSprite(RESOURCE->Get<Sprite>(L"ItemMenuSelect"), BS_Pressed);
-	//SetSize({(float)_sprites[0]->GetSize().x ,(float)_sprites[0]->GetSize().y});
+
 	SetLayer(LAYER_UI);
 	SetKey(L"EquipmentSelectSlotUi");
 
@@ -32,12 +32,19 @@ EquipmentSelectSlotUi::EquipmentSelectSlotUi(Equipment* eq)
 				OnClicked();
 			});
 
-		Vec3 pos = GetTransform()->GetPosition();
+		_icon->GetTransform()->SetParent(this->GetTransform());
+		GetTransform()->AddChild(_icon->GetTransform());
 
-		_icon->GetTransform()->SetPosition({ pos.x - 200.f,pos.y - 5,0 });
-		_icon->SetLayer(LAYER_UI);
-		
-		//SCENE->GetCurrentScene()->AddObject(_icon);
+		_icon->GetTransform()->SetLocalPosition({ -170.f,0.f,0.f });
+	}
+	{
+		_desc = new Image();
+
+		_desc->GetTransform()->SetParent(this->GetTransform());
+		GetTransform()->AddChild(_desc->GetTransform());
+
+		_desc->GetTransform()->SetLocalPosition({ 15.f,-10.f,0.f });
+
 	}
 
 	//_iconFrame = new Image();
@@ -55,6 +62,8 @@ void EquipmentSelectSlotUi::Init()
 {
 	Super::Init();
 
+	SCENE->GetCurrentScene()->AddObject(_desc);
+	SCENE->GetCurrentScene()->AddObject(_icon);
 	
 }
 
@@ -106,32 +115,7 @@ void EquipmentSelectSlotUi::Update()
 //
 //	_icon->Render(hdc);
 //}
-/*
-void EquipmentSelectSlotUi::ButtonEvent(Ui* ui)
-{
-	if (_eq == nullptr)
-		return;
 
-	Player* player = GAMEMANAGER->GetPlayer();
-
-	if (GET_SINGLE(EquipmentManager)->HasEquipment(_eq->GetName()))
-	{
-
-		_eq->UpgradeEquip(*player);
-	}
-	else
-	{
-		GET_SINGLE(EquipmentManager)->AddEquiment(_eq);
-	}
-
-	player->SetChoosingEquipment(false);
-
-	this->SetIsActivity(false);
-	ui->SetIsActivity(false);
-	_icon->SetIsActivity(false);
-	player->CheckLevelUpExp();
-}
-*/
 void EquipmentSelectSlotUi::SetEquipment(Equipment* eq)
 {
 	if (eq == nullptr)
@@ -147,8 +131,22 @@ void EquipmentSelectSlotUi::SetSlot()
 		return;
 
 	Sprite* sprite = RESOURCE->Get<Sprite>(_eq->GetName());
-	_icon->GetSpriteRenderer()->SetSprite(sprite);
-	//_icon->SetSprite(sprite);
+	_icon->SetSprite(sprite);
+
+	int32 level = _eq->GetLevel();
+	if (EQUIPMENT->HasEquipment(_eq->GetName()))
+		level += 1;
+	
+	const auto& effects = _eq->GetLevelEffects();
+	auto it = effects.find(level);	
+
+	wstring key = format(L"{}_{}", _eq->GetName(), level);
+
+	_desc->SetSprite(RESOURCE->Get<Sprite>(key));
+
+	
+
+	//_icon->GetSpriteRenderer()->SetSprite(sprite);
 	//_icon->SetSize({ (float)sprite->GetSize().x, (float)sprite->GetSize().y });
 	//_icon->SetPos({ _pos.x,_pos.y});
 }
@@ -156,6 +154,14 @@ void EquipmentSelectSlotUi::SetSlot()
 void EquipmentSelectSlotUi::Activity()
 {
 	_icon->SetIsActivity(true);
+}
+
+void EquipmentSelectSlotUi::SetIsActivity(bool isActivity)
+{
+	_isActivity = isActivity;
+
+	_icon->SetIsActivity(isActivity);
+	_desc->SetIsActivity(isActivity);
 }
 
 void EquipmentSelectSlotUi::OnClicked()
@@ -167,10 +173,10 @@ void EquipmentSelectSlotUi::OnClicked()
 void EquipmentSelectSlotUi::Clear()
 {
 	if (_icon)
-		SAFE_DELETE(_icon);
+		_icon = nullptr;
 
 	if (_iconFrame)
-		SAFE_DELETE(_iconFrame);
+		_iconFrame = nullptr;
 	
 	if (_eq)
 		_eq = nullptr;

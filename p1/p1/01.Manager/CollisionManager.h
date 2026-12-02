@@ -1,11 +1,9 @@
 #pragma once
-#include "Singleton.h"
 
 class Collider;
 
-class CollisionManager : public Singleton<CollisionManager>
+class CollisionManager 
 {
-	friend class Singleton<CollisionManager>;
 public:
 	~CollisionManager();
 
@@ -16,6 +14,8 @@ public:
 	void RemoveCollider(Collider* collider);
 
 	void Clear();
+
+	const vector<Collider*>& GetColliders() { return _colliders; }
 
 private:
 	vector<Collider*> _colliders;

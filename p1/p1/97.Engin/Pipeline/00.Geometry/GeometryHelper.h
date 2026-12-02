@@ -7,5 +7,7 @@ class GeometryHelper
 public:
 	static void CreateRectangle(Geometry<VertexColorData>* geomtry, Color color);
 	static void CreateRectangle(Geometry<VertexTextureData>* geomtry);
+	static void CreateBarRectangle(Geometry<VertexTextureData>* geomtry);
+	static void CreateDebugRectangle(Geometry<VertexTextureData>* geomtry);
 };
 

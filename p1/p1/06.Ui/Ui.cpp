@@ -10,15 +10,6 @@ Ui::Ui()
 {
 	Transform* transform = new Transform();
 	AddComponent(transform);
-
-	auto meshRenderer = new MeshRenderer(SCENE->GetGraphics()->GetDevice(),
-		SCENE->GetGraphics()->GetDeviceContext());
-	AddComponent(meshRenderer);
-
-	auto material = RESOURCE->Get<Material>(L"Default");
-	meshRenderer->SetMaterial(material);
-	auto mesh = RESOURCE->Get<Mesh>(L"Rectangle");
-	meshRenderer->SetMesh(mesh);
 }
 
 Ui::~Ui()

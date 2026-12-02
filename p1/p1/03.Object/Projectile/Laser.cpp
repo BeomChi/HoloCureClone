@@ -3,6 +3,8 @@
 #include "../../01.Manager/ResourceManager.h"
 #include "../../01.Manager/TimeManager.h"
 #include "../../01.Manager/CollisionManager.h"
+#include "../../01.Manager/SceneManager.h"
+#include "../../02.Scene/Scene.h"
 #include "../../03.Object/Entity/Entity.h"
 #include "../../04.Component/Collision/BoxCollider.h"
 #include "97.Engin/Component/Animation/Animator.h"
@@ -30,7 +32,11 @@ void Laser::Init()
 	boxCollider->SetShowDebug(false);
 	//SetCollider(boxCollider);
 
-	GET_SINGLE(CollisionManager)->AddCollider(boxCollider);
+	Vec2 aniSize = _ani->GetCurrentKeyframe().size;
+	Vec3 size = { aniSize.x,aniSize.y,1 };
+	boxCollider->SetSize(size);
+
+	SCENE->GetCurrentScene()->GetCollisionManager()->AddCollider(boxCollider);
 
 	//Vec2Int size = _ani->GetAnimator()->GetInfo().size;
 	//SetSize({ (float)size.x , (float)size.y});

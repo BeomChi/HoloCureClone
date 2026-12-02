@@ -42,9 +42,6 @@ void EquipmentHud::Init()
 			slot->GetTransform()->SetPosition({ 68.f + (23.f * i), 47.f + (28.f * j),0 });
 			slot->SetKey(format(L"slot{0}{1}", j, i));
 
-			SpriteRenderer* renderer = new SpriteRenderer();
-			slot->AddComponent(renderer);
-
 			AddPanel(slot);
 			_slot[j].push_back(slot);
 		}

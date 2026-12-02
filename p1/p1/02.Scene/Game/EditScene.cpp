@@ -105,33 +105,33 @@ void EditScene::Init()
 	}
 
 	
-	/*{ // 여기도 일단 완료 나중에 영어 텍스트 아틀라스 만들면 다시 보기
+	/* { // 여기도 일단 완료 나중에 영어 텍스트 아틀라스 만들면 다시 보기
 		GameOverHud* hudPanel = new GameOverHud();
 		hudPanel->SetLayer(LAYER_UI);
 		_panel = hudPanel;
 		AddObject(hudPanel);
 	}*/
-	/*{ // 여기 일단 완료
+	{ // 여기 일단 완료
 		PlayerHudPanel* hudPanel = new PlayerHudPanel();
 		hudPanel->SetLayer(LAYER_UI);
 		_panel = hudPanel;
 		AddObject(hudPanel);
-	}*/
+	}
 	{
 		EquipmentHud* equipmentHud = new EquipmentHud();
 		equipmentHud->Init();
 		equipmentHud->SetLayer(LAYER_UI);
-		_panel = equipmentHud;
+		_panel2 = equipmentHud;
 		AddObject(equipmentHud);
 	}
-	 /*{
+	 {
 		EquipmentSelectHud* equipmentSelectHud = new EquipmentSelectHud();
 		equipmentSelectHud->SetLayer(LAYER_UI);
 		equipmentSelectHud->SetIsActivity(true);
-		_panel = equipmentSelectHud;
+		_panel3 = equipmentSelectHud;
 
 		AddObject(equipmentSelectHud);
-	}*/
+	}
 
 	_uiLayoutManager = new UiLayoutManager();
 #pragma endregion
@@ -150,7 +150,11 @@ void EditScene::Update()
 		if (_panel)
 		{
 			vector<Ui*> objects = _panel->GetPanels();
-			_uiLayoutManager->Save("ui_Equipmentlay.json", objects);
+			vector<Ui*> objects2 = _panel2->GetPanels();
+			vector<Ui*> objects3 = _panel3->GetPanels();
+			_uiLayoutManager->Save("ui_Equipmentlay.json", objects2);
+			_uiLayoutManager->Save("ui_Playerlay.json", objects);
+			_uiLayoutManager->Save("ui_EquipmentSelectlay.json", objects3);
 		}
 		else
 		{
@@ -164,7 +168,11 @@ void EditScene::Update()
 		if (_panel)
 		{
 			vector<Ui*> objects = _panel->GetPanels();
-			_uiLayoutManager->Load("ui_Equipmentlay.json", objects);
+			vector<Ui*> objects2 = _panel2->GetPanels();
+			vector<Ui*> objects3 = _panel3->GetPanels();
+			_uiLayoutManager->Load("ui_Equipmentlay.json", objects2);
+			_uiLayoutManager->Load("ui_Playerlay.json", objects);
+			_uiLayoutManager->Load("ui_EquipmentSelectlay.json", objects3);
 		}
 		else
 		{
@@ -240,7 +248,7 @@ void EditScene::SelectObject()
 			}
 			else
 			{
-				vector<Ui*> panelObjects = _panel->GetPanels();
+				vector<Ui*> panelObjects = _panel3->GetPanels();
 				for (int i = panelObjects.size() - 1; i >= 0; i--)
 				{
 					if (InSideObject(panelObjects[i]))
@@ -249,7 +257,6 @@ void EditScene::SelectObject()
 						_isDragging = true;
 
 						_dragOffset = mouseWorld - panelObjects[i]->GetOrAddTransform()->GetPosition();
-
 						return;
 					}
 				}

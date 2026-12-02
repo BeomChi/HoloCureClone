@@ -99,8 +99,8 @@ void DevScene::Init()
 
 	GET_SINGLE(ObjectPool)->Init();
 
-	//GET_SINGLE(SpawnManager)->Init();
-	//GET_SINGLE(StageManager)->StartStage();
+	GET_SINGLE(SpawnManager)->Init();
+	GET_SINGLE(StageManager)->StartStage();
 	EQUIPMENT->Init();
 
 	_uiLayoutManager = new UiLayoutManager();
@@ -137,7 +137,7 @@ void DevScene::Init()
 		_uiLayoutManager->Load("ui_Playerlay.json", hudPanel->GetPanels());
 		AddObject(hudPanel);
 	}
-	/*{
+	{
 		EquipmentHud* equipmentHud = new EquipmentHud();
 		equipmentHud->Init();
 		equipmentHud->SetLayer(LAYER_UI);
@@ -160,7 +160,7 @@ void DevScene::Init()
 
 		_uiLayoutManager->Load("ui_layoutGameOverlay.json", hudPanel->GetPanels());
 		AddObject(hudPanel);
-	}*/
+	}
 
 #pragma region Sound 
 	{
@@ -176,7 +176,7 @@ void DevScene::Update()
 {
 	Super::Update();
 
-	//GET_SINGLE(StageManager)->Update();
+	GET_SINGLE(StageManager)->Update();
 	EQUIPMENT->UpdateAll();
 
 	if (INPUT->GetButtonDown(KeyType::Q))

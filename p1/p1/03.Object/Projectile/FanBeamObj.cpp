@@ -4,6 +4,7 @@
 #include "../../01.Manager/ResourceManager.h"
 #include "../../01.Manager/SceneManager.h"
 #include "../../01.Manager/CollisionManager.h"
+#include "../../02.Scene/Scene.h"
 #include "../../03.Object/Entity/Entity.h"
 #include "../../04.Component/Collision/BoxCollider.h"
 #include "97.Engin/Component/Animation/Animator.h"
@@ -45,11 +46,13 @@ void FanBeamObj::Init()
 			// 콜라이더
 			// 콜라이터 크기를 렌더 사이즈 맞춰서 설정해줌
 			BoxCollider* collider = new BoxCollider();
-			collider->SetSize(_dirAni[DIR_LEFT]->GetKeyframe(0).size);
+			Vec2 aniSize = _ani->GetCurrentKeyframe().size;
+			Vec3 size = { aniSize.x,aniSize.y,1 };
+			collider->SetSize(size);
 			AddComponent(collider);
 			//SetCollider(collider);
 
-			GET_SINGLE(CollisionManager)->AddCollider(collider);
+			SCENE->GetCurrentScene()->GetCollisionManager()->AddCollider(collider);
 		}
 
 	}

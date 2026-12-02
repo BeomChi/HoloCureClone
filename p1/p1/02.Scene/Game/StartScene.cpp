@@ -61,20 +61,11 @@ void StartScene::Init()
 	_ui->GetOrAddTransform()->SetPosition({ 0, -100,0 });
 	_ui->GetTransform()->SetScale({ 1.f, 1.f,1 });
 
-	auto spriteRenderer = new SpriteRenderer();
-	_ui->AddComponent(spriteRenderer);
-	spriteRenderer->SetSprite(_ui->GetSprite(BS_Default));
-	_ui->SetRenderSize(spriteRenderer->GetSprite()->GetSize());
-
-	Vec3 pos = _ui->GetOrAddTransform()->GetPosition();
-
-	cout << "BUTTON POS : "
-		<< pos.x << " "
-		<< pos.y << endl;
+	_ui->SetButtonState(BS_Default);
 
 	_ui->SetLayer(LAYER_UI);
 	_ui->SetKey(L"StartButton");
-	_ui->AddOnClickDelegate(this, &StartScene::StartEditMode);
+	_ui->AddOnClickDelegate(this, &StartScene::GameStart);
 	_ui->Init();
 	_uis.push_back(_ui);
 	AddObject(_ui);
@@ -108,10 +99,6 @@ void StartScene::Init()
 		Image* background = new Image();
 		background->SetSprite(sprite);
 		background->SetLayer(LAYER_BACKGROUND);
-
-		auto spriteRenderer = new SpriteRenderer();
-		spriteRenderer->SetSprite(sprite);
-		background->AddComponent(spriteRenderer);
 
 		background->GetOrAddTransform()->SetScale({ 2.f,2.f,1.f });
 		background->GetTransform()->SetPosition({ 100,0,0 });

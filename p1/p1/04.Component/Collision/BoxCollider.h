@@ -14,10 +14,10 @@ public:
 
 	virtual bool CheckCollision(Collider* other);
 
-	Vec2 GetSize() { return _size; }
-	void SetSize(Vec2 size) { _size = size; }
+	virtual Vec3 GetSize() override { return _size; }
+	virtual void SetSize(Vec3 size) override { _size = size; }
 
 private:
-	Vec2 _size = {};
+	Vec3 _size = {};
 };
 

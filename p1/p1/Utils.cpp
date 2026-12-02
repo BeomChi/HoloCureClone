@@ -97,8 +97,7 @@ HBITMAP Utils::CreateTextBitmap(const wstring& str, int fontSize, COLORREF color
 	);
 
 	// 5. Font를 memDC에 연결
-	HFONT oldFont =
-		(HFONT)SelectObject(memDC, hFont);
+	HFONT oldFont =	(HFONT)SelectObject(memDC, hFont);
 
 	// 출력범위
 	RECT rect;

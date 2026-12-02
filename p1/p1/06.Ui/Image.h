@@ -23,7 +23,7 @@ public:
 
 protected:
 	Sprite* _sprite = nullptr;
-	SpriteRenderer* renderer = nullptr;
+	SpriteRenderer* _renderer = nullptr;
 
 	float _sumTime = 0;
 };

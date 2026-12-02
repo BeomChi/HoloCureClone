@@ -20,6 +20,7 @@ Fubura::~Fubura()
 
 void Fubura::Init()
 {
+
 	_aniIdle[DIR_LEFT] = RESOURCE->Get<Animation>(L"Fubura_MoveLeft");
 	_aniIdle[DIR_RIGHT] = RESOURCE->Get<Animation>(L"Fubura_MoveRight");
 
@@ -34,9 +35,10 @@ void Fubura::Init()
 	_ani->SetAnimation(_aniIdle[_dir]);
 	SetState(State::Move);
 
-	_score = 500;
-
+	SetScore(500);
 	AddComponent(_ani);
+
+	GetTransform()->SetScale({ 1.5f,1.5f,1.f });
 
 	Super::Init();
 }

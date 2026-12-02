@@ -22,6 +22,11 @@ void ResourceManager::Init(HWND hwnd, fs::path resourcePath)
 	CreateDefaultShader();
 	CreateDefaultMaterial();
 	CreateDefaultMesh();
+
+	CreateBarMesh();
+	
+	CreateDebugMesh();
+	CreateDebugShader();
 	
 	LoadGameResouresTexture();
 	CreateameResouresSprite();
@@ -40,25 +45,6 @@ void ResourceManager::Clear()
 		resourceMap.clear();
 	}
 
-	/*for (auto& item : _textures)
-		SAFE_DELETE(item.second);
-
-	_textures.clear();
-
-	for (auto& item : _sprites)
-		SAFE_DELETE(item.second);
-
-	_sprites.clear();
-
-	for (auto& item : _animators)
-		SAFE_DELETE(item.second);
-
-	_animators.clear();
-
-	for (auto& item : _sound)
-		SAFE_DELETE(item.second);
-
-	_sound.clear();*/
 }
 
 Texture* ResourceManager::LoadTexture(const wstring& key, const wstring& path, uint32 transparent)
@@ -99,6 +85,7 @@ Sprite* ResourceManager::CreateSprite(const wstring& key, Texture* texture, int3
 	sprite = new Sprite(texture, x, y, cx, cy);
 	sprite->SetName(key);
 	Add(sprite->GetName(), sprite);
+
 	//_sprites[key] = sprite;
 
 	return sprite;
@@ -131,6 +118,28 @@ Sound* ResourceManager::LoadSound(const wstring& key, const wstring& path)
 	Add(sound->GetName(), sound);
 
 	return sound;
+}
+
+void ResourceManager::CreateTextBitMapToTexture(const wstring& key, const wstring& str, int32 width, int32 height)
+{
+	HBITMAP bitmap = Utils::CreateTextBitmap(
+		str,
+		16,
+		RGB(255, 255, 255),
+		L"¸¼Àº °íµñ",
+		width,
+		height
+	);
+
+	Texture* texture = new Texture(_device);
+	texture->SetName(key);
+	texture->Create(bitmap);
+
+	RESOURCE->Add<Texture>(texture->GetName(), texture);
+
+	DeleteObject(bitmap);
+
+	CreateSprite(key, texture);
 }
 
 void ResourceManager::CreateDefaultTexture()
@@ -215,6 +224,44 @@ void ResourceManager::CreateDefaultMesh()
 	Add(mesh->GetName(), mesh);
 }
 
+void ResourceManager::CreateBarMesh()
+{
+	Mesh* mesh = new Mesh(_device);
+	mesh->SetName(L"BarRectangle");
+	mesh->CreateBarRectangle();
+	Add(mesh->GetName(), mesh);
+}
+
+void ResourceManager::CreateDebugMesh()
+{
+	Mesh* mesh = new Mesh(_device);
+	mesh->SetName(L"DebugRectangle");
+	mesh->CreateDebugRectangle();
+	Add(mesh->GetName(), mesh);
+}
+
+void ResourceManager::CreateDebugShader()
+{
+	// Shaders vertex
+	VertexShader* vertexShader = new VertexShader(_device);
+	vertexShader->Create(L"DebugShader.hlsl", "VS", "vs_5_0");
+
+	// input layout
+	InputLayout* inputLayout = new InputLayout(_device);
+	inputLayout->Create(VertexTextureData::descs, vertexShader->GetBlob());
+
+	// Shader pixel
+	PixelShader* pixelShader = new PixelShader(_device);
+	pixelShader->Create(L"DebugShader.hlsl", "PS", "ps_5_0");
+
+	Shader* shader = new Shader();
+	shader->SetName(L"DebugShader");
+	shader->_vertexShader = vertexShader;
+	shader->_inputLayout = inputLayout;
+	shader->_pixelShader = pixelShader;
+	Add(shader->GetName(), shader);
+}
+
 void ResourceManager::LoadGameResouresTexture()
 {
 	LoadTexture(L"Title", L"Sprite/Ui/Title.png");
@@ -284,8 +331,9 @@ void ResourceManager::LoadGameResouresTexture()
 	LoadTexture(L"KillCount_Coin", L"Sprite\\Ui\\KillCount_Coin.png");
 	LoadTexture(L"Numbers", L"Sprite\\Ui\\Numbers.png");
 	LoadTexture(L"Level", L"Sprite\\Ui\\Level.png");
-	LoadTexture(L"SettingMenuBG", L"Sprite\\Ui\\SettingMenue.bmp");
+	LoadTexture(L"SettingMenuBG", L"Sprite\\Ui\\SettingMenue.png");
 	LoadTexture(L"DefaultButtonImage", L"Sprite\\Ui\\SettingButton.png");
+	LoadTexture(L"Atlas", L"Sprite\\Ui\\font_atlas_5x7_sample_style.png");
 }
 
 void ResourceManager::CreateameResouresSprite()
@@ -390,6 +438,12 @@ void ResourceManager::CreateameResouresSprite()
 	CreateSprite(L"NumberTypeExclusive7", Get<Texture>(L"Numbers"), 35, 14, 5, 7);
 	CreateSprite(L"NumberTypeExclusive8", Get<Texture>(L"Numbers"), 40, 14, 5, 7);
 	CreateSprite(L"NumberTypeExclusive9", Get<Texture>(L"Numbers"), 45, 14, 5, 7);
+
+
+	CreateSpritesByCount(L"AtlasTypeWhiteCapitalLetter", Get<Texture>(L"Atlas"), 0, 0, 5, 7, 26);
+	CreateSpritesByCount(L"AtlasTypeWhiteSmallLetter", Get<Texture>(L"Atlas"), 0, 7, 5, 7, 26);
+	CreateSpritesByCount(L"AtlasTypeBlackCapitalLetter", Get<Texture>(L"Atlas"), 0, 14, 5, 7, 26);
+	CreateSpritesByCount(L"AtlasTypeBlackSmallLetter", Get<Texture>(L"Atlas"), 0, 21, 5, 7, 26);
 }
 
 void ResourceManager::CreateameResouresAnimation()
@@ -685,5 +739,14 @@ void ResourceManager::CreateameResouresAnimation()
 #pragma endregion
 
 
+	}
+}
+
+void ResourceManager::CreateSpritesByCount(const wstring& key, Texture* texture, int32 x, int32 y, int32 cx, int32 cy, int32 count)
+{
+	for (int32 i = 0;i < count;i++)
+	{
+		wstring str = format(L"{0}{1}", key, i);
+		CreateSprite(str, texture, x + cx * i, y, cx, cy);
 	}
 }

@@ -4,6 +4,7 @@
 #include "../../01.Manager/SceneManager.h"
 #include "../../01.Manager/CollisionManager.h"
 #include "../../01.Manager/ResourceManager.h"
+#include "../../02.Scene/Scene.h"
 #include "../../03.Object/Entity/Entity.h"
 #include "../../04.Component/Collision/BoxCollider.h"
 #include "../../04.Component/2D/SpriteRenderer.h"
@@ -35,13 +36,15 @@ void BLBookObj::Init()
 		// collider
 		{
 			BoxCollider* collider = new BoxCollider();
-			collider->SetSize(_spriteRenderer->GetSprite()->GetTexture()->GetSize());
+			Vec2 spriteSize = _spriteRenderer->GetSprite()->GetSize();
+			Vec3 size = { spriteSize.x,spriteSize.y,1 };
+			collider->SetSize(size);
 			collider->SetShowDebug(false);
 
 			AddComponent(collider);
 			//SetCollider(collider);
 
-			GET_SINGLE(CollisionManager)->AddCollider(collider);
+			SCENE->GetCurrentScene()->GetCollisionManager()->AddCollider(collider);
 		}
 		
 	}

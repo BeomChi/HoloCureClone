@@ -1,12 +1,27 @@
 #include "pch.h"
 #include "Item.h"
-#include "../../01.Manager/TimeManager.h"
-#include "../../03.Object/Entity/Player/Player.h"
+#include "01.Manager/TimeManager.h"
+#include "01.Manager/SceneManager.h"
+#include "01.Manager/ResourceManager.h"
+#include "03.Object/Entity/Player/Player.h"
+#include "97.Engin/Component/Renderer/MeshRenderer.h"
 
 Item::Item()
 {
 	_itemType = ItemType::None;
+
+	auto meshRenderer = new MeshRenderer(SCENE->GetGraphics()->GetDevice(),
+		SCENE->GetGraphics()->GetDeviceContext());
+	AddComponent(meshRenderer);
+
+	auto material = RESOURCE->Get<Material>(L"Default");
+	meshRenderer->SetMaterial(material);
+	auto mesh = RESOURCE->Get<Mesh>(L"Rectangle");
+	meshRenderer->SetMesh(mesh);
+
 	GetOrAddTransform();
+
+	SetLayer(LAYER_OBJECT);
 }
 
 Item::~Item()

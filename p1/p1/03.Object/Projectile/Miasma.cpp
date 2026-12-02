@@ -5,6 +5,7 @@
 #include "../../01.Manager/GameManager.h"
 #include "../../01.Manager/CollisionManager.h"
 #include "../../01.Manager/ResourceManager.h"
+#include "../../02.Scene/Scene.h"
 #include "../../03.Object/Entity/Entity.h"
 #include "../../03.Object/Entity/Player/Player.h"
 #include "../../03.Object/Item/Equipment/Equipment.h"
@@ -36,13 +37,15 @@ void Miasma::Init()
 		// collider
 		{
 			BoxCollider* collider = new BoxCollider();
-			collider->SetSize(renderer->GetSprite()->GetSize());
+			Vec2 spriteSize = GetSpriteRenderer()->GetSprite()->GetSize();
+			Vec3 size = { spriteSize.x,spriteSize.y,1 };
+			collider->SetSize(size);
 			collider->SetShowDebug(false);
 
 			AddComponent(collider);
 			//SetCollider(collider);
 
-			GET_SINGLE(CollisionManager)->AddCollider(collider);
+			SCENE->GetCurrentScene()->GetCollisionManager()->AddCollider(collider);
 		}
 		
 	}

@@ -29,22 +29,6 @@ public:
 	void AddComponent(Component* component);
 	void RemoveComponent(Component* component);
 
-	// Position
-	//void SetPos(Vector pos) { _pos = pos; }
-	//Vector GetPos() { return _pos; }
-
-	// Size
-	 //고유 사이즈
-	//void SetSize(Vector size);
-	//Vector GetSize() { return _size; }
-
-	 //Scale
-	 //렌더 사이즈
-	//void SetScale(Vector scale);
-	//Vector GetScale() { return _scale; }
-
-	//Vector GetRenderSize() { return _renderSize; }
-
 	// IsActivity
 	bool GetIsActivity() { return _isActivity; }
 	virtual void SetIsActivity(bool isActivity) { _isActivity = isActivity; }
@@ -81,7 +65,6 @@ public:
 
 
 	Collider* GetCollider();
-	//void SetCollider(Collider* collider) { _collider = collider; }
 
 	Component* GetFixedComponent(ComponentType type);
 	Transform* GetTransform();
@@ -98,12 +81,6 @@ private:
 	void Clear();
 
 protected:
-	// VALUE
-	// 트랜스폼으로 옮겼으니 이제 이것들은 안씀
-	//Vector _pos = {};
-	//Vector _size = { 0, 0};
-	//Vector _scale = { 1,1 };
-	//Vector _renderSize = { 0,0 };
 	Vec3 _velocity = { 0,0 ,0};
 
 	bool _isActivity = true;
@@ -118,6 +95,5 @@ protected:
 	LAYER_TYPE _layer = LAYER_OBJECT;
 	EntityType _entityType;				// 사실상 tag ㅇㅅㅇ
 
-	//Collider* _collider = nullptr;
 };
 

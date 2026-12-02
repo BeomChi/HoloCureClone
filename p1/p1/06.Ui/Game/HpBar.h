@@ -19,11 +19,5 @@ public:
 
 	void SetHP(float current, float max);
 
-
-protected:
-	float _hp = 100.f;
-	float _maxHp = 100.f;
-
-	float _barLength = 100.f;       // 전체 길이
 };
 

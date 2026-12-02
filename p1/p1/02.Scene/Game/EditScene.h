@@ -28,6 +28,8 @@ public:
 private:
 	GameObject* _selectedObject = nullptr;
 	Panel* _panel = nullptr;
+	Panel* _panel2 = nullptr;
+	Panel* _panel3 = nullptr;
 
 	bool _isDragging = false;
 	Vec3 _dragOffset = {};

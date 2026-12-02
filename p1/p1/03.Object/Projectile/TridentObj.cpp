@@ -2,6 +2,8 @@
 #include "TridentObj.h"
 #include "../../01.Manager/CollisionManager.h"
 #include "../../01.Manager/ResourceManager.h"
+#include "../../01.Manager/SceneManager.h"
+#include "../../02.Scene/Scene.h"
 #include "../../03.Object/Entity/Entity.h"
 #include "../../04.Component/Collision/BoxCollider.h"
 #include "97.Engin/Component/Animation/Animator.h"
@@ -38,12 +40,16 @@ void TridentObj::Init()
 		// collider
 		{
 			BoxCollider* collider = new BoxCollider();
-			collider->SetSize(_ani->GetCurrentAnimation()->GetKeyframe(0).size);
+
+			Vec2 aniSize = _ani->GetCurrentKeyframe().size;
+			Vec3 size = { aniSize.x,aniSize.y,1 };
+			collider->SetSize(size);
+
 			collider->SetShowDebug(false);
 			AddComponent(collider);
 			//SetCollider(collider);
 
-			GET_SINGLE(CollisionManager)->AddCollider(collider);
+			SCENE->GetCurrentScene()->GetCollisionManager()->AddCollider(collider);
 		}
 		
 	}

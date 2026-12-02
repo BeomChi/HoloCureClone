@@ -56,6 +56,9 @@ void DamageText::Init()
 
 	_spriteRenderer = new SpriteRenderer();
 	_spriteRenderer->SetSprite(_sprite[0][0]);
+
+	GetTransform()->SetScale({ 3.f,3.f,1.f });
+
 	AddComponent(_spriteRenderer);
 }
 
@@ -65,23 +68,23 @@ void DamageText::Update()
 
 	Time();
 
-	float offsetY = 0;
-	for (wchar_t c : _text)
-	{
-		if (c < L'0' || c > L'9')
-			continue;
+	//float offsetY = 0;
+	//for (wchar_t c : _text)
+	//{
+	//	if (c < L'0' || c > L'9')
+	//		continue;
 
-		int digit = c - L'0';
-		Sprite* digitSprite = _sprite[_currentSpriteIndex][digit];
+	//	int digit = c - L'0';
+	//	Sprite* digitSprite = _sprite[_currentSpriteIndex][digit];
 
-		if (digitSprite == nullptr)
-			continue;
+	//	if (digitSprite == nullptr)
+	//		continue;
 
-		offsetY += digitSprite->GetSize().y;
-		Vec3 pos = GetTransform()->GetPosition();
-		pos.y += offsetY;	// 다음 숫자 위치로 이동
-		GetTransform()->SetPosition(pos);
-	}
+	//	offsetY += digitSprite->GetSize().y;
+	//	Vec3 pos = GetTransform()->GetPosition();
+	//	pos.y += offsetY;	// 다음 숫자 위치로 이동
+	//	GetTransform()->SetPosition(pos);
+	//}
 
 }
 
@@ -143,7 +146,7 @@ void DamageText::Reset()
 void DamageText::ShowDamage(float damage, Vec3 pos, bool isCritical)
 {
 	SetText(std::to_wstring(static_cast<int32>(damage)));
-	GetOrAddTransform()->SetPosition(pos);
+	GetTransform()->SetPosition(pos);
 
 	if (isCritical)
 	{

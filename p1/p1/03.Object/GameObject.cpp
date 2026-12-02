@@ -1,5 +1,11 @@
 #include "pch.h"
 #include "GameObject.h"
+#include "01.Manager/SceneManager.h"
+#include "01.Manager/CollisionManager.h"
+#include "02.Scene/Scene.h"
+#include "04.Component/Collision/Collider.h"
+#include "04.Component/Collision/BoxCollider.h"
+#include "04.Component/2D/SpriteRenderer.h"
 #include "97.Engin/Component/Component.h"
 #include "97.Engin/Component/MonoBehaviour/MonoBehaviour.h"
 #include "97.Engin/Component/Animation/Animator.h"
@@ -7,10 +13,6 @@
 #include "97.Engin/Component/Transform/Transform.h"
 #include "97.Engin/Component/Renderer/MeshRenderer.h"
 #include "97.Engin/Component/Renderer/SpriteTextRenderer.h"
-#include "../01.Manager/CollisionManager.h"
-#include "../04.Component/Collision/Collider.h"
-#include "../04.Component/Collision/BoxCollider.h"
-#include "../04.Component/2D/SpriteRenderer.h"
 
 GameObject::GameObject()
 {
@@ -126,12 +128,7 @@ void GameObject::OnTriggerExit(Collider* collider, Collider* other)
 
 void GameObject::Clear()
 {
-	/*if (_collider)
-	{
-		GET_SINGLE(CollisionManager)->RemoveCollider(_collider);
-		_collider = nullptr;
-	}*/
-
+	SCENE->GetCurrentScene()->GetCollisionManager()->RemoveCollider(GetCollider());
 
 	for_each(_components.begin(), _components.end(), [](Component* obj) {  SAFE_DELETE(obj); });
 	for_each(_scripts.begin(), _scripts.end(), [](Component* obj) {  SAFE_DELETE(obj); });
@@ -203,6 +200,8 @@ Transform* GameObject::GetOrAddTransform()
 
 void GameObject::AddComponent(Component* component)
 {
+	
+
 	component->SetGameObject(this);
 
 	uint8 index = static_cast<uint8>(component->GetType());
@@ -214,4 +213,5 @@ void GameObject::AddComponent(Component* component)
 	{
 		_scripts.push_back(dynamic_cast<MonoBehaviour*>(component));
 	}
+
 }

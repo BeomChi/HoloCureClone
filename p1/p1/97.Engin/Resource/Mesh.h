@@ -9,6 +9,8 @@ public:
     virtual ~Mesh();
 
     void CreateDefautRectangle();
+    void CreateBarRectangle();
+    void CreateDebugRectangle();
 
     VertexBuffer* GetVertexBuffer() { return _vertexBuffer; }
     IndexBuffer* GetIndexBuffer() { return _indexBuffer; }

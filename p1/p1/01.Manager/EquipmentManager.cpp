@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "EquipmentManager.h"
 #include "GameManager.h"
+#include "ResourceManager.h"
 #include "../03.Object/Entity/Player/Player.h"
 #include "../03.Object/Item/Equipment/Equipment.h"
 #include "../03.Object/Item/Equipment/Weapon/BLBook.h"
@@ -104,6 +105,34 @@ void EquipmentManager::Init()
 			testWeapon->Init();
 
 			_allWeapons.push_back(testWeapon);
+		}
+	}
+
+	// 장비 설명 Texture 생성
+	for (Equipment* equipment : _allWeapons)
+	{
+		for (const auto& [level, effects] : equipment->GetLevelEffects())
+		{
+			if (effects.empty())
+				continue;
+
+			const EquipEffect& effect = effects[0];
+
+			if (effect._desc.empty())
+				continue;
+
+			wstring key = format(
+				L"{}_{}",
+				equipment->GetName(),
+				level
+			);
+
+			RESOURCE->CreateTextBitMapToTexture(
+				key,
+				effect._desc,
+				300,
+				50
+			);
 		}
 	}
 }

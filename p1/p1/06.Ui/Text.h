@@ -1,7 +1,7 @@
 #pragma once
 #include "Ui.h"
 
-
+class SpriteTextRenderer;
 
 class Text : public Ui
 {
@@ -23,7 +23,7 @@ public:
 	void SetColor(const COLORREF color) { _color = color; }
 protected:
 	wstring _text;
-
+	SpriteTextRenderer* _renderer = nullptr;
 
 	int32 _fontSize = 16;
 	COLORREF _color = RGB(255, 255, 255);
