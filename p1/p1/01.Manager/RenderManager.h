@@ -49,6 +49,9 @@ private:
 	Vec4 debugColor = Vec4(0.f, 1.f, 0.f, 1.f);
 	ConstantBuffer<Vec4>* _debugColorBuffer;
 
+	BarData _barData;
+	ConstantBuffer<BarData>* _barBuffer;
+
 private:
 	RasterizerState* _rasterizerState;
 	SamplerState* _samplerState;

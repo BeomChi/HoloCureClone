@@ -62,9 +62,12 @@ private:
 	void CreateDefaultShader();
 	void CreateDefaultMaterial();
 	void CreateDefaultMesh();
+
 	void CreateBarMesh();
+
 	void CreateDebugMesh();
 	void CreateDebugShader();
+	void CreateDebugMaterial();
 
 	void LoadGameResouresTexture();
 	void CreateameResouresSprite();

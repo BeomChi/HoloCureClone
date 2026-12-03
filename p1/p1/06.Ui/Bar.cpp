@@ -79,12 +79,19 @@ void Bar::UpdateBar()
 	if (_maxValue <= 0.f)
 		return;
 
-	float ratio = _currentValue / _maxValue;
-	ratio = clamp(ratio, 0.f, 1.f);
-
+	float ratio = GetRatio();
 
 	// X축 길이만 비율 조정 (Y는 고정)
 	GetTransform()->SetScale({ _barLength * ratio,1.f,1.f });
+}
+
+float Bar::GetRatio()
+{
+	if (_maxValue <= 0.f)
+		return 0.f;
+
+	return clamp(_currentValue / _maxValue, 0.f, 1.f);
+
 }
 
 //void Bar::SetOriginPos(Vec2 pos)

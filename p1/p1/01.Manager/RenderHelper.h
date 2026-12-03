@@ -22,3 +22,9 @@ struct AnimationData
 	float useAnimation;
 	float padding;
 };
+
+struct BarData
+{
+	float ratio = 1.f;
+	Vec3 padding = Vec3(0.f, 0.f, 0.f);
+};

@@ -145,14 +145,22 @@ void Scene::AddObject(GameObject* object)
 
 void Scene::Clear()
 {
-	for (auto* obj : _objects[LAYER_UI])
-		SAFE_DELETE(obj);
+	//for (auto* obj : _objects[LAYER_UI])
+	//	SAFE_DELETE(obj);
 
-	_objects[LAYER_UI].clear();
+	//_objects[LAYER_UI].clear();
 
 	for (const vector<GameObject*>& gameObj : _objects)
+	{
 		for (GameObject* obj : gameObj)
+		{
+			if (obj->GetCollider())
+				_collisionManager->RemoveCollider(obj->GetCollider());
+
+
 			SAFE_DELETE(obj);
+		}
+	}
 
 	for (int i = 0; i < LAYER_MAXCOUNT; ++i)
 		_objects[i].clear();

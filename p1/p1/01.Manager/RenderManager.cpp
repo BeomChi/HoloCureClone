@@ -12,6 +12,7 @@
 #include "03.Object/GameObject.h"
 #include "04.Component/2D/SpriteRenderer.h"
 #include "04.Component/Collision/Collider.h"
+#include "06.Ui/Bar.h"
 #include "97.Engin/Resource/Mesh.h"
 #include "97.Engin/Resource/Texture.h"
 #include "97.Engin/Resource/Sprite.h"
@@ -31,6 +32,8 @@ RenderManager::~RenderManager()
 	SAFE_DELETE(_cameraBuffer);
 	SAFE_DELETE(_transformBuffer);
 	SAFE_DELETE(_animationBuffer);
+	SAFE_DELETE(_debugColorBuffer);
+	SAFE_DELETE(_barBuffer);
 	SAFE_DELETE(_rasterizerState);
 	SAFE_DELETE(_samplerState);
 	SAFE_DELETE(_blendState);
@@ -47,9 +50,8 @@ void RenderManager::Init()
 	auto mesh = RESOURCE->Get<Mesh>(L"DebugRectangle");
 	_debugColliderRenderer->SetMesh(mesh);
 
-	auto material = RESOURCE->Get<Material>(L"Default");
+	auto material = RESOURCE->Get<Material>(L"DebugMaterial");
 	_debugColliderRenderer->SetMaterial(material);
-	material->SetShader(RESOURCE->Get<Shader>(L"DebugShader"));
 
 	_pipeline = new Pipeline(_deviceContext);
 
@@ -61,6 +63,12 @@ void RenderManager::Init()
 
 	_animationBuffer = new ConstantBuffer<AnimationData>(_device, _deviceContext);
 	_animationBuffer->Create();
+
+	_debugColorBuffer = new ConstantBuffer<Vec4>(_device, _deviceContext);
+	_debugColorBuffer->Create();
+
+	_barBuffer = new ConstantBuffer<BarData>(_device, _deviceContext);
+	_barBuffer->Create();
 	
 	_rasterizerState = new RasterizerState(_device);
 	_rasterizerState->Create();
@@ -250,9 +258,20 @@ void RenderManager::RenderObjects(vector<GameObject*> renderObject)
 			_animationData.useAnimation = 1.f;
 
 			PushAnimationData();
+
 			_pipeline->SetConstantBuffer(2, SS_VertexShader, _animationBuffer);
+
+			Bar* bar = dynamic_cast<Bar*>(gameObject);
+
+			_barData.ratio = bar ? bar->GetRatio() : 1.f;
+
+			_barBuffer->CopyData(_barData);
+			_pipeline->SetConstantBuffer(3, SS_PixelShader, _barBuffer);
+
 			_pipeline->SetTexture(0, SS_PixelShader, spriteRenderer->GetSprite()->GetTexture());
 			matSize = SetRenderScale(sprite.size);
+
+
 		}
 		else if (spriteTextRenderer)
 		{

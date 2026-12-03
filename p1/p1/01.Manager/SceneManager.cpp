@@ -47,6 +47,7 @@ void SceneManager::Render(HDC hdc)
 
 void SceneManager::Clear()
 {
+
 	SAFE_DELETE(_scene);
 }
 

@@ -19,6 +19,8 @@ public:
 	void SetBarLength(float length);      // 전체 길이 설정
 	void UpdateBar();
 
+	float GetRatio();
+
 protected:
 	float _barLength = 0.f;       // 전체 길이
 	float _currentValue = 0.f;

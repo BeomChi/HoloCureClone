@@ -66,9 +66,16 @@ void GameObject::OnEnable()
 
 void GameObject::RemoveComponent(Component* component)
 {
+	if (component == nullptr)
+		return;
+
 	uint8 index = static_cast<uint8>(component->GetType());
+
 	if (index < FIXED_COMPONENT_COUNT)
 	{
+		if (_components[index] != component)
+			return;
+
 		_components[index] = nullptr;
 		SAFE_DELETE(component);
 	}
@@ -79,6 +86,7 @@ void GameObject::RemoveComponent(Component* component)
 		if (it == _scripts.end())
 			return;
 
+		SAFE_DELETE(*it);
 		_scripts.erase(it);
 	}
 
@@ -128,8 +136,6 @@ void GameObject::OnTriggerExit(Collider* collider, Collider* other)
 
 void GameObject::Clear()
 {
-	SCENE->GetCurrentScene()->GetCollisionManager()->RemoveCollider(GetCollider());
-
 	for_each(_components.begin(), _components.end(), [](Component* obj) {  SAFE_DELETE(obj); });
 	for_each(_scripts.begin(), _scripts.end(), [](Component* obj) {  SAFE_DELETE(obj); });
 	//_components.clear();

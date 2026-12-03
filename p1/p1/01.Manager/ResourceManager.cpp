@@ -27,7 +27,8 @@ void ResourceManager::Init(HWND hwnd, fs::path resourcePath)
 	
 	CreateDebugMesh();
 	CreateDebugShader();
-	
+	CreateDebugMaterial();
+
 	LoadGameResouresTexture();
 	CreateameResouresSprite();
 	CreateameResouresAnimation();
@@ -260,6 +261,15 @@ void ResourceManager::CreateDebugShader()
 	shader->_inputLayout = inputLayout;
 	shader->_pixelShader = pixelShader;
 	Add(shader->GetName(), shader);
+}
+
+void ResourceManager::CreateDebugMaterial()
+{
+	Material* material = new Material();
+	material->SetName(L"DebugMaterial");
+	material->SetShader(Get<Shader>(L"DebugShader"));
+	material->SetTexture(Get<Texture>(L"None"));
+	Add(material->GetName(), material);
 }
 
 void ResourceManager::LoadGameResouresTexture()

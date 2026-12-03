@@ -38,8 +38,8 @@ Game::~Game()
 	// scene에 남아있는 짜바리 선 정리
 	_equipmentManager->Clear();
 
-	_sceneManager->GetCurrentScene()->Clear();
 	_sceneManager->Clear();
+
 	GET_SINGLE(ObjectPool)->Clear();
 	_resourceManager->Clear();
 
