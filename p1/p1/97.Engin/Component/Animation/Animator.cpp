@@ -19,8 +19,9 @@ void Animator::Update()
 {
 	Animation* animation = GetCurrentAnimation();
 
-	if (animation == nullptr)
+	if (animation == nullptr || animation->KeyframeIsEmpty())
 		return;
+
 
 	const Keyframe& keyframe = animation->GetKeyframe(_currentKeyframeIndex);
 	
@@ -42,8 +43,8 @@ void Animator::Update()
 			else
 			{
 				_currentKeyframeIndex = totalCount - 1;
+				_isAnimationEnd = true;
 			}
-			_isAnimationEnd = true;
 		}
 
 		_sumTime = 0;

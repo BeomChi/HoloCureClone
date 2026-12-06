@@ -14,19 +14,35 @@ void ShaderBase::LoadShaderFromFile(const wstring& path, const string& name, con
 	_path = path;
 	_name = name;
 
-	const uint32 comileFlag = D3DCOMPILE_DEBUG | D3DCOMPILE_SKIP_OPTIMIZATION;
 
-	D3DCompileFromFile(
-		path.c_str(),
-		nullptr,
-		D3D_COMPILE_STANDARD_FILE_INCLUDE,
-		name.c_str(),
-		version.c_str(),
-		comileFlag,
-		0,
-		_blob.GetAddressOf(),
-		nullptr
-	);
+//#ifdef _DEBUG
+    const uint32 compileFlag = D3DCOMPILE_DEBUG | D3DCOMPILE_SKIP_OPTIMIZATION;
+
+    D3DCompileFromFile(
+        path.c_str(),
+        nullptr,
+        D3D_COMPILE_STANDARD_FILE_INCLUDE,
+        name.c_str(),
+        version.c_str(),
+        compileFlag,
+        0,
+        _blob.GetAddressOf(),
+        nullptr
+    );
+//#else
+    //HRESULT hr = D3DReadFileToBlob(
+    //    path.c_str(),
+    //    _blob.GetAddressOf()
+    //);
+
+    //if (FAILED(hr))
+    //{
+    //    // 오류 로그 출력
+    //    assert(false);
+    //    return;
+    //}
+//#endif
+
 }
 
 VertexShader::VertexShader(ComPtr<ID3D11Device> device) : Super(device)

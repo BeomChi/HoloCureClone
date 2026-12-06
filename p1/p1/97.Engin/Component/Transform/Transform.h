@@ -42,10 +42,11 @@ public:
 	// 계층 관계일경우
 	bool HasParent() { return _parent != nullptr; }
 	Transform* GetParent() { return _parent; }
-	void SetParent(Transform* parent) { _parent = parent; }
+	void SetParent(Transform* parent);
 
 	const vector<Transform*>& GetChildren() { return _children; }
-	void AddChild(Transform* child) { _children.push_back(child); }
+	void AddChild(Transform* child);
+	void RemoveChild(Transform* child);
 
 private:
 	Vec3 _localPosition = { 0.f,0.f,0.f };

@@ -35,6 +35,11 @@ void SpriteTextRenderer::Init()
 
         _smallLetterSprite.push_back(RESOURCE->Get<Sprite>(format(L"AtlasTypeWhiteSmallLetter{}", i)));
     }
+
+    for (int32 i = 0;i < 4;i++)
+    {
+		_symbolSprite.push_back(RESOURCE->Get<Sprite>(format(L"AtlasSymbol{}", i)));
+    }
 }
 
 void SpriteTextRenderer::Update()
@@ -43,13 +48,13 @@ void SpriteTextRenderer::Update()
 
 void SpriteTextRenderer::TransToSprite()
 {
-    int32 length = _text->GetText().length();
     wstring text = _text->GetText();
+    int32 length = static_cast<int32>(text.length());
 
     _spriteRenderData.clear();
     _spriteRenderData.resize(length);
 
-    // 현재는 숫자와 알파벳 모두 5x7 고정 폭
+    // 숫자, 알파벳, 기호 모두 고정 폭
     float width = _numberSprite[0]->GetSize().x;
     float startX = -(length * width) * 0.5f;
 
@@ -79,10 +84,31 @@ void SpriteTextRenderer::TransToSprite()
             int32 index = c - L'0';
             sprite = _numberSprite[index];
         }
-        // 그 외 문자
+        // 기호 및 공백
         else
         {
-            sprite = _numberSprite[1];
+            switch (c)
+            {
+            case L':':
+                sprite = _symbolSprite[0];
+                break;
+
+            case L'.':
+                sprite = _symbolSprite[1];
+                break;
+
+            case L'/':
+                sprite = _symbolSprite[2];
+                break;
+
+            case L' ':
+                sprite = _symbolSprite[3];
+                break;
+
+            default:
+                sprite = _numberSprite[1];
+                break;
+            }
         }
 
         offset.x = startX + (i * width);
@@ -93,5 +119,4 @@ void SpriteTextRenderer::TransToSprite()
         i++;
     }
 }
-
 

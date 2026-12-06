@@ -59,7 +59,7 @@ PlayerHudPanel::PlayerHudPanel()
 			{
 				_hpBar->SetValue(current, max);
 				_hpText->SetText(format(L"{0}/{1}", current, max));
-				_hpText->GetSpriteTextRenderer()->SetText(_hpText);
+				//_hpText->GetSpriteTextRenderer()->SetText(_hpText);
 			});
 
 		AddPanel(_hpText);
@@ -127,7 +127,7 @@ PlayerHudPanel::PlayerHudPanel()
 	}
 	{
 		_levelText = new Text();
-		_levelText->SetText(format(L"Lv{0}", 1));
+		_levelText->SetText(format(L"Lv.{0}", 1));
 		_levelText->GetTransform()->SetPosition({345.f,295.f,0});
 		_levelText->SetFontSize(30);
 		_levelText->SetRenderSize({ 10,10 });
@@ -135,7 +135,7 @@ PlayerHudPanel::PlayerHudPanel()
 
 		_levelConn = move(GAMEMANAGER->GetPlayer()->OnLevelChanged += [this](int32 arg)
 			{
-				_levelText->SetText(format(L"Lv{0}", arg));
+				_levelText->SetText(format(L"Lv.{0}", arg));
 				//_levelText->GetSpriteTextRenderer()->SetText(_levelText);
 			});
 

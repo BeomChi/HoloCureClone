@@ -73,7 +73,7 @@ void EquipmentSlotUi::SetEquipmentSprite(Equipment* eq)
 		SCENE->GetCurrentScene()->AddObject(_levelImage);
 		_levelImage->SetRenderSize({ 10,10 });
 
-		GetTransform()->AddChild(_levelImage->GetTransform());
+		//GetTransform()->AddChild(_levelImage->GetTransform());
 		_levelImage->GetTransform()->SetParent(this->GetTransform());
 	}
 
@@ -87,7 +87,7 @@ void EquipmentSlotUi::SetEquipmentSprite(Equipment* eq)
 		_numberImage->SetRenderSize({ 10,10 });
 
 		_numberImage->GetTransform()->SetParent(this->GetTransform());
-		GetTransform()->AddChild(_numberImage->GetTransform());
+		//GetTransform()->AddChild(_numberImage->GetTransform());
 	}
 
 	//cout << "[DEBUG] EquipmentSlotUi::SetEquipmentSprite - Level: " << _eq->GetLevel() << endl;

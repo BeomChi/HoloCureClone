@@ -33,6 +33,8 @@ public:
     void AddKeyframe(const Keyframe& keyframe);
     void AddKeyframesByCount(Texture* texture, const Keyframe& keyframe, int frameCount, int rowIndex, bool loop = true);
 
+    bool KeyframeIsEmpty() { return _keyframes.empty(); }
+
 private:
     bool _loop;
     Texture* _texture;

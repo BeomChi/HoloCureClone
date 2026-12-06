@@ -17,7 +17,7 @@ public:
 	Animation* GetCurrentAnimation();
 	const Keyframe& GetCurrentKeyframe();
 
-	void SetAnimation(Animation* animation) { _currentAnimation = animation; }
+	void SetAnimation(Animation* animation) { _currentAnimation = animation; Reset(); }
 	bool GetCurrentAinmationEndIndex() { return _isAnimationEnd; }
 
 	void Reset();

@@ -28,6 +28,20 @@
 
 Game* GGame = nullptr;
 
+
+fs::path GetResourcePath()
+{
+	std::wstring buffer(32768, L'\0');
+	const DWORD length = GetModuleFileNameW(
+		nullptr, buffer.data(), static_cast<DWORD>(buffer.size()));
+
+	if (length == 0 || length == buffer.size())
+		throw std::runtime_error("Failed to locate executable");
+
+	buffer.resize(length);
+	return fs::path(buffer).parent_path() / L"Resource";
+}
+
 Game::Game()
 {
 
@@ -89,11 +103,12 @@ void Game::Init(HWND hwnd)
 	cerr.clear();
 #endif
 
-#ifdef _DEBUG
-	fs::path resourcePath = L"../Resource";
-#else
-	fs::path resourcePath = L"./Resource";
-#endif
+//#ifdef _DEBUG
+//	fs::path resourcePath = L"../Resource";
+//#else
+//	fs::path resourcePath = L"./Resource";
+//#endif
+
 
 	_timeManager = new TimeManager();
 	_timeManager->Init();
@@ -102,7 +117,7 @@ void Game::Init(HWND hwnd)
 	_inputManager->Init(hwnd);
 
 	_resourceManager = new ResourceManager(_graphics->GetDevice());
-	_resourceManager->Init(hwnd, resourcePath);
+	_resourceManager->Init(hwnd, GetResourcePath());
 
 	_renderManager = new RenderManager(_graphics->GetDevice(), _graphics->GetDeviceContext());
 	_renderManager->Init();
@@ -133,6 +148,7 @@ void Game::Update()
 	SCENE->Update();
 
 }
+
 
 void Game::Render()
 {
@@ -250,3 +266,4 @@ void Game::Render()
 //	::BitBlt(hdc, 0, 0, _rect.right, _rect.bottom, hdcBack, 0, 0, SRCCOPY); // 비트 블릿 : 고속 복사
 //	::PatBlt(hdcBack, 0, 0, _rect.right, _rect.bottom, WHITENESS);
 }
+

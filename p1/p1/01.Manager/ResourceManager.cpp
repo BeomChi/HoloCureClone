@@ -148,7 +148,8 @@ void ResourceManager::CreateDefaultTexture()
 	{
 		//fs::path fullPath = _resourcePath / L"Sprite/Ui/Title.png";
 		fs::path fullPath = _resourcePath / L"None.png";
-		//LoadTexture(L"¿¤·¼·¹", fullPath);
+		wcout << fs::current_path().wstring() << endl;
+
 		auto texture = new Texture(_device);
 		texture->SetName(L"None");
 		texture->Create(fullPath.wstring());
@@ -190,7 +191,11 @@ void ResourceManager::CreateDefaultShader()
 {
 	// Shaders vertex
 	VertexShader* vertexShader = new VertexShader(_device);
+//#ifdef _DEBUG
 	vertexShader->Create(L"Default.hlsl", "VS", "vs_5_0");
+//#else
+	//vertexShader->Create(L"Default.cso", "VS", "vs_5_0");
+//#endif
 
 	// input layout
 	InputLayout* inputLayout = new InputLayout(_device);
@@ -198,7 +203,11 @@ void ResourceManager::CreateDefaultShader()
 
 	// Shader pixel
 	PixelShader* pixelShader = new PixelShader(_device);
+//#ifdef _DEBUG
 	pixelShader->Create(L"Default.hlsl", "PS", "ps_5_0");
+//#else
+	//pixelShader->Create(L"Default.cso", "PS", "ps_5_0");
+//#endif
 
 	Shader* shader = new Shader();
 	shader->SetName(L"Default");
@@ -245,7 +254,12 @@ void ResourceManager::CreateDebugShader()
 {
 	// Shaders vertex
 	VertexShader* vertexShader = new VertexShader(_device);
+
+//#ifdef _DEBUG
 	vertexShader->Create(L"DebugShader.hlsl", "VS", "vs_5_0");
+//#else
+	//vertexShader->Create(L"DebugShader.cso", "VS", "vs_5_0");
+//#endif
 
 	// input layout
 	InputLayout* inputLayout = new InputLayout(_device);
@@ -253,7 +267,11 @@ void ResourceManager::CreateDebugShader()
 
 	// Shader pixel
 	PixelShader* pixelShader = new PixelShader(_device);
+//#ifdef _DEBUG
 	pixelShader->Create(L"DebugShader.hlsl", "PS", "ps_5_0");
+//#else
+	//pixelShader->Create(L"DebugShader.cso", "PS", "ps_5_0");
+//#endif
 
 	Shader* shader = new Shader();
 	shader->SetName(L"DebugShader");
@@ -344,6 +362,7 @@ void ResourceManager::LoadGameResouresTexture()
 	LoadTexture(L"SettingMenuBG", L"Sprite\\Ui\\SettingMenue.png");
 	LoadTexture(L"DefaultButtonImage", L"Sprite\\Ui\\SettingButton.png");
 	LoadTexture(L"Atlas", L"Sprite\\Ui\\font_atlas_5x7_sample_style.png");
+	LoadTexture(L"symbolSprite", L"Sprite\\Ui\\symbolSprite.png");
 }
 
 void ResourceManager::CreateameResouresSprite()
@@ -454,6 +473,8 @@ void ResourceManager::CreateameResouresSprite()
 	CreateSpritesByCount(L"AtlasTypeWhiteSmallLetter", Get<Texture>(L"Atlas"), 0, 7, 5, 7, 26);
 	CreateSpritesByCount(L"AtlasTypeBlackCapitalLetter", Get<Texture>(L"Atlas"), 0, 14, 5, 7, 26);
 	CreateSpritesByCount(L"AtlasTypeBlackSmallLetter", Get<Texture>(L"Atlas"), 0, 21, 5, 7, 26);
+
+	CreateSpritesByCount(L"AtlasSymbol", Get<Texture>(L"symbolSprite"), 0, 0, 5, 7, 4);
 }
 
 void ResourceManager::CreateameResouresAnimation()
@@ -577,7 +598,7 @@ void ResourceManager::CreateameResouresAnimation()
 			{
 				Texture* texture = Get<Texture>(L"LavaStart");
 				Animation* ani = CreateAnimator(L"LavaStart");
-				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 127,127 },0.5f }, 9, 0);
+				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 127,127 },0.5f }, 9, 0, false);
 				//ani->SetInfo({ texture, L"LavaStart",{127,127}, 0, 8, 0, 0.5f });
 			}
 			{
@@ -589,7 +610,7 @@ void ResourceManager::CreateameResouresAnimation()
 			{
 				Texture* texture = Get<Texture>(L"LavaEnd");
 				Animation* ani = CreateAnimator(L"LavaEnd");
-				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 127,127 },0.5f }, 6, 0);
+				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 127,127 },0.5f }, 6, 0, false);
 				//ani->SetInfo({ texture, L"LavaEnd",{127,127}, 0, 5, 0, 0.5f });
 			}
 			{
@@ -607,19 +628,19 @@ void ResourceManager::CreateameResouresAnimation()
 			{
 				Texture* texture = Get<Texture>(L"FanBeam");
 				Animation* ani = CreateAnimator(L"FanBeamRight");
-				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 466,51 },1.f }, 10, 0);
+				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 466,51 },1.f }, 10, 0, false);
 				//ani->SetInfo({ texture, L"FanBeamRight",{466,51}, 0, 9, 0, 1.f });
 			}
 			{
 				Texture* texture = Get<Texture>(L"FanBeam");
 				Animation* ani = CreateAnimator(L"FanBeamLeft");
-				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 466,51 },1.f }, 10, 1);
+				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 466,51 },1.f }, 10, 1, false);
 				//ani->SetInfo({ texture, L"FanBeamLeft",{466,51}, 0, 9, 1, 1.f });
 			}
 			{
 				Texture* texture = Get<Texture>(L"Explode");
 				Animation* ani = CreateAnimator(L"BombExplode");
-				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 128,128 },1.f }, 13, 0);
+				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 128,128 },1.f }, 13, 0, false);
 				//ani->SetInfo({ texture, L"BombExplode",{128,128}, 0, 12, 0, 1.f });
 			}
 			{
@@ -637,43 +658,43 @@ void ResourceManager::CreateameResouresAnimation()
 			{
 				Texture* texture = Get<Texture>(L"StickExplode");
 				Animation* ani = CreateAnimator(L"StickExplode");
-				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 93,91 },1.0f }, 7, 0);
+				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 93,91 },1.0f }, 7, 0, false);
 				//ani->SetInfo({ texture, L"StickExplode",{93,91}, 0, 6, 0, 1.f });
 			}
 			{
 				Texture* texture = Get<Texture>(L"Sausage");
 				Animation* ani = CreateAnimator(L"SausageRight");
-				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 128,128 },1.0f }, 5, 0);
+				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 128,128 },1.0f }, 5, 0, false);
 				//ani->SetInfo({ texture, L"SausageRight",{128,128}, 0, 4, 0, 1.f });
 			}
 			{
 				Texture* texture = Get<Texture>(L"Sausage");
 				Animation* ani = CreateAnimator(L"SausageLeft");
-				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 128,128 },1.0f }, 5, 1);
+				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 128,128 },1.0f }, 5, 1, false);
 				//ani->SetInfo({ texture, L"SausageLeft",{128,128}, 0, 4, 1, 1.f });
 			}
 			{
 				Texture* texture = Get<Texture>(L"Splash");
 				Animation* ani = CreateAnimator(L"SplashRight");
-				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 128,128 },0.25f }, 6, 0);
+				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 128,128 },0.25f }, 6, 0, false);
 				//ani->SetInfo({ texture, L"SplashRight",{128,128}, 0, 5,0, 0.25f });
 			}
 			{
 				Texture* texture = Get<Texture>(L"Splash");
 				Animation* ani = CreateAnimator(L"SplashLeft");
-				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 128,128 },0.25f }, 6, 1);
+				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 128,128 },0.25f }, 6, 1, false);
 				//ani->SetInfo({ texture, L"SplashLeft",{128,128}, 0, 5, 1, 0.25f });
 			}
 			{
 				Texture* texture = Get<Texture>(L"TridentObj");
 				Animation* ani = CreateAnimator(L"TridentRight");
-				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 200,32 },0.5f }, 7, 0);
+				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 200,32 },0.5f }, 7, 0, false);
 				//ani->SetInfo({ texture, L"TridentRight",{200,32}, 0, 6, 0, 0.5f });
 			}
 			{
 				Texture* texture = Get<Texture>(L"TridentObj");
 				Animation* ani = CreateAnimator(L"TridentLeft");
-				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 200,32 },0.5f }, 7, 1);
+				ani->AddKeyframesByCount(texture, { { 0.f,0.f },{ 200,32 },0.5f }, 7, 1, false);
 				//ani->SetInfo({ texture, L"TridentLeft",{200,32}, 0, 6, 1, 0.5f });
 			}
 		}

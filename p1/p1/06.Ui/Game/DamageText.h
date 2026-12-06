@@ -1,6 +1,5 @@
 #include "../Text.h"
 
-class SpriteRenderer;
 class Sprite;
 
 class DamageText : public Text
@@ -20,8 +19,7 @@ public:
 	void Time();
 
 private:
-	Sprite* _sprite[2][10];
-	SpriteRenderer* _spriteRenderer;
+	//Sprite* _sprite[2][10];
 	int8 _currentSpriteIndex = 0;
 	float _duration = 2.f; // 텍스트가 화면에 표시되는 시간
 	float _baseDuration = 1.5f; // 텍스트가 화면에 표시되는 시간

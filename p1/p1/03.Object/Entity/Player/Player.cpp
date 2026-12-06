@@ -41,7 +41,7 @@ void Player::Init()
 	// 플레이어 초기화
 	_info._currentHp = 65.f;
 	_info._maxHp = _info._currentHp;
-	_info._atk = 100.f;
+	_info._atk = 10.f;
 	_info._speed = 200.f;
 	_info._exp = 0;
 	_info._maxExp = 10;

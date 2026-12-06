@@ -33,7 +33,7 @@ EquipmentSelectSlotUi::EquipmentSelectSlotUi(Equipment* eq)
 			});
 
 		_icon->GetTransform()->SetParent(this->GetTransform());
-		GetTransform()->AddChild(_icon->GetTransform());
+		//GetTransform()->AddChild(_icon->GetTransform());
 
 		_icon->GetTransform()->SetLocalPosition({ -170.f,0.f,0.f });
 	}
@@ -41,7 +41,7 @@ EquipmentSelectSlotUi::EquipmentSelectSlotUi(Equipment* eq)
 		_desc = new Image();
 
 		_desc->GetTransform()->SetParent(this->GetTransform());
-		GetTransform()->AddChild(_desc->GetTransform());
+		//GetTransform()->AddChild(_desc->GetTransform());
 
 		_desc->GetTransform()->SetLocalPosition({ 15.f,-10.f,0.f });
 

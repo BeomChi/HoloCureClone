@@ -87,6 +87,8 @@ void Transform::SetScale(const Vec3& worldScale)
 		scale.x /= parentScale.x;
 		scale.y /= parentScale.y;
 		scale.z /= parentScale.z;
+
+		SetLocalScale(scale);
 	}
 	else
 	{
@@ -127,4 +129,52 @@ void Transform::SetPosition(const Vec3& worldPosition)
 		SetLocalPosition(worldPosition);
 	}
 
+}
+
+void Transform::SetParent(Transform* parent)
+{
+	if (_parent == parent)
+		return;
+
+	// 기존 부모에서 자신을 제거
+	if (_parent)
+		_parent->RemoveChild(this);
+
+	// 새로운 부모 설정
+	_parent = parent;
+
+	// 새로운 부모에 자신을 등록
+	if (_parent)
+		_parent->AddChild(this);
+
+	UpdateTransform();
+}
+
+void Transform::AddChild(Transform* child)
+{
+	if (child == nullptr || child == this)
+		return;
+
+	// 이미 자식으로 등록되어 있는지 확인
+	auto it = std::find(_children.begin(), _children.end(), child);
+
+	if (it != _children.end())
+		return;
+
+	_children.push_back(child);
+	child->SetParent(this);
+}
+
+void Transform::RemoveChild(Transform* child)
+{
+	if (child == nullptr)
+		return;
+
+	auto it = std::find(_children.begin(), _children.end(), child);
+
+	if (it != _children.end())
+	{
+		_children.erase(it);
+		child->SetParent(nullptr);
+	}
 }

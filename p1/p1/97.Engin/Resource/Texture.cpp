@@ -12,7 +12,6 @@ Texture::~Texture()
 
 void Texture::Create(const wstring& path)
 {
-	cout << "-------------------------------------" << endl;
 	//std::filesystem::path absolutePath =
 	//	std::filesystem::absolute(path);
 
@@ -43,7 +42,7 @@ void Texture::Create(const wstring& path)
 
 	hr = CreateShaderResourceView(_device.Get(), img.GetImages(), img.GetImageCount(), md, _shaderResourceView.GetAddressOf());
 	CHECK(hr);
-	//std::cout << "SRV: " << std::hex << hr << std::endl;
+	//cout << "SRV: " << std::hex << hr << std::endl;
 
 	D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc{};
 

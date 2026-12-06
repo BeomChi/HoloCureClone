@@ -3,8 +3,7 @@
 #include "01.Manager/TimeManager.h"
 #include "01.Manager/SceneManager.h"
 #include "01.Manager/ResourceManager.h"
-#include "97.Engin/Resource//Sprite.h"
-#include "../../04.Component/2D/SpriteRenderer.h"
+#include "97.Engin/Resource/Sprite.h"
 
 DamageText::DamageText()
 {
@@ -13,24 +12,25 @@ DamageText::DamageText()
 
 DamageText::~DamageText()
 {
-	for (int j = 0; j < 2; j++)
-	{
-		for (int i = 0; i < 10; ++i)
-		{
-			if (_sprite[j][i])
-			{
-				//delete _sprite[j][i];
-				_sprite[j][i] = nullptr;
-			}
-		}
-	}
+	//for (int j = 0; j < 2; j++)
+	//{
+	//	for (int i = 0; i < 10; ++i)
+	//	{
+	//		if (_sprite[j][i])
+	//		{
+	//			//delete _sprite[j][i];
+	//			_sprite[j][i] = nullptr;
+	//		}
+	//	}
+	//}
 }
 
 void DamageText::Init()
 {
 	Super::Init();
 
-	_sprite[0][0] = RESOURCE->Get<Sprite>(L"NumberTypeNormal0");
+	// °ú°Å gdiÀÇ ÀÜÀç
+	/*_sprite[0][0] = RESOURCE->Get<Sprite>(L"NumberTypeNormal0");
 	_sprite[0][1] = RESOURCE->Get<Sprite>(L"NumberTypeNormal1");
 	_sprite[0][2] = RESOURCE->Get<Sprite>(L"NumberTypeNormal2");
 	_sprite[0][3] = RESOURCE->Get<Sprite>(L"NumberTypeNormal3");
@@ -49,17 +49,13 @@ void DamageText::Init()
 	_sprite[1][6] = RESOURCE->Get<Sprite>(L"NumberTypeExclusive6");
 	_sprite[1][7] = RESOURCE->Get<Sprite>(L"NumberTypeExclusive7");
 	_sprite[1][8] = RESOURCE->Get<Sprite>(L"NumberTypeExclusive8");
-	_sprite[1][9] = RESOURCE->Get<Sprite>(L"NumberTypeExclusive9");
+	_sprite[1][9] = RESOURCE->Get<Sprite>(L"NumberTypeExclusive9");*/
 
 	//SetScale({ 2,2 });
 	_velocity = { 0,-12 };
 
-	_spriteRenderer = new SpriteRenderer();
-	_spriteRenderer->SetSprite(_sprite[0][0]);
-
 	GetTransform()->SetScale({ 3.f,3.f,1.f });
 
-	AddComponent(_spriteRenderer);
 }
 
 void DamageText::Update()

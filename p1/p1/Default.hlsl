@@ -57,7 +57,7 @@ VS_OUTPUT VS(VS_INPUT input)
     if(useAnimation == 1.0f)
     {
         output.uv *= spriteSize / textureSize;
-        output.uv += (spriteOffset + 0.25f) / textureSize;
+        output.uv += (spriteOffset) / textureSize;
 
     }
     
