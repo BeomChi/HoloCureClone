@@ -29,7 +29,7 @@
 Game* GGame = nullptr;
 
 
-fs::path GetResourcePath()
+fs::path GetExecutableDirectory()
 {
 	std::wstring buffer(32768, L'\0');
 	const DWORD length = GetModuleFileNameW(
@@ -39,7 +39,7 @@ fs::path GetResourcePath()
 		throw std::runtime_error("Failed to locate executable");
 
 	buffer.resize(length);
-	return fs::path(buffer).parent_path() / L"Resource";
+	return fs::path(buffer).parent_path();
 }
 
 Game::Game()
@@ -109,7 +109,6 @@ void Game::Init(HWND hwnd)
 //	fs::path resourcePath = L"./Resource";
 //#endif
 
-
 	_timeManager = new TimeManager();
 	_timeManager->Init();
 
@@ -117,7 +116,7 @@ void Game::Init(HWND hwnd)
 	_inputManager->Init(hwnd);
 
 	_resourceManager = new ResourceManager(_graphics->GetDevice());
-	_resourceManager->Init(hwnd, GetResourcePath());
+	_resourceManager->Init(hwnd, GetExecutableDirectory());
 
 	_renderManager = new RenderManager(_graphics->GetDevice(), _graphics->GetDeviceContext());
 	_renderManager->Init();

@@ -56,6 +56,8 @@ public:
 
 	void CreateTextBitMapToTexture(const wstring& key,const wstring& str,int32 width,int32 height);
 
+	const fs::path& GetDataPath() const noexcept { return _dataPath; }
+
 private:
 	void CreateDefaultTexture();
 	void CreateDefaultAnimation();
@@ -78,6 +80,9 @@ private:
 private:
 	HWND _hwnd = {};
 	fs::path _resourcePath;
+	fs::path _dataPath;
+	fs::path _shaderPath;
+	
 
 	/*unordered_map<wstring, Texture*> _textures;
 	unordered_map<wstring, Sprite*> _sprites;

@@ -15,7 +15,9 @@ ResourceManager::~ResourceManager()
 void ResourceManager::Init(HWND hwnd, fs::path resourcePath)
 {
 	_hwnd = hwnd;
-	_resourcePath = resourcePath;
+	_resourcePath = resourcePath / L"Resource";
+	_dataPath = resourcePath / L"Data";
+	_shaderPath = _dataPath / L"Shader" / L"HLSL";
 
 	CreateDefaultTexture();
 	CreateDefaultAnimation();
@@ -191,8 +193,10 @@ void ResourceManager::CreateDefaultShader()
 {
 	// Shaders vertex
 	VertexShader* vertexShader = new VertexShader(_device);
+
+	fs::path fullPath = _shaderPath / L"Default.hlsl";
 //#ifdef _DEBUG
-	vertexShader->Create(L"Default.hlsl", "VS", "vs_5_0");
+	vertexShader->Create(fullPath.wstring(), "VS", "vs_5_0");
 //#else
 	//vertexShader->Create(L"Default.cso", "VS", "vs_5_0");
 //#endif
@@ -203,8 +207,9 @@ void ResourceManager::CreateDefaultShader()
 
 	// Shader pixel
 	PixelShader* pixelShader = new PixelShader(_device);
+
 //#ifdef _DEBUG
-	pixelShader->Create(L"Default.hlsl", "PS", "ps_5_0");
+	pixelShader->Create(fullPath.wstring(), "PS", "ps_5_0");
 //#else
 	//pixelShader->Create(L"Default.cso", "PS", "ps_5_0");
 //#endif
@@ -254,9 +259,9 @@ void ResourceManager::CreateDebugShader()
 {
 	// Shaders vertex
 	VertexShader* vertexShader = new VertexShader(_device);
-
+	fs::path fullPath = _shaderPath / L"DebugShader.hlsl";
 //#ifdef _DEBUG
-	vertexShader->Create(L"DebugShader.hlsl", "VS", "vs_5_0");
+	vertexShader->Create(fullPath.wstring(), "VS", "vs_5_0");
 //#else
 	//vertexShader->Create(L"DebugShader.cso", "VS", "vs_5_0");
 //#endif
@@ -268,7 +273,7 @@ void ResourceManager::CreateDebugShader()
 	// Shader pixel
 	PixelShader* pixelShader = new PixelShader(_device);
 //#ifdef _DEBUG
-	pixelShader->Create(L"DebugShader.hlsl", "PS", "ps_5_0");
+	pixelShader->Create(fullPath.wstring(), "PS", "ps_5_0");
 //#else
 	//pixelShader->Create(L"DebugShader.cso", "PS", "ps_5_0");
 //#endif

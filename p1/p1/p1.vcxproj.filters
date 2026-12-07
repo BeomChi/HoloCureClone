@@ -947,16 +947,16 @@
     </Image>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="Default.hlsl">
-      <Filter>소스 파일\96.Shader</Filter>
-    </FxCompile>
-    <FxCompile Include="DebugShader.hlsl">
-      <Filter>소스 파일\96.Shader</Filter>
-    </FxCompile>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="SimpleMath.inl">
       <Filter>소스 파일\99.Header\Banana</Filter>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="..\Data\Shader\HLSL\DebugShader.hlsl">
+      <Filter>소스 파일\96.Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="..\Data\Shader\HLSL\Default.hlsl">
+      <Filter>소스 파일\96.Shader</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>

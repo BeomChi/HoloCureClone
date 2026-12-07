@@ -134,7 +134,8 @@ void DevScene::Init()
 		PlayerHudPanel* hudPanel = new PlayerHudPanel();
 		hudPanel->SetLayer(LAYER_UI);
 
-		_uiLayoutManager->Load("ui_Playerlay.json", hudPanel->GetPanels());
+		fs::path fullPath = RESOURCE->GetDataPath() / L"Ui" / L"ui_Playerlay.json";
+		_uiLayoutManager->Load(fullPath.string(), hudPanel->GetPanels());
 		AddObject(hudPanel);
 	}
 	{
@@ -142,7 +143,9 @@ void DevScene::Init()
 		equipmentHud->Init();
 		equipmentHud->SetLayer(LAYER_UI);
 		AddObject(equipmentHud);
-		_uiLayoutManager->Load("ui_Equipmentlay.json", equipmentHud->GetPanels());
+
+		fs::path fullPath = RESOURCE->GetDataPath() / L"Ui" / L"ui_Equipmentlay.json";
+		_uiLayoutManager->Load(fullPath.string(), equipmentHud->GetPanels());
 		EQUIPMENT->SetEquipmentHud(equipmentHud);
 	}
 	{
@@ -150,7 +153,8 @@ void DevScene::Init()
 		equipmentSelectHud->SetLayer(LAYER_UI);
 		equipmentSelectHud->SetIsActivity(false);
 
-		_uiLayoutManager->Load("ui_EquipmentSelectlay.json", equipmentSelectHud->GetPanels());
+		fs::path fullPath = RESOURCE->GetDataPath() / L"Ui" / L"ui_EquipmentSelectlay.json";
+		_uiLayoutManager->Load(fullPath.string(), equipmentSelectHud->GetPanels());
 		AddObject(equipmentSelectHud);
 	}
 	{
@@ -158,7 +162,8 @@ void DevScene::Init()
 		hudPanel->SetLayer(LAYER_UI);
 		hudPanel->SetIsActivity(false);
 
-		_uiLayoutManager->Load("ui_layoutGameOverlay.json", hudPanel->GetPanels());
+		fs::path fullPath = RESOURCE->GetDataPath() / L"Ui" / L"ui_layoutGameOverlay.json";
+		_uiLayoutManager->Load(fullPath.string(), hudPanel->GetPanels());
 		AddObject(hudPanel);
 	}
 
