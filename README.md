@@ -1,12 +1,14 @@
 # HoloCure Clone Project
 
-WinAPI와 C++를 기반으로 제작한 HoloCure 클론 프로젝트입니다.
+WinAPI와 C++를 기반으로 제작한 HoloCure 클론 프로젝트입니다. 기존 게임은 GDI로 화면을 그리는 구조로 시작했습니다.
 
 게임 루프, Scene 관리, Object Pool, Signal(Event) 시스템 등을 직접 구현하며
 게임 프레임워크 구조와 객체 생명주기 관리에 대한 이해를 목표로 진행하였습니다.
 
+현재는 기존 게임의 구조와 동작을 바탕으로 DirectX 11 기반 자체 엔진으로 이전하고 있습니다. DirectX 11 버전은 기존 프로젝트와 별도로 처음부터 새 게임을 만든 것이 아니라, 렌더링과 객체 관리 구조를 이전·확장하는 마이그레이션 작업입니다.
+
 ## 다운로드
-[Build 다운로드](https://drive.google.com/file/d/1k6_Oj93dDJZt0Q5dRPdtDqnc4D9rU1Bl/view?usp=sharing)
+[Build 다운로드](https://drive.google.com/file/d/1nn5_CF_Dso-qJ5Ry0eoRIVSY0PNWmseA/view?usp=sharing)
 
 ## 주요 목표
 
@@ -15,13 +17,21 @@ WinAPI와 C++를 기반으로 제작한 HoloCure 클론 프로젝트입니다.
 - Object Pool 구현
 - Signal(Event) 시스템 구현
 - UI Framework 제작
+- 기존 게임을 DirectX 11 기반 엔진으로 이전하며 렌더링 및 객체 관리 구조 개선
 
 ## 기술 스택
 
 - C++
+- C++20 (현재 Visual Studio 프로젝트 설정)
 - WinAPI
-- GDI
+- GDI (기존 렌더링 및 한글 텍스트 비트맵 생성)
+- Direct3D 11
+- HLSL
+- DirectXMath
+- DirectXTex
 - STL
+
+현재 프로젝트 설정은 Windows SDK 10.0과 플랫폼 도구 집합 v145를 지정합니다. Visual Studio 제품 버전은 프로젝트 파일만으로 특정하지 않습니다.
 
 ## 디자인 패턴
 
@@ -33,6 +43,67 @@ WinAPI와 C++를 기반으로 제작한 HoloCure 클론 프로젝트입니다.
 ## 프로젝트 구조
 
 ![구조도 이미지(main)](./p1/이미지%20작업파일/ReadMe_Image/HoloCureCloneMain1-메인%20구조도.drawio.png)
+
+## DirectX 11 마이그레이션
+
+기존 WinAPI/GDI 게임의 동작과 객체 구조를 바탕으로 렌더링 경로를 Direct3D 11로 옮기고, 엔진 리소스와 컴포넌트 구조를 정리하고 있습니다.
+
+### 렌더링 파이프라인
+
+- `Graphics`에서 Direct3D 11 디바이스, 디바이스 컨텍스트, 스왑 체인, 렌더 타깃, 뷰포트를 초기화합니다.
+- 입력 레이아웃과 정점·인덱스 버퍼를 생성하고, `Pipeline`이 IA, VS, RS, PS, OM 단계를 설정해 인덱스 기반으로 메시를 그립니다.
+- 정점 셰이더와 픽셀 셰이더는 HLSL로 작성합니다. 현재 실행 경로는 `D3DCompileFromFile`로 HLSL을 컴파일합니다.
+- 텍스처 리소스의 일부 영역을 Sprite로 정의해 렌더링하며, 애니메이션 컴포넌트는 현재 키프레임의 텍스처 영역과 크기를 렌더링 경로에 전달합니다.
+
+### Transform, Camera, Scene 및 컴포넌트
+
+- GameObject에 Transform, MeshRenderer, SpriteRenderer, Animator, Collider 등의 컴포넌트를 연결합니다.
+- Transform은 로컬 스케일·회전·이동 행렬을 만들고 부모의 월드 행렬과 결합합니다. 행렬이 갱신되면 자식 Transform도 갱신합니다.
+- Camera 컴포넌트가 View 및 Perspective/Orthographic Projection 행렬을 계산합니다. RenderManager는 이 카메라 데이터와 오브젝트 Transform을 셰이더 상수 버퍼로 전달합니다.
+- Scene은 레이어별 게임 객체를 보관하며, 추가·삭제를 예약해 업데이트 순회 도중 목록을 직접 변경하지 않도록 합니다.
+
+### RenderManager, UI 및 충돌 디버그 렌더링
+
+RenderManager는 활성 렌더 객체를 모아 게임 오브젝트와 UI를 나눠 그립니다. UI 렌더링에는 카메라 View 행렬 대신 별도 UI 투영 행렬을 전달합니다. 디버그 표시가 활성화된 Collider를 수집해 선 형태 메시로 그리는 경로도 있습니다.
+
+### Object Pool과 생명주기
+
+객체 풀은 종류별 생성 함수를 등록하고 키별 비활성 객체를 보관합니다. Scene 업데이트에서 비활성 게임 객체를 씬 목록에서 제거한 뒤 풀에 반환하고, 다시 요청될 때 객체를 재사용합니다. 실제로 객체 생성 비용이 얼마나 줄었는지에 대한 측정값은 확인되지 않아 성능 향상 수치로 표현하지 않습니다.
+
+### 텍스트와 UI 레이아웃 데이터
+
+- `SpriteTextRenderer`는 등록된 숫자, 영문 대·소문자, 일부 기호를 문자별 Sprite 렌더 데이터로 변환합니다. 지원하지 않는 문자는 기본 숫자 Sprite로 대체됩니다.
+- 장비 설명은 GDI `DrawText`로 HBITMAP을 생성한 뒤 DirectX 텍스처로 만들어 표시하는 경로가 있습니다.
+- `ResourceManager`는 실행 파일 폴더를 기준으로 `Resource`와 `Data` 경로를 구성합니다. UI 배치 JSON은 `Data/Ui`에서 읽고 HLSL 파일은 `Data/Shader/HLSL`에 둡니다.
+- `font_atlas_5x7_sample_style.png` 에셋은 존재하지만, 현재 SpriteTextRenderer가 이 파일을 사용한다는 근거는 확인하지 못했습니다. 사용 중인 폰트 아틀라스로 소개하지 않습니다.
+
+### 셰이더 빌드와 CSO 상태
+
+Visual Studio 프로젝트에는 `Data/Shader/HLSL`의 셰이더 파일을 FxCompile 대상으로 지정하고 `Data/Shader/CSO`에 CSO를 출력하는 설정과 산출물이 있습니다. 다만 현재 ResourceManager는 HLSL 파일을 직접 컴파일하며, CSO 파일을 읽는 `D3DReadFileToBlob` 경로는 주석 처리되어 있습니다. 따라서 CSO 기반 런타임 로딩은 적용 완료 기능으로 설명하지 않습니다.
+
+### 개발 기록과 코드에서 확인한 범위
+
+아래 항목은 코드에서 구조 또는 현재 상태를 확인했으나, 과거에 해당 증상이 발생해 해결했다는 기록까지는 확인되지 않은 내용입니다. 해결 사례로 단정하지 않습니다.
+
+- **Transform 계층:** 부모·자식 월드 행렬 계산과 월드 위치·회전을 로컬 값으로 변환하는 코드가 있습니다. 부모 관계에서 발생했던 문제와 수정 결과는 별도 개발 기록 확인이 필요합니다.
+- **애니메이션 인덱스:** Animator는 프레임 진행 후 루프 인덱스를 0으로 되돌리고 비루프 애니메이션 인덱스를 마지막 프레임으로 제한합니다. 인덱스 범위 초과가 발생했던 구체적 원인과 수정 이력은 확인되지 않았습니다.
+- **텍스트·스프라이트 렌더 분기:** RenderManager는 Animator, SpriteRenderer, SpriteTextRenderer 순서로 분기합니다. 두 렌더러가 함께 붙은 객체에서의 의도된 우선순위와 과거 문제 여부는 확인이 필요합니다.
+- **풀 반환 객체:** 비활성 객체는 Scene에서 제거되고 RenderManager는 활성 객체만 수집합니다. Collider가 풀 반환 중 CollisionManager에서 언제 제거되는지와 씬 종료 시 수명 관리는 추가 확인이 필요합니다.
+- **Collider 정리:** Scene 종료 정리에서 Collider를 CollisionManager 목록에서 제거하는 코드가 있습니다. CollisionManager 자체의 `Clear` 정리 구현은 현재 주석 처리되어 있어 전체 종료 수명 관리가 완결됐다고 단정하지 않습니다.
+- **경로 및 셰이더 빌드:** 실행 파일 기준 Resource/Data 경로 코드, JSON 로딩 코드, HLSL FxCompile 설정이 있습니다. 실행 파일 직접 실행, UI JSON, HLSL 이동 후 FXC 오류를 각각 겪고 해결했다는 원인·결과 기록은 확인되지 않았습니다.
+
+### UI 레이아웃 JSON에서 문자열 키를 저장하는 문제
+
+- **문제:** 기존 개발 기록에는 JSON 파일에 `wstring` 키를 저장할 때 키 값이 올바르게 기록되지 않고, 키를 조회하는 과정에서도 문제가 발생했다고 적혀 있습니다.
+- **원인:** 해당 JSON 사용 경로에서 `wstring`을 그대로 직렬화하는 방식이 맞지 않았습니다. 별도 개발 기록에는 메모리 누수 추적용 `new` 매크로가 JSON 라이브러리 내부 코드와 충돌한 문제도 남아 있습니다.
+- **해결:** 키를 `wstring`으로 읽은 뒤 `string`으로 변환해 JSON에 저장하는 임시 방식을 적용했습니다. `new` 매크로 충돌은 PCH 쪽 매크로를 잠시 비활성화해 빌드가 되도록 했다고 기록되어 있습니다.
+- **결과:** 당시 UI 레이아웃 저장·불러오기를 확인했다고 기록되어 있습니다. 매크로 문제의 최종 처리 상태와 현재 코드에서의 재현 여부는 별도 확인이 필요합니다.
+
+이 사례는 JSON 문자열 직렬화 관련 개발 기록입니다. 실행 파일에서 JSON 파일을 찾지 못하는 경로 문제와는 구분합니다.
+
+## 기존 WinAPI/GDI 버전의 설계 기록
+
+이하 Scene, 장비, FSM, Collider, Camera, Object Pool, Signal, EditScene 설명은 기존 README에 정리된 WinAPI/GDI 프로젝트의 설계 과정입니다. DirectX 11 이전 버전의 구현 설명과 구분해 읽어 주세요.
 
 ### Scene System
 
@@ -462,6 +533,31 @@ if (GET_SINGLE(GameManager)->GetState() != GameState::Playing)
 
 또한 객체 자체의 버그보다 상위 게임 상태 관리가 예상치 못한 문제의 원인이 될 수 있다는
 점을 경험하였다.
+
+## 개발 환경 및 실행 방법
+
+- Visual Studio 솔루션: `p1.sln`
+- C++ 표준: C++20
+- 프로젝트 설정: Windows SDK 10.0, 플랫폼 도구 집합 v145
+- 외부 의존성: Windows SDK의 WinAPI/Direct3D 11 개발 구성 요소, 저장소의 DirectXTex 헤더 및 정적 라이브러리, DirectXMath 헤더
+
+Visual Studio에서 `p1.sln`을 열고 `Debug|x64` 또는 `Release|x64` 구성을 빌드합니다. 현재 프로젝트 파일은 x64 Debug와 Release 빌드 후 `Resource`와 `Data`를 실행 파일 출력 폴더로 복사합니다.
+
+```text
+실행 출력 폴더/
+├─ p1.exe
+├─ Resource/
+│  └─ Sprite/ ...
+└─ Data/
+   ├─ Ui/                 # UI 레이아웃 JSON
+   └─ Shader/
+      ├─ HLSL/            # 런타임에서 읽는 HLSL
+      └─ CSO/             # FxCompile 출력 파일
+```
+
+실행 파일은 구성에 따라 저장소의 `Debug` 또는 `Release` 폴더에 생성됩니다. 실행 시 실행 파일이 있는 폴더를 기준으로 `Resource`와 `Data`를 찾도록 코드가 작성되어 있습니다.
+
+프로젝트 파일의 추가 include 경로에는 현재 개발 환경의 절대 경로가 포함되어 있습니다. 저장소를 다른 위치에 체크아웃하는 경우 해당 경로를 조정해야 할 수 있습니다. Win32 구성은 x64와 같은 Resource/Data 복사 후처리 명령이 확인되지 않아 이 실행 안내에서는 제외했습니다.
 
 
 ## Retrospective

@@ -54,7 +54,7 @@ void DamageText::Init()
 	//SetScale({ 2,2 });
 	_velocity = { 0,-12 };
 
-	GetTransform()->SetScale({ 3.f,3.f,1.f });
+	GetTransform()->SetScale({ 1.5f,1.5f,1.f });
 
 }
 
