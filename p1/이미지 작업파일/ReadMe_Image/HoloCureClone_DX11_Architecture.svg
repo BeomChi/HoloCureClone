@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">HoloCureClone DirectX 11 구조</title>
+  <desc id="desc">Game의 매니저, Scene과 GameObject 컴포넌트, 렌더링, 리소스, 충돌 관리 관계</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      text{font-family:"Segoe UI","Malgun Gothic",sans-serif;fill:#172033}
+      .title{font-size:30px;font-weight:700}.subtitle{font-size:15px;fill:#526174}
+      .head{font-size:17px;font-weight:700;fill:#fff}.body{font-size:14px}.small{font-size:12px;fill:#526174}
+      .panel{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.5}.blue{fill:#2563eb}.teal{fill:#0f766e}.violet{fill:#6d28d9}.amber{fill:#b45309}.gray{fill:#334155}
+      .line{stroke:#64748b;stroke-width:2;fill:none;marker-end:url(#arrow)}.dashed{stroke-dasharray:7 6}
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="#fff"/>
+  <text x="56" y="58" class="title">HoloCureClone · DirectX 11 코드 구조</text>
+  <text x="56" y="88" class="subtitle">현재 프로젝트의 Game / Manager / Scene / Component / Resource 흐름을 코드 기준으로 요약</text>
+
+  <rect x="56" y="125" width="1328" height="105" rx="16" class="panel"/>
+  <rect x="78" y="145" width="190" height="64" rx="12" class="blue"/>
+  <text x="173" y="173" text-anchor="middle" class="head">Game</text><text x="173" y="194" text-anchor="middle" fill="#dbeafe" font-size="12">초기화 · Update · Render</text>
+  <text x="310" y="184" class="body">윈도우와 Direct3D 11 Graphics를 준비하고 매니저를 초기화합니다.</text>
+  <path d="M268 177 H298" class="line"/>
+
+  <rect x="56" y="260" width="1328" height="132" rx="16" class="panel"/>
+  <text x="78" y="289" class="small" font-weight="700">MANAGERS</text>
+  <rect x="78" y="306" width="210" height="62" rx="10" class="gray"/><text x="183" y="333" text-anchor="middle" class="head">SceneManager</text><text x="183" y="353" text-anchor="middle" fill="#e2e8f0" font-size="12">현재 Scene 전환</text>
+  <rect x="316" y="306" width="210" height="62" rx="10" class="gray"/><text x="421" y="333" text-anchor="middle" class="head">RenderManager</text><text x="421" y="353" text-anchor="middle" fill="#e2e8f0" font-size="12">게임 / UI / 디버그 렌더</text>
+  <rect x="554" y="306" width="210" height="62" rx="10" class="gray"/><text x="659" y="333" text-anchor="middle" class="head">ResourceManager</text><text x="659" y="353" text-anchor="middle" fill="#e2e8f0" font-size="12">Resource / Data 경로</text>
+  <rect x="792" y="306" width="210" height="62" rx="10" class="gray"/><text x="897" y="333" text-anchor="middle" class="head">CollisionManager</text><text x="897" y="353" text-anchor="middle" fill="#e2e8f0" font-size="12">Collider 쌍 검사</text>
+  <rect x="1030" y="306" width="210" height="62" rx="10" class="gray"/><text x="1135" y="333" text-anchor="middle" class="head">ObjectPool</text><text x="1135" y="353" text-anchor="middle" fill="#e2e8f0" font-size="12">비활성 객체 재사용</text>
+  <rect x="1268" y="306" width="94" height="62" rx="10" class="gray"/><text x="1315" y="333" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">기타</text><text x="1315" y="353" text-anchor="middle" fill="#e2e8f0" font-size="11">Input · Time</text>
+  <path d="M173 230 V250 H183 V296" class="line"/>
+  <path d="M173 250 H421 V296 M421 250 H659 V296 M659 250 H897 V296 M897 250 H1135 V296" class="line"/>
+
+  <rect x="56" y="425" width="630" height="410" rx="16" class="panel"/>
+  <text x="80" y="460" class="body" font-weight="700">Scene · 객체와 컴포넌트</text>
+  <rect x="88" y="492" width="258" height="72" rx="12" class="teal"/><text x="217" y="520" text-anchor="middle" class="head">Scene</text><text x="217" y="542" text-anchor="middle" fill="#ccfbf1" font-size="12">레이어 · pending add/remove</text>
+  <rect x="390" y="492" width="250" height="72" rx="12" class="blue"/><text x="515" y="520" text-anchor="middle" class="head">GameObject</text><text x="515" y="542" text-anchor="middle" fill="#dbeafe" font-size="12">활성 상태 · Update · 생명주기</text>
+  <path d="M346 528 H380" class="line"/><text x="363" y="514" class="small" text-anchor="middle">포함</text>
+  <rect x="88" y="598" width="160" height="62" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="168" y="624" text-anchor="middle" class="body" font-weight="700">Transform</text><text x="168" y="644" text-anchor="middle" class="small">local · world · 계층</text>
+  <rect x="264" y="598" width="160" height="62" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="344" y="624" text-anchor="middle" class="body" font-weight="700">Renderer</text><text x="344" y="644" text-anchor="middle" class="small">Mesh · Sprite · Text</text>
+  <rect x="440" y="598" width="160" height="62" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="520" y="624" text-anchor="middle" class="body" font-weight="700">Animator</text><text x="520" y="644" text-anchor="middle" class="small">Animation · Keyframe</text>
+  <rect x="216" y="683" width="200" height="62" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="316" y="709" text-anchor="middle" class="body" font-weight="700">Collider</text><text x="316" y="729" text-anchor="middle" class="small">Box · Sphere</text>
+  <path d="M515 564 V578 H168 V588 M515 578 H344 V588 M515 578 H520 V588 M515 578 H316 V673" class="line"/>
+  <text x="88" y="790" class="small">비활성 비-UI 객체는 Scene에서 풀로 반환되는 경로가 있습니다.</text>
+
+  <rect x="714" y="425" width="670" height="410" rx="16" class="panel"/>
+  <text x="738" y="460" class="body" font-weight="700">DirectX 11 렌더링과 데이터</text>
+  <rect x="746" y="492" width="260" height="76" rx="12" class="violet"/><text x="876" y="522" text-anchor="middle" class="head">RenderManager</text><text x="876" y="546" text-anchor="middle" fill="#ede9fe" font-size="12">활성 MeshRenderer 객체 수집</text>
+  <rect x="1070" y="492" width="274" height="76" rx="12" class="blue"/><text x="1207" y="522" text-anchor="middle" class="head">Graphics · Pipeline</text><text x="1207" y="546" text-anchor="middle" fill="#dbeafe" font-size="12">DeviceContext · IA / VS / PS / OM</text>
+  <path d="M1006 530 H1060" class="line"/>
+  <rect x="746" y="604" width="180" height="66" rx="10" fill="#ede9fe" stroke="#c4b5fd"/><text x="836" y="631" text-anchor="middle" class="body" font-weight="700">Camera</text><text x="836" y="652" text-anchor="middle" class="small">View · Projection</text>
+  <rect x="946" y="604" width="180" height="66" rx="10" fill="#ede9fe" stroke="#c4b5fd"/><text x="1036" y="631" text-anchor="middle" class="body" font-weight="700">UI</text><text x="1036" y="652" text-anchor="middle" class="small">별도 투영 행렬</text>
+  <rect x="1146" y="604" width="198" height="66" rx="10" fill="#ede9fe" stroke="#c4b5fd"/><text x="1245" y="631" text-anchor="middle" class="body" font-weight="700">Buffer · Mesh</text><text x="1245" y="652" text-anchor="middle" class="small">Vertex · Index · Constant</text>
+  <path d="M876 568 V594 M1036 568 V594 M1207 568 V594 H1245" class="line"/>
+  <rect x="746" y="710" width="274" height="72" rx="10" fill="#ffedd5" stroke="#fdba74"/><text x="883" y="738" text-anchor="middle" class="body" font-weight="700">ResourceManager</text><text x="883" y="761" text-anchor="middle" class="small">Texture · Sprite · Animation · HLSL</text>
+  <rect x="1070" y="710" width="274" height="72" rx="10" fill="#ffedd5" stroke="#fdba74"/><text x="1207" y="738" text-anchor="middle" class="body" font-weight="700">Resource / Data</text><text x="1207" y="761" text-anchor="middle" class="small">Sprite · UI JSON · Shader/HLSL</text>
+  <path d="M1020 746 H1060" class="line"/>
+  <path d="M883 710 V686 H876 V578" class="line dashed"/>
+  <text x="738" y="812" class="small">HLSL은 현재 코드에서 실행 시 컴파일합니다. CSO 읽기 경로는 비활성 상태입니다.</text>
+
+  <path d="M421 392 V408 H686 V458 H736" class="line dashed"/>
+  <text x="680" y="405" class="small" text-anchor="middle">렌더 대상</text>
+  <path d="M897 392 V410 H690 V708 H736" class="line dashed"/>
+  <text x="700" y="690" class="small">충돌체</text>
+</svg>

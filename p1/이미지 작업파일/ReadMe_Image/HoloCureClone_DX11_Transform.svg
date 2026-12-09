@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-labelledby="title desc">
+  <title id="title">Transform 부모 자식 계층과 행렬 계산</title>
+  <desc id="desc">로컬 SRT 행렬, 부모 월드 행렬을 결합하고 자식 Transform을 다시 계산하는 현재 구현</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      text{font-family:"Segoe UI","Malgun Gothic",sans-serif;fill:#172033}.title{font-size:27px;font-weight:700}.sub{font-size:14px;fill:#526174}.h{font-size:16px;font-weight:700}.t{font-size:13px}.s{font-size:11px;fill:#526174}.box{stroke-width:1.5}.line{stroke:#64748b;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1120" height="620" fill="#fff"/>
+  <text x="48" y="54" class="title">Transform 계층과 좌표</text>
+  <text x="48" y="82" class="sub">Transform::UpdateTransform 및 SetPosition / SetRotation / SetScale 구현 기준</text>
+
+  <rect x="64" y="136" width="245" height="112" rx="14" fill="#0f766e" class="box" stroke="#0f766e"/>
+  <text x="186" y="169" text-anchor="middle" fill="#fff" class="h">부모 Transform</text>
+  <text x="186" y="196" text-anchor="middle" fill="#ccfbf1" class="t">Local S · R · T</text>
+  <text x="186" y="220" text-anchor="middle" fill="#ccfbf1" class="t">World Matrix</text>
+  <rect x="402" y="136" width="245" height="112" rx="14" fill="#2563eb" class="box" stroke="#2563eb"/>
+  <text x="524" y="169" text-anchor="middle" fill="#fff" class="h">자식 Transform</text>
+  <text x="524" y="196" text-anchor="middle" fill="#dbeafe" class="t">Local S · R · T</text>
+  <text x="524" y="220" text-anchor="middle" fill="#dbeafe" class="t">World Matrix 계산</text>
+  <path d="M309 192 H392" class="line"/><text x="350" y="178" text-anchor="middle" class="s">Parent 참조</text>
+
+  <rect x="740" y="125" width="320" height="132" rx="14" fill="#f1f5f9" class="box" stroke="#cbd5e1"/>
+  <text x="900" y="159" text-anchor="middle" class="h">월드 행렬 계산</text>
+  <text x="900" y="192" text-anchor="middle" class="t">자식 World = 자식 Local × 부모 World</text>
+  <text x="900" y="223" text-anchor="middle" class="s">부모가 없으면 World = Local</text>
+  <path d="M647 192 H730" class="line"/>
+
+  <rect x="64" y="312" width="430" height="220" rx="14" fill="#f8fafc" class="box" stroke="#cbd5e1"/>
+  <text x="88" y="348" class="h">로컬 행렬 구성 순서</text>
+  <rect x="92" y="380" width="102" height="62" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="143" y="417" text-anchor="middle" class="t">Scale</text>
+  <rect x="220" y="380" width="102" height="62" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="271" y="417" text-anchor="middle" class="t">Rotation</text>
+  <rect x="348" y="380" width="102" height="62" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="399" y="417" text-anchor="middle" class="t">Translation</text>
+  <path d="M194 411 H210 M322 411 H338" class="line"/>
+  <text x="279" y="481" text-anchor="middle" class="t" font-weight="700">Local = Scale × Rotation × Translation</text>
+  <text x="88" y="512" class="s">회전은 X, Y, Z 축 순서로 곱합니다.</text>
+
+  <rect x="530" y="312" width="530" height="220" rx="14" fill="#fff7ed" class="box" stroke="#fdba74"/>
+  <text x="554" y="348" class="h">월드 좌표 설정자의 변환</text>
+  <text x="558" y="389" class="t">위치 / 회전</text><text x="682" y="389" class="t">부모 World 역행렬을 이용해 로컬 값 계산</text>
+  <text x="558" y="428" class="t">크기</text><text x="682" y="428" class="t">부모 월드 크기 성분별 나눗셈으로 로컬 크기 계산</text>
+  <path d="M554 449 H1036" stroke="#fed7aa" stroke-width="1.5"/>
+  <text x="558" y="480" class="s">계층 합성은 구현되어 있습니다. 비균등 스케일과 회전 조합의 동작은 별도 검증 없이 보장으로 표현하지 않습니다.</text>
+  <text x="64" y="582" class="s">UpdateTransform은 자신의 월드 행렬을 계산한 뒤 자식 Transform에 재귀적으로 전파합니다.</text>
+</svg>

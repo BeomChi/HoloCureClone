@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+  <title id="title">HoloCureClone 렌더링 흐름</title>
+  <desc id="desc">Scene에서 활성 MeshRenderer 객체를 수집하고 게임, UI, Collider 디버그를 DirectX 11 파이프라인으로 렌더링</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      text{font-family:"Segoe UI","Malgun Gothic",sans-serif;fill:#172033}.title{font-size:28px;font-weight:700}.sub{font-size:14px;fill:#526174}.h{font-size:16px;font-weight:700;fill:#fff}.t{font-size:13px}.s{font-size:11px;fill:#526174}
+      .box{stroke-width:1.5}.flow{stroke:#64748b;stroke-width:2;fill:none;marker-end:url(#arrow)}.dash{stroke-dasharray:7 6}
+    </style>
+  </defs>
+  <rect width="1280" height="760" fill="#fff"/>
+  <text x="48" y="54" class="title">RenderManager 렌더 흐름</text>
+  <text x="48" y="82" class="sub">현재 RenderManager::Update / RenderObjects 분기 기준 · 활성 객체는 MeshRenderer가 있어야 렌더 목록에 포함됩니다.</text>
+
+  <rect x="48" y="125" width="230" height="76" rx="12" fill="#0f766e" class="box" stroke="#0f766e"/>
+  <text x="163" y="155" text-anchor="middle" class="h">현재 Scene</text><text x="163" y="179" text-anchor="middle" fill="#ccfbf1" font-size="12">레이어별 GameObject</text>
+  <rect x="350" y="125" width="260" height="76" rx="12" fill="#2563eb" class="box" stroke="#2563eb"/>
+  <text x="480" y="155" text-anchor="middle" class="h">RenderManager</text><text x="480" y="179" text-anchor="middle" fill="#dbeafe" font-size="12">활성 MeshRenderer 객체 수집</text>
+  <path d="M278 163 H340" class="flow"/>
+
+  <rect x="690" y="112" width="250" height="94" rx="12" fill="#f1f5f9" class="box" stroke="#cbd5e1"/>
+  <text x="815" y="140" text-anchor="middle" class="t" font-weight="700">게임 오브젝트 목록</text>
+  <text x="815" y="162" text-anchor="middle" class="s">Camera View · Projection 데이터</text>
+  <text x="815" y="183" text-anchor="middle" class="s">월드 Transform 행렬 적용</text>
+  <rect x="690" y="226" width="250" height="94" rx="12" fill="#f1f5f9" class="box" stroke="#cbd5e1"/>
+  <text x="815" y="254" text-anchor="middle" class="t" font-weight="700">UI 오브젝트 목록</text>
+  <text x="815" y="276" text-anchor="middle" class="s">Identity View · UI Projection</text>
+  <text x="815" y="297" text-anchor="middle" class="s">UI 레이어 별도 렌더 패스</text>
+  <path d="M610 163 H650 V159 H680 M650 163 V273 H680" class="flow"/>
+
+  <rect x="990" y="112" width="240" height="94" rx="12" fill="#ede9fe" class="box" stroke="#c4b5fd"/>
+  <text x="1110" y="140" text-anchor="middle" class="t" font-weight="700">렌더러 선택 우선순위</text>
+  <text x="1110" y="163" text-anchor="middle" class="s">Animator → SpriteRenderer</text>
+  <text x="1110" y="184" text-anchor="middle" class="s">→ SpriteTextRenderer → Texture</text>
+  <rect x="990" y="226" width="240" height="94" rx="12" fill="#ede9fe" class="box" stroke="#c4b5fd"/>
+  <text x="1110" y="254" text-anchor="middle" class="t" font-weight="700">각 분기 데이터</text>
+  <text x="1110" y="276" text-anchor="middle" class="s">Texture · Sprite 영역 · Frame</text>
+  <text x="1110" y="297" text-anchor="middle" class="s">SpriteText는 글자별 Draw</text>
+  <path d="M940 159 H980 M940 273 H980" class="flow"/>
+
+  <rect x="350" y="380" width="260" height="92" rx="12" fill="#b45309" class="box" stroke="#b45309"/>
+  <text x="480" y="412" text-anchor="middle" class="h">Collider 디버그 수집</text><text x="480" y="437" text-anchor="middle" fill="#ffedd5" font-size="12">표시 설정 + 활성 오브젝트</text><text x="480" y="456" text-anchor="middle" fill="#ffedd5" font-size="12">별도 선 메시로 렌더</text>
+  <path d="M480 201 V370" class="flow dash"/>
+
+  <rect x="690" y="386" width="250" height="92" rx="12" fill="#f1f5f9" class="box" stroke="#cbd5e1"/>
+  <text x="815" y="418" text-anchor="middle" class="t" font-weight="700">공통 파이프라인 설정</text>
+  <text x="815" y="441" text-anchor="middle" class="s">InputLayout · VertexBuffer</text>
+  <text x="815" y="462" text-anchor="middle" class="s">IndexBuffer · ConstantBuffer</text>
+  <path d="M815 320 V376" class="flow"/><path d="M610 426 H680" class="flow"/>
+
+  <rect x="990" y="386" width="240" height="92" rx="12" fill="#334155" class="box" stroke="#334155"/>
+  <text x="1110" y="418" text-anchor="middle" class="h">Pipeline</text><text x="1110" y="441" text-anchor="middle" fill="#e2e8f0" font-size="12">IA → VS → RS → PS → OM</text><text x="1110" y="462" text-anchor="middle" fill="#e2e8f0" font-size="12">DrawIndexed → SwapChain Present</text>
+  <path d="M940 432 H980" class="flow"/>
+
+  <rect x="48" y="548" width="1182" height="148" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="72" y="582" class="t" font-weight="700">화면 출력 순서</text>
+  <rect x="72" y="610" width="250" height="58" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="197" y="645" text-anchor="middle" class="t">RenderBegin · RenderTarget Clear</text>
+  <rect x="382" y="610" width="220" height="58" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="492" y="645" text-anchor="middle" class="t">게임 오브젝트 렌더</text>
+  <rect x="662" y="610" width="220" height="58" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="772" y="645" text-anchor="middle" class="t">UI 렌더</text>
+  <rect x="942" y="610" width="250" height="58" rx="10" fill="#dbeafe" stroke="#93c5fd"/><text x="1067" y="645" text-anchor="middle" class="t">Collider 디버그 · Present</text>
+  <path d="M322 639 H372 M602 639 H652 M882 639 H932" class="flow"/>
+</svg>

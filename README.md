@@ -8,7 +8,7 @@ WinAPI와 C++를 기반으로 제작한 HoloCure 클론 프로젝트입니다. �
 현재는 기존 게임의 구조와 동작을 바탕으로 DirectX 11 기반 자체 엔진으로 이전하고 있습니다. DirectX 11 버전은 기존 프로젝트와 별도로 처음부터 새 게임을 만든 것이 아니라, 렌더링과 객체 관리 구조를 이전·확장하는 마이그레이션 작업입니다.
 
 ## 다운로드
-[Build 다운로드](https://drive.google.com/file/d/1nn5_CF_Dso-qJ5Ry0eoRIVSY0PNWmseA/view?usp=sharing)
+[Build 다운로드](https://drive.google.com/file/d/1qKckA-NJJvaVsjAXRsKR4nM3RGliKfvj/view?usp=sharing)
 
 ## 주요 목표
 
@@ -42,6 +42,10 @@ WinAPI와 C++를 기반으로 제작한 HoloCure 클론 프로젝트입니다. �
 
 ## 프로젝트 구조
 
+![현재 DirectX 11 구조](./p1/이미지%20작업파일/ReadMe_Image/HoloCureClone_DX11_Architecture.svg)
+
+아래 그림은 기존 README의 구조도이며, 초기 WinAPI/GDI 버전의 분류를 기록한 자료로 보존합니다.
+
 ![구조도 이미지(main)](./p1/이미지%20작업파일/ReadMe_Image/HoloCureCloneMain1-메인%20구조도.drawio.png)
 
 ## DirectX 11 마이그레이션
@@ -62,9 +66,19 @@ WinAPI와 C++를 기반으로 제작한 HoloCure 클론 프로젝트입니다. �
 - Camera 컴포넌트가 View 및 Perspective/Orthographic Projection 행렬을 계산합니다. RenderManager는 이 카메라 데이터와 오브젝트 Transform을 셰이더 상수 버퍼로 전달합니다.
 - Scene은 레이어별 게임 객체를 보관하며, 추가·삭제를 예약해 업데이트 순회 도중 목록을 직접 변경하지 않도록 합니다.
 
+![현재 Transform 계층 및 행렬 계산](./p1/이미지%20작업파일/ReadMe_Image/HoloCureClone_DX11_Transform.svg)
+
 ### RenderManager, UI 및 충돌 디버그 렌더링
 
 RenderManager는 활성 렌더 객체를 모아 게임 오브젝트와 UI를 나눠 그립니다. UI 렌더링에는 카메라 View 행렬 대신 별도 UI 투영 행렬을 전달합니다. 디버그 표시가 활성화된 Collider를 수집해 선 형태 메시로 그리는 경로도 있습니다.
+
+![현재 RenderManager 렌더 흐름](./p1/이미지%20작업파일/ReadMe_Image/HoloCureClone_DX11_RenderFlow.svg)
+
+### 현재 충돌 판정 범위
+
+기존 AABB 도표는 기존 버전의 기록으로 남기고, 아래 그림은 현재 CollisionManager와 Collider 코드의 판정 범위를 나타냅니다. Box-Sphere 판정은 아직 구현되어 있지 않습니다.
+
+![현재 충돌 판정 및 디버그 렌더 범위](./p1/이미지%20작업파일/ReadMe_Image/HoloCureClone_DX11_Collision.svg)
 
 ### Object Pool과 생명주기
 
