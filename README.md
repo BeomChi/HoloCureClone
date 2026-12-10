@@ -22,16 +22,13 @@ WinAPI와 C++를 기반으로 제작한 HoloCure 클론 프로젝트입니다. �
 ## 기술 스택
 
 - C++
-- C++20 (현재 Visual Studio 프로젝트 설정)
 - WinAPI
 - GDI (기존 렌더링 및 한글 텍스트 비트맵 생성)
 - Direct3D 11
 - HLSL
 - DirectXMath
 - DirectXTex
-- STL
 
-현재 프로젝트 설정은 Windows SDK 10.0과 플랫폼 도구 집합 v145를 지정합니다. Visual Studio 제품 버전은 프로젝트 파일만으로 특정하지 않습니다.
 
 ## 디자인 패턴
 
@@ -44,7 +41,7 @@ WinAPI와 C++를 기반으로 제작한 HoloCure 클론 프로젝트입니다. �
 
 ![현재 DirectX 11 구조](./p1/이미지%20작업파일/ReadMe_Image/HoloCureClone_DX11_Architecture.svg)
 
-아래 그림은 기존 README의 구조도이며, 초기 WinAPI/GDI 버전의 분류를 기록한 자료로 보존합니다.
+아래 그림은 기존 WinAPI/GDI 버전
 
 ![구조도 이미지(main)](./p1/이미지%20작업파일/ReadMe_Image/HoloCureCloneMain1-메인%20구조도.drawio.png)
 
@@ -70,50 +67,97 @@ WinAPI와 C++를 기반으로 제작한 HoloCure 클론 프로젝트입니다. �
 
 ### RenderManager, UI 및 충돌 디버그 렌더링
 
-RenderManager는 활성 렌더 객체를 모아 게임 오브젝트와 UI를 나눠 그립니다. UI 렌더링에는 카메라 View 행렬 대신 별도 UI 투영 행렬을 전달합니다. 디버그 표시가 활성화된 Collider를 수집해 선 형태 메시로 그리는 경로도 있습니다.
+RenderManager는 활성 렌더 객체를 모아 게임 오브젝트와 UI를 나눠 그립니다. UI 렌더링에는 카메라 View 행렬 대신 별도 UI 투영 행렬을 전달합니다. 
+디버그 표시가 활성화된 Collider를 수집해 선 형태 메시로 그리는 경로도 있습니다.
 
 ![현재 RenderManager 렌더 흐름](./p1/이미지%20작업파일/ReadMe_Image/HoloCureClone_DX11_RenderFlow.svg)
 
 ### 현재 충돌 판정 범위
 
-기존 AABB 도표는 기존 버전의 기록으로 남기고, 아래 그림은 현재 CollisionManager와 Collider 코드의 판정 범위를 나타냅니다. Box-Sphere 판정은 아직 구현되어 있지 않습니다.
+기존 AABB 도표는 기존 버전의 기록으로 남기고, 아래 그림은 현재 CollisionManager와 Collider 코드의 판정 범위를 나타냅니다.
 
 ![현재 충돌 판정 및 디버그 렌더 범위](./p1/이미지%20작업파일/ReadMe_Image/HoloCureClone_DX11_Collision.svg)
 
 ### Object Pool과 생명주기
 
-객체 풀은 종류별 생성 함수를 등록하고 키별 비활성 객체를 보관합니다. Scene 업데이트에서 비활성 게임 객체를 씬 목록에서 제거한 뒤 풀에 반환하고, 다시 요청될 때 객체를 재사용합니다. 실제로 객체 생성 비용이 얼마나 줄었는지에 대한 측정값은 확인되지 않아 성능 향상 수치로 표현하지 않습니다.
+객체 풀은 종류별 생성 함수를 등록하고 키별 비활성 객체를 보관합니다. Scene 업데이트에서 비활성 게임 객체를 씬 목록에서 제거한 뒤 풀에 반환하고, 다시 요청될 때 객체를 재사용합니다.
 
 ### 텍스트와 UI 레이아웃 데이터
 
 - `SpriteTextRenderer`는 등록된 숫자, 영문 대·소문자, 일부 기호를 문자별 Sprite 렌더 데이터로 변환합니다. 지원하지 않는 문자는 기본 숫자 Sprite로 대체됩니다.
 - 장비 설명은 GDI `DrawText`로 HBITMAP을 생성한 뒤 DirectX 텍스처로 만들어 표시하는 경로가 있습니다.
 - `ResourceManager`는 실행 파일 폴더를 기준으로 `Resource`와 `Data` 경로를 구성합니다. UI 배치 JSON은 `Data/Ui`에서 읽고 HLSL 파일은 `Data/Shader/HLSL`에 둡니다.
-- `font_atlas_5x7_sample_style.png` 에셋은 존재하지만, 현재 SpriteTextRenderer가 이 파일을 사용한다는 근거는 확인하지 못했습니다. 사용 중인 폰트 아틀라스로 소개하지 않습니다.
+
 
 ### 셰이더 빌드와 CSO 상태
 
-Visual Studio 프로젝트에는 `Data/Shader/HLSL`의 셰이더 파일을 FxCompile 대상으로 지정하고 `Data/Shader/CSO`에 CSO를 출력하는 설정과 산출물이 있습니다. 다만 현재 ResourceManager는 HLSL 파일을 직접 컴파일하며, CSO 파일을 읽는 `D3DReadFileToBlob` 경로는 주석 처리되어 있습니다. 따라서 CSO 기반 런타임 로딩은 적용 완료 기능으로 설명하지 않습니다.
+Visual Studio 프로젝트에는 `Data/Shader/HLSL`의 셰이더 파일을 `FxCompile` 대상으로 지정하고, `Data/Shader/CSO`에 컴파일 결과를 출력하는 설정이 있습니다.
 
-### 개발 기록과 코드에서 확인한 범위
+다만 현재 런타임의 `ResourceManager`는 CSO 파일을 읽지 않고 `D3DCompileFromFile`을 통해 HLSL 파일을 직접 컴파일합니다. 따라서 CSO는 프로젝트의 빌드 설정 및 산출물로 관리되고 있으며, 현재 실행 경로에서는 사용하지 않습니다.
 
-아래 항목은 코드에서 구조 또는 현재 상태를 확인했으나, 과거에 해당 증상이 발생해 해결했다는 기록까지는 확인되지 않은 내용입니다. 해결 사례로 단정하지 않습니다.
+### 주요 문제 해결 사례
 
-- **Transform 계층:** 부모·자식 월드 행렬 계산과 월드 위치·회전을 로컬 값으로 변환하는 코드가 있습니다. 부모 관계에서 발생했던 문제와 수정 결과는 별도 개발 기록 확인이 필요합니다.
-- **애니메이션 인덱스:** Animator는 프레임 진행 후 루프 인덱스를 0으로 되돌리고 비루프 애니메이션 인덱스를 마지막 프레임으로 제한합니다. 인덱스 범위 초과가 발생했던 구체적 원인과 수정 이력은 확인되지 않았습니다.
-- **텍스트·스프라이트 렌더 분기:** RenderManager는 Animator, SpriteRenderer, SpriteTextRenderer 순서로 분기합니다. 두 렌더러가 함께 붙은 객체에서의 의도된 우선순위와 과거 문제 여부는 확인이 필요합니다.
-- **풀 반환 객체:** 비활성 객체는 Scene에서 제거되고 RenderManager는 활성 객체만 수집합니다. Collider가 풀 반환 중 CollisionManager에서 언제 제거되는지와 씬 종료 시 수명 관리는 추가 확인이 필요합니다.
-- **Collider 정리:** Scene 종료 정리에서 Collider를 CollisionManager 목록에서 제거하는 코드가 있습니다. CollisionManager 자체의 `Clear` 정리 구현은 현재 주석 처리되어 있어 전체 종료 수명 관리가 완결됐다고 단정하지 않습니다.
-- **경로 및 셰이더 빌드:** 실행 파일 기준 Resource/Data 경로 코드, JSON 로딩 코드, HLSL FxCompile 설정이 있습니다. 실행 파일 직접 실행, UI JSON, HLSL 이동 후 FXC 오류를 각각 겪고 해결했다는 원인·결과 기록은 확인되지 않았습니다.
+#### Transform 부모 스케일 적용 오류
 
-### UI 레이아웃 JSON에서 문자열 키를 저장하는 문제
+- **문제:** 부모 Transform이 있는 상태에서 스케일을 변경했을 때 자식 Transform에 의도한 크기가 적용되지 않았습니다.
+- **원인:** 부모의 월드 스케일을 기준으로 로컬 스케일을 계산했지만, 계산한 값을 실제 Transform에 적용하는 호출이 누락되어 있었습니다.
+- **해결:** 계산된 로컬 스케일을 `SetLocalScale(scale)`로 적용하도록 수정했습니다.
+- **결과:** 부모 Transform이 존재하는 경우에도 계산된 스케일이 반영되도록 수정했습니다.
 
-- **문제:** 기존 개발 기록에는 JSON 파일에 `wstring` 키를 저장할 때 키 값이 올바르게 기록되지 않고, 키를 조회하는 과정에서도 문제가 발생했다고 적혀 있습니다.
-- **원인:** 해당 JSON 사용 경로에서 `wstring`을 그대로 직렬화하는 방식이 맞지 않았습니다. 별도 개발 기록에는 메모리 누수 추적용 `new` 매크로가 JSON 라이브러리 내부 코드와 충돌한 문제도 남아 있습니다.
-- **해결:** 키를 `wstring`으로 읽은 뒤 `string`으로 변환해 JSON에 저장하는 임시 방식을 적용했습니다. `new` 매크로 충돌은 PCH 쪽 매크로를 잠시 비활성화해 빌드가 되도록 했다고 기록되어 있습니다.
-- **결과:** 당시 UI 레이아웃 저장·불러오기를 확인했다고 기록되어 있습니다. 매크로 문제의 최종 처리 상태와 현재 코드에서의 재현 여부는 별도 확인이 필요합니다.
+#### 애니메이션 전환 중 Keyframe 인덱스 범위 초과
 
-이 사례는 JSON 문자열 직렬화 관련 개발 기록입니다. 실행 파일에서 JSON 파일을 찾지 못하는 경로 문제와는 구분합니다.
+- **문제:** 애니메이션 전환 과정에서 새로운 애니메이션의 Keyframe 배열 범위를 벗어난 인덱스에 접근하는 오류가 발생했습니다. 당시 확인한 값은 인덱스 `4`, 배열 크기 `3`이었습니다.
+- **원인:** 이전 애니메이션에서 사용하던 프레임 인덱스가 새로운 애니메이션으로 전환된 뒤에도 초기화되지 않고 사용되었습니다.
+- **해결:** 인덱스가 새로운 애니메이션의 Keyframe 범위를 벗어나는 경우 첫 번째 Keyframe을 사용하도록 보완했습니다.
+- **추가 수정:** 시작 및 종료 애니메이션의 Loop 설정을 조정해 종료 애니메이션이 반복되어 완료되지 않는 문제도 수정했습니다.
+
+#### DamageText의 텍스트 렌더링 경로 문제
+
+- **문제:** `SpriteTextRenderer`를 사용하는 DamageText가 의도한 방식으로 렌더링되지 않았습니다.
+- **원인:** RenderManager에서 `SpriteRenderer`와 `SpriteTextRenderer`가 분기 처리되는 구조였고, 두 컴포넌트가 함께 존재하면 앞선 `SpriteRenderer` 분기에서 처리되어 텍스트 렌더링 경로에 도달하지 못했습니다.
+- **해결:** DamageText에 불필요하게 추가되어 있던 `SpriteRenderer`를 제거해 `SpriteTextRenderer` 경로로 처리되도록 수정했습니다.
+- **결과:** DamageText가 문자별 Sprite 렌더링 경로를 사용하도록 수정했습니다.
+
+#### Object Pool 반환 객체의 렌더링 문제
+
+- **문제:** Object Pool에 반환되어 비활성화된 객체가 렌더링 대상에 남아 있는 문제가 있었습니다.
+- **원인:** 풀 반환에 따른 객체 비활성화와 RenderManager의 렌더링 대상 목록 관리가 분리되어 있었습니다.
+- **해결:** 렌더링 대상을 수집할 때 기존 목록을 초기화하고, 활성 상태이며 `MeshRenderer`를 가진 객체만 수집하도록 수정했습니다.
+- **결과:** 비활성 객체가 렌더링 대상에 남아 발생하던 문제를 개선했습니다.
+
+#### Collider 디버그 렌더링 문제
+
+- **문제:** Collider 디버그 렌더링 과정에서 상수 버퍼를 갱신하는 `Map()` 호출 중 오류가 발생했습니다.
+- **원인:** 디버그 색상 정보를 전달하는 `_debugColorBuffer`의 생성 과정이 누락되어 있었습니다.
+- **해결:** 디버그 색상 상수 버퍼를 생성하도록 수정했습니다.
+- **추가 수정:** Collider 디버그 메시지가 UI보다 먼저 렌더링되면서 발생하던 깜빡임을 렌더링 순서를 조정해 해결했습니다.
+
+#### Scene 종료 시 Collider 제거 과정의 크래시
+
+- **문제:** 게임 종료 또는 Scene 정리 과정에서 Collider를 제거할 때 크래시가 발생했습니다.
+- **원인:** GameObject와 Collider가 정리되는 시점, CollisionManager가 Collider를 관리하는 시점 사이에 정리 순서 문제가 있었습니다.
+- **해결:** Scene 정리 과정에서 CollisionManager에 등록된 Collider를 먼저 제거한 뒤 GameObject를 정리하도록 순서를 조정했습니다.
+- **확인 범위:** Scene 종료 시 발생하던 제거 순서 문제를 수정했습니다. Object Pool 반환 및 CollisionManager 전체 정리 과정의 수명 관리는 별도 검증이 필요합니다.
+
+#### 실행 파일 직접 실행 시 리소스 및 UI 데이터 경로 문제
+
+- **문제:** Visual Studio에서 실행할 때와 실행 파일을 직접 실행할 때 리소스 및 UI 레이아웃 JSON 파일을 찾는 동작이 달라지는 문제가 있었습니다. UI가 기본 위치에 표시되는 현상도 확인했습니다.
+- **원인:** 상대 경로가 현재 작업 디렉터리를 기준으로 해석되어 실행 환경에 따라 기준 경로가 달라졌습니다.
+- **해결:** `GetModuleFileNameW()`로 실행 파일 경로를 얻고, `std::filesystem::path`를 이용해 실행 파일이 위치한 디렉터리를 기준으로 `Resource`와 `Data` 경로를 구성하도록 수정했습니다. UI 레이아웃 JSON은 `Data/Ui`에서 관리하도록 정리했습니다.
+- **결과:** Visual Studio의 작업 디렉터리에 의존하지 않고 실행 파일 위치를 기준으로 리소스와 데이터 파일을 탐색하도록 개선했습니다.
+
+#### HLSL 파일 이동 후 Visual Studio 빌드 오류
+
+- **문제:** HLSL 파일을 `Data/Shader/HLSL`로 이동한 뒤 `MSB6006: fxc.exe exited with code 1` 빌드 오류가 발생했습니다.
+- **원인:** 실제 파일 위치는 변경되었지만 Visual Studio 프로젝트 파일에는 이전 HLSL 파일 경로가 남아 있었습니다.
+- **해결:** 기존 프로젝트 항목을 제거하고 이동한 위치의 HLSL 파일을 다시 프로젝트에 등록했습니다.
+- **결과:** 프로젝트의 셰이더 파일 경로 참조를 수정해 빌드 오류를 해결했습니다.
+
+#### UI 레이아웃 JSON의 문자열 키 처리 문제
+
+- **문제:** UI 레이아웃 JSON을 저장하고 불러오는 과정에서 `wstring` 키가 올바르게 직렬화되거나 조회되지 않는 문제가 있었습니다.
+- **해결:** `wstring` 키를 `string`으로 변환해 JSON에 저장하고, 읽어온 문자열을 다시 `wstring`으로 변환하는 방식을 적용했습니다.
+- **결과:** 당시 UI 레이아웃 저장 및 불러오기가 정상적으로 동작하는 것을 확인했습니다.
 
 ## 기존 WinAPI/GDI 버전의 설계 기록
 
